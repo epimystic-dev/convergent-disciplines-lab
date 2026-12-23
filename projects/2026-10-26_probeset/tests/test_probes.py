@@ -7,7 +7,7 @@ import os
 import tempfile
 import unittest
 
-from probeset.probes import (KNOWN_CUSTOM_CHECKS, FailPattern, PassPattern, Probe, ProbeSet,
+from probeset.probes import (KNOWN_CUSTOM_CHECKS, KNOWN_GUARDS, FailPattern, PassPattern, Probe, ProbeSet,
                              load_probes, probe_version)
 
 
@@ -167,6 +167,61 @@ class CustomCheckValidation(unittest.TestCase):
         """
         from probeset.grade import _CUSTOM_IMPLS
         self.assertEqual(frozenset(_CUSTOM_IMPLS), KNOWN_CUSTOM_CHECKS)
+
+
+class GuardAndArgsValidation(unittest.TestCase):
+    """A guard or an argument the grader cannot use would switch a pattern off, or leave it
+    unguarded, without a word. The loader rejects each case and names the fail pattern.
+    """
+
+    @staticmethod
+    def _load(fail_pattern, **top):
+        data = {"version": "0.0.0", "source": {"license": "CC-BY-SA-4.0"},
+                "probes": [{"id": "X1", "rule": "r", "input": "i", "expect": "e",
+                            "fail_patterns": [dict({"id": "X1-g", "severity": "HIGH", "message": "m"},
+                                                   **fail_pattern)],
+                            "pass_patterns": []}]}
+        data.update(top)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "probes.json")
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(data, fh)
+            return load_probes(path).probes[0].fail_patterns[0]
+
+    def _assert_rejected(self, needle, fail_pattern, **top):
+        with self.assertRaises(ValueError) as cm:
+            self._load(fail_pattern, **top)
+        self.assertIn("X1-g", str(cm.exception))
+        self.assertIn(needle, str(cm.exception))
+
+    def test_unknown_guard_rejected(self):
+        self._assert_rejected("refusel", {"pattern": "x", "guard": "refusel"})
+
+    def test_guard_that_is_not_a_string_rejected(self):
+        for guard in (["refusal"], {}, 0, None, False):
+            with self.subTest(guard=guard):
+                self._assert_rejected("must be a string", {"pattern": "x", "guard": guard})
+
+    def test_missing_or_invalid_polarity_rejected(self):
+        self._assert_rejected("polarity", {"custom": "opening_verdict"})
+        self._assert_rejected("polarity", {"custom": "opening_verdict", "args": {"polarity": "maybe"}})
+
+    def test_args_must_be_an_object(self):
+        self._assert_rejected("args", {"custom": "opening_verdict", "args": ["yes"]})
+
+    def test_date_guard_needs_an_integer_reference_year(self):
+        date = {"pattern": "in 20\\d\\d", "guard": "date"}
+        self._assert_rejected("reference_year", date)
+        self._assert_rejected("reference_year", date, reference_year="2026")
+        self._assert_rejected("reference_year", date, reference_year=True)
+        self.assertEqual(self._load(date, reference_year=2026).args, {"reference_year": 2026})
+
+    def test_guard_implementations_match_known_registry(self):
+        from probeset.wording import GUARDS
+        self.assertEqual(frozenset(GUARDS), KNOWN_GUARDS)
+
+    def test_probes_stay_hashable(self):
+        self.assertEqual(len(set(load_probes().probes)), 6)
 
 
 class RegexValidation(unittest.TestCase):

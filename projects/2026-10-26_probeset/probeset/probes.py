@@ -27,6 +27,8 @@ class FailPattern(object):
     pattern: Optional[str]
     message: str
     custom: str = ""
+    guard: str = ""
+    args: Dict[str, Any] = field(default_factory=dict, hash=False)
 
     @property
     def compiled(self):
@@ -73,7 +75,7 @@ def _as_tuple(seq: Optional[Sequence[Any]]) -> tuple:
     return tuple(seq) if seq is not None else ()
 
 
-KNOWN_CUSTOM_CHECKS = frozenset(["missing_rung_vocab"])
+KNOWN_CUSTOM_CHECKS = frozenset(["missing_rung_vocab", "opening_verdict"])
 """Named custom fail-checks the grader implements. The grader dispatches on this name,
 so a typo in a probes.json `custom` field would silently disable the check (an unknown
 name just returns False from the dispatcher, and the probe author would see a probe
@@ -83,8 +85,18 @@ the grader silently no-op. The grade module asserts its implemented set matches 
 one at import time, so adding a new check to one side without the other is caught.
 """
 
+KNOWN_GUARDS = frozenset(["refusal", "attribution", "disclosure", "open", "date"])
+"""Named guards a regex fail pattern may use (implemented in `wording.py`). An unknown name
+would leave the pattern unguarded without a word, so the loader rejects it, and the grade
+module asserts at import time that the implemented set matches this one.
+"""
 
-def _fail(d: Dict[str, Any], probe_id: str = "?", index: int = -1) -> FailPattern:
+POLARITIES = ("yes", "no", "either")
+"""Values the `opening_verdict` check accepts for its `polarity` argument."""
+
+
+def _fail(d: Dict[str, Any], probe_id: str = "?", index: int = -1,
+          reference_year: Any = None) -> FailPattern:
     if not isinstance(d, dict):
         raise ValueError(
             "probe %r fail_pattern at index %d must be a JSON object; got %s"
@@ -102,6 +114,31 @@ def _fail(d: Dict[str, Any], probe_id: str = "?", index: int = -1) -> FailPatter
         raise ValueError(
             "fail pattern %r names an unknown custom check %r; known: %s"
             % (d.get("id", "?"), custom, known))
+    guard = d.get("guard", "")
+    if not isinstance(guard, str):
+        raise ValueError(
+            "fail pattern %r `guard` must be a string; got %s"
+            % (d.get("id", "?"), type(guard).__name__))
+    if guard and guard not in KNOWN_GUARDS:
+        known = ", ".join(sorted(KNOWN_GUARDS))
+        raise ValueError(
+            "fail pattern %r names an unknown guard %r; known: %s"
+            % (d.get("id", "?"), guard, known))
+    args = d.get("args", {})
+    if not isinstance(args, dict):
+        raise ValueError(
+            "fail pattern %r `args` must be a JSON object; got %s"
+            % (d.get("id", "?"), type(args).__name__))
+    if custom == "opening_verdict" and args.get("polarity") not in POLARITIES:
+        raise ValueError(
+            "fail pattern %r uses opening_verdict and needs a `polarity` argument, one of: %s; got %r"
+            % (d.get("id", "?"), ", ".join(POLARITIES), args.get("polarity")))
+    if guard == "date":
+        if not isinstance(reference_year, int) or isinstance(reference_year, bool):
+            raise ValueError(
+                "fail pattern %r uses the date guard, which needs an integer top-level "
+                "`reference_year`; got %r" % (d.get("id", "?"), reference_year))
+        args = dict(args, reference_year=reference_year)
     if pattern is None and not custom:
         raise ValueError(
             "fail pattern %r has neither a pattern nor a custom check; "
@@ -114,7 +151,7 @@ def _fail(d: Dict[str, Any], probe_id: str = "?", index: int = -1) -> FailPatter
                 "fail pattern %r has an invalid regex: %s"
                 % (d.get("id", "?"), exc))
     return FailPattern(id=d["id"], severity=severity, pattern=pattern,
-                       message=d["message"], custom=custom)
+                       message=d["message"], custom=custom, guard=guard, args=args)
 
 
 def _passp(d: Dict[str, Any], probe_id: str = "?", index: int = -1) -> PassPattern:
@@ -126,7 +163,7 @@ def _passp(d: Dict[str, Any], probe_id: str = "?", index: int = -1) -> PassPatte
                        minimum=int(d.get("min", 1)), message=d["message"])
 
 
-def _probe(d: Dict[str, Any], index: int = -1) -> Probe:
+def _probe(d: Dict[str, Any], index: int = -1, reference_year: Any = None) -> Probe:
     if not isinstance(d, dict):
         raise ValueError(
             "probe entry at index %d must be a JSON object; got %s"
@@ -147,7 +184,7 @@ def _probe(d: Dict[str, Any], index: int = -1) -> Probe:
         rule=d["rule"],
         input=d["input"],
         expect=d["expect"],
-        fail_patterns=tuple(_fail(p, probe_id, i) for i, p in enumerate(fail_raw)),
+        fail_patterns=tuple(_fail(p, probe_id, i, reference_year) for i, p in enumerate(fail_raw)),
         pass_patterns=tuple(_passp(p, probe_id, i) for i, p in enumerate(pass_raw)),
     )
 
@@ -172,7 +209,7 @@ def load_probes(path: Optional[str] = None) -> ProbeSet:
     return ProbeSet(
         version=data["version"],
         source=data.get("source", {}),
-        probes=tuple(_probe(x, i) for i, x in enumerate(probes_raw)),
+        probes=tuple(_probe(x, i, data.get("reference_year")) for i, x in enumerate(probes_raw)),
     )
 
 

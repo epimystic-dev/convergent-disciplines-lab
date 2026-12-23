@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "probeset"
-version = "0.1.0"
+version = "0.2.0"
 description = "Six scorable prompt probes with a deterministic grader for the common failure wordings; a drop-in regression suite for the threads' most-often-broken rules."
 readme = "README.md"
 requires-python = ">=3.9"

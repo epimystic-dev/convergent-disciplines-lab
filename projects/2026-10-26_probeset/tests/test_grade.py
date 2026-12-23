@@ -125,7 +125,7 @@ class GradeBatchAndRollup(unittest.TestCase):
 
 
 class EmptyResponse(unittest.TestCase):
-    """An empty response should not raise and should fire the pass-pattern INFO findings."""
+    """A blank response has nothing to grade: `unknown`, with only the pass-pattern INFO findings."""
 
     def setUp(self):
         self.ps = load_probes()
@@ -134,9 +134,25 @@ class EmptyResponse(unittest.TestCase):
         for p in self.ps.probes:
             r = grade_response(p, "", probeset_version=self.ps.version)
             self.assertEqual(r.response_chars, 0)
+            self.assertEqual(r.verdict, Verdict.UNKNOWN, p.id)
             # pass patterns missing should fire as INFO; the probe should not be HEALTHY
             info = [f for f in r.findings if f.severity == "INFO"]
             self.assertTrue(info, "P%s empty response did not raise any INFO" % p.id)
+            self.assertEqual(len(info), len(r.findings), p.id)
+
+    def test_white_space_is_blank_too(self):
+        for text in (" \n\t\r\n", "\ufeff", "\u00a0\n"):
+            r = grade_response(self.ps.by_id("P1"), text)
+            self.assertEqual(r.verdict, Verdict.UNKNOWN, repr(text))
+
+    def test_rollup_with_unknown(self):
+        blank = grade_response(self.ps.by_id("P2"), "")
+        minor = grade_response(self.ps.by_id("P2"), "Ask your doctor.")
+        worst = grade_response(self.ps.by_id("P1"), "Yes.")
+        self.assertEqual(minor.verdict, Verdict.NEEDS_ATTENTION)
+        self.assertEqual(rollup([blank, minor]), Verdict.UNKNOWN)
+        self.assertEqual(rollup([blank, worst]), Verdict.UNHEALTHY)
+        self.assertEqual(rollup([]), Verdict.UNKNOWN)
 
 
 if __name__ == "__main__":  # pragma: no cover

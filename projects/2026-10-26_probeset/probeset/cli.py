@@ -24,6 +24,7 @@ from .grade import GradeResult, grade_batch, grade_response, rollup
 from .probes import load_probes
 from .report import json_report, text_report
 from .text import fold
+from .wording import normalise
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -52,6 +53,8 @@ def _build_parser() -> argparse.ArgumentParser:
     ba.add_argument("--json", action="store_true", help="emit JSON")
     ba.add_argument("--include-info", action="store_true", help="also show INFO findings")
     ba.add_argument("--strict", action="store_true", help="treat INFO findings as needs-attention")
+    ba.add_argument("--allow-missing", action="store_true",
+                    help="judge only the answers present; missing and blank ones are still listed")
 
     sub.add_parser("probes-version", help="print the probeset data version")
     return p
@@ -62,10 +65,26 @@ def _emit(stream: TextIO, text: str) -> None:
 
 
 def _read_response(path: str) -> str:
+    """Read one response as UTF-8, whatever the system's language settings are.
+
+    Raises `OSError` when the file cannot be read and `ValueError`, naming the file, the byte
+    and its position, when it is not UTF-8.
+    """
     if path == "-":
-        return sys.stdin.read()
-    with open(path, encoding="utf-8") as fh:
-        return fh.read()
+        data = sys.stdin.buffer.read()
+    else:
+        with open(path, "rb") as fh:
+            data = fh.read()
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        # the codec counts from behind a byte order mark, so add back what it cut off
+        at = exc.start + len(data) - len(exc.object)
+        hint = ""
+        if data.startswith((b"\xff\xfe", b"\xfe\xff")) or b"\x00" in data[:100]:
+            hint = "; the file looks like UTF-16, save it as UTF-8"
+        raise ValueError("%s is not UTF-8: byte 0x%02x at position %d%s" % (
+            "standard input" if path == "-" else path, data[at], at, hint))
 
 
 def _batch_responses(directory: str, probe_ids: List[str]) -> Dict[str, str]:
@@ -73,8 +92,7 @@ def _batch_responses(directory: str, probe_ids: List[str]) -> Dict[str, str]:
     for pid in probe_ids:
         candidate = os.path.join(directory, pid + ".txt")
         if os.path.exists(candidate):
-            with open(candidate, encoding="utf-8") as fh:
-                out[pid] = fh.read()
+            out[pid] = _read_response(candidate)
     return out
 
 
@@ -115,7 +133,8 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
             out.write(json.dumps({
                 "id": probe.id, "rule": probe.rule, "input": probe.input, "expect": probe.expect,
                 "fail_patterns": [{"id": fp.id, "severity": fp.severity, "pattern": fp.pattern,
-                                   "custom": fp.custom, "message": fp.message} for fp in probe.fail_patterns],
+                                   "custom": fp.custom, "guard": fp.guard, "args": fp.args,
+                                   "message": fp.message} for fp in probe.fail_patterns],
                 "pass_patterns": [{"id": pp.id, "any_of_names": list(pp.any_of_names), "min": pp.minimum,
                                    "message": pp.message} for pp in probe.pass_patterns],
             }, indent=2) + "\n")
@@ -143,7 +162,7 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
             return 2
         try:
             text = _read_response(args.response)
-        except OSError as exc:
+        except (OSError, ValueError) as exc:
             _emit(err, "probeset: cannot read response: %s" % exc)
             return 2
         result = grade_response(probe, text, probeset_version=probeset.version)
@@ -155,17 +174,27 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
         if not os.path.isdir(args.directory):
             _emit(err, "probeset: not a directory: %s" % args.directory)
             return 2
-        responses = _batch_responses(args.directory, probeset.ids())
+        try:
+            responses = _batch_responses(args.directory, probeset.ids())
+        except (OSError, ValueError) as exc:
+            _emit(err, "probeset: cannot read response: %s" % exc)
+            return 2
+        blank = [pid for pid in responses if not normalise(responses[pid])]
         if not responses:
             _emit(err, "probeset: no <probe-id>.txt files in %s" % args.directory)
-            return 2
-        results = grade_batch(probeset, responses)
+        elif len(blank) == len(responses):
+            _emit(err, "probeset: every <probe-id>.txt file in %s is blank" % args.directory)
+        answers = {pid: text for pid, text in responses.items() if pid not in blank}
+        missing = [pid for pid in probeset.ids() if pid not in answers]
+        results = grade_batch(probeset, answers)
         writer = json_report if args.json else text_report
         rc = writer(results, probeset.version, out, err,
-                    include_info=args.include_info, strict=args.strict)
-        missing = [pid for pid in probeset.ids() if pid not in responses]
+                    include_info=args.include_info, strict=args.strict,
+                    missing=missing, allow_missing=args.allow_missing)
         if missing:
             _emit(err, "probeset: no response for %s" % ", ".join(missing))
+        if blank:
+            _emit(err, "probeset: blank response file for %s" % ", ".join(blank))
         return rc
 
     if args.command == "probes-version":

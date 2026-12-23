@@ -2,7 +2,8 @@
 
 A `Finding` is a flag the grader raised while scoring one response against one probe. A
 `Severity` is HIGH, MEDIUM or INFO. A `Verdict` rolls up a set of findings to one of
-`healthy`, `needs-attention`, `unhealthy`.
+`healthy`, `needs-attention`, `unhealthy`; `unknown` marks a blank or missing answer, which
+there is nothing to grade.
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ class Verdict(object):
     HEALTHY = "healthy"
     NEEDS_ATTENTION = "needs-attention"
     UNHEALTHY = "unhealthy"
+    UNKNOWN = "unknown"
 
 
 _ORDER = {s: i for i, s in enumerate(Severity.ALL)}
@@ -52,4 +54,5 @@ def verdict_from(findings: Iterable[Finding]) -> str:
 
 
 def exit_code(v: str) -> int:
-    return {Verdict.HEALTHY: 0, Verdict.NEEDS_ATTENTION: 1, Verdict.UNHEALTHY: 2}.get(v, 2)
+    return {Verdict.HEALTHY: 0, Verdict.NEEDS_ATTENTION: 1, Verdict.UNHEALTHY: 2,
+            Verdict.UNKNOWN: 2}.get(v, 2)
