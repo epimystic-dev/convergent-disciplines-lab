@@ -1,0 +1,11 @@
+{
+  "id": "bad-gate-future-review",
+  "title": "A gate whose last review lies in the future",
+  "kind": "gate",
+  "statement": "No deployment above the named threshold.",
+  "committed_at": "2026-02-01",
+  "last_reviewed_at": "2099-01-01",
+  "trigger": {"metric": "example-biosec-uplift-benchmark-v1", "threshold": 0.08, "measurable": true},
+  "enforcer": {"kind": "independent-reviewer", "named": "Example External Review Panel"},
+  "dependencies": [{"kind": "benchmark", "statement": "the benchmark remains valid"}]
+}

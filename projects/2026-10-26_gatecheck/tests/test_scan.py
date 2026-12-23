@@ -20,7 +20,7 @@ import tempfile
 import unittest
 
 from gatecheck.scan import scan_record, scan_records
-from tests.support import load, ok, run_cli, run_main
+from tests.support import AS_OF, load, ok, run_cli, run_main
 
 
 class ScanRecordRejectsNonDict(unittest.TestCase):
@@ -47,7 +47,7 @@ class ScanRecordRejectsNonDict(unittest.TestCase):
 
     def test_valid_dict_still_scans(self):
         rec = load(ok("gate_healthy"))
-        result = scan_record(rec)
+        result = scan_record(rec, as_of=AS_OF)
         self.assertEqual(result.subject, "ex-gate-biosec-v1")
         self.assertEqual(result.verdict, "healthy")
 
@@ -62,7 +62,7 @@ class ScanRecordsNamesTheIndex(unittest.TestCase):
 
     def test_all_good_records_pass_through(self):
         rec = load(ok("gate_healthy"))
-        results = scan_records([rec, rec])
+        results = scan_records([rec, rec], as_of=AS_OF)
         self.assertEqual(len(results), 2)
         self.assertEqual(results[0].subject, "ex-gate-biosec-v1")
 

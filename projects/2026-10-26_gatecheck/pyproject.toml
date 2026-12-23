@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gatecheck"
-version = "0.1.0"
+version = "0.2.0"
 description = "Linter for commitment records against the gate-versus-target discipline: trigger, enforcer, dependencies, and the scope of any escape clause."
 readme = "README.md"
 requires-python = ">=3.9"

@@ -1,0 +1,14 @@
+{
+  "id": "bad-gate-escape-scope-broad",
+  "title": "A gate whose escape clause covers far more than the trigger",
+  "kind": "gate",
+  "statement": "No deployment above the named threshold, except for strategic releases.",
+  "committed_at": "2026-02-01",
+  "last_reviewed_at": "2026-10-01",
+  "trigger": {"metric": "example-biosec-uplift-benchmark-v1", "threshold": 0.08, "measurable": true},
+  "enforcer": {"kind": "independent-reviewer", "named": "Example External Review Panel"},
+  "dependencies": [{"kind": "benchmark", "statement": "the benchmark remains valid"}],
+  "escape_clauses": [
+    {"statement": "except for strategic releases", "scope": "all deployments"}
+  ]
+}

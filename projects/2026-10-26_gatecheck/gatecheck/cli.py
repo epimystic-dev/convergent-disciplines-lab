@@ -1,7 +1,7 @@
 """gatecheck command line.
 
   scan FILE          lint one commitment record, a JSON array of records or JSONL
-  rules              list the twelve rules
+  rules              list the fourteen rules
   show RULE          one rule in full
   validate FILE      schema-only check against commitment.schema.json
   schema             print the commitment schema
@@ -20,7 +20,7 @@ from typing import Any, Dict, List, Optional, Sequence, TextIO
 
 from . import __version__
 from .findings import Finding, Severity, Verdict, exit_code, sort_findings
-from .rules import ALL_RULES, by_id
+from .rules import ALL_RULES, by_id, read_date
 from .scan import ScanResult, rollup, scan_record, scan_records
 from .schema import SCHEMA_PATH, SchemaError, Validator, load_schema
 from .text import fold
@@ -39,6 +39,7 @@ def _build_parser() -> argparse.ArgumentParser:
     sc.add_argument("--strict", action="store_true", help="treat INFO findings as needs-attention")
     sc.add_argument("--include-info", action="store_true", help="also show INFO findings")
     sc.add_argument("--disable", action="append", default=[], help="disable a rule by id (may be repeated)")
+    sc.add_argument("--as-of", metavar="YYYY-MM-DD", help="judge the dates as of this day instead of today")
 
     ru = sub.add_parser("rules", help="list the rule set")
     ru.add_argument("--json", action="store_true", help="emit JSON")
@@ -61,23 +62,27 @@ def _emit(stream: TextIO, text: str) -> None:
 
 
 def _records(path: str) -> List[Dict[str, Any]]:
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         raw = fh.read()
-    stripped = raw.strip()
-    if not stripped:
+    if not raw.strip():
         return []
     try:
-        data = json.loads(stripped)
+        data = json.loads(raw)
         return data if isinstance(data, list) else [data]
-    except json.JSONDecodeError:
-        out = []
-        for n, line in enumerate(raw.splitlines(), 1):
-            if line.strip():
-                try:
-                    out.append(json.loads(line))
-                except json.JSONDecodeError as exc:
-                    raise ValueError("line %d is not JSON (%s)" % (n, exc.msg))
-        return out
+    except json.JSONDecodeError as exc:
+        whole = ValueError("not valid JSON at line %d, column %d (%s)" % (exc.lineno, exc.colno, exc.msg))
+    # One record per line, but only if the first record really stands on a line of its own;
+    # otherwise the error belongs to the file as a whole.
+    out: List[Dict[str, Any]] = []
+    for n, line in enumerate(raw.split("\n"), 1):
+        if line.strip():
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError as exc:
+                if not out:
+                    raise whole
+                raise ValueError("line %d is not JSON (%s)" % (n, exc.msg))
+    return out
 
 
 def _scan_output_text(results: List[ScanResult], out: TextIO, err: TextIO,
@@ -109,7 +114,8 @@ def _scan_output_json(results: List[ScanResult], out: TextIO, err: TextIO,
             if r.verdict == Verdict.HEALTHY and any(f.severity == Severity.INFO for f in r.findings):
                 v = Verdict.NEEDS_ATTENTION
                 break
-    payload = {"tool": "gatecheck", "version": __version__, "verdict": v, "results": []}
+    payload = {"tool": "gatecheck", "version": __version__, "verdict": v,
+               "as_of": results[0].to_dict()["as_of"], "results": []}
     for r in results:
         d = r.to_dict()
         d["findings"] = [f.to_dict() for f in r.findings
@@ -130,6 +136,17 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
         return 0
 
     if args.command == "scan":
+        known = [r.id for r in ALL_RULES]
+        for rule_id in args.disable:
+            if rule_id not in known:
+                _emit(err, "gatecheck: --disable: no rule with id %r; valid ids: %s" % (rule_id, ", ".join(known)))
+                return 2
+        as_of = None
+        if args.as_of is not None:
+            as_of = read_date(args.as_of)
+            if as_of is None:
+                _emit(err, "gatecheck: --as-of: %r is not a date; write it as YYYY-MM-DD" % args.as_of)
+                return 2
         try:
             records = _records(args.path)
         except OSError as exc:
@@ -142,7 +159,7 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
             _emit(err, "gatecheck: no records in %s" % args.path)
             return 2
         try:
-            results = scan_records(records, disabled=args.disable)
+            results = scan_records(records, disabled=args.disable, as_of=as_of)
         except ValueError as exc:
             _emit(err, "gatecheck: %s" % exc)
             return 2

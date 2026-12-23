@@ -29,6 +29,7 @@
       "properties": {
         "statement": {"type": "string"},
         "metric": {"type": "string", "description": "a named measurable, or a reference to one"},
+        "sub_metrics": {"type": "array", "description": "narrower measurables within the metric that an escape clause may name as its scope", "items": {"type": "string"}},
         "threshold": {"description": "the value or interval at which the trigger fires"},
         "measurement_window": {"type": "string"},
         "measurable": {"type": "boolean"}

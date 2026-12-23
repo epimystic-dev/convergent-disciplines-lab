@@ -8,7 +8,7 @@ the measurable signal.
 
 > Part of [convergent-disciplines-lab](https://github.com/epimystic-dev/convergent-disciplines-lab).
 > Clean-room reference implementation of Rule A11 from the threads (CC-BY-SA-4.0), with
-> twelve rules, a schema, and a scanner this lab's own.
+> fourteen rules, a schema, and a scanner this lab's own.
 
 ## The problem
 
@@ -32,17 +32,26 @@ git clone https://github.com/epimystic-dev/convergent-disciplines-lab.git
 cd convergent-disciplines-lab/projects/2026-10-26_gatecheck
 python -m pip install -e .           # Python 3.9+, standard library only
 
-python -m gatecheck rules                                             # the twelve rules
+python -m gatecheck rules                                             # the fourteen rules
 python -m gatecheck show GATE-007                                     # one rule in full
-python -m gatecheck scan examples/conforming/gate_healthy.json        # healthy; rc 0
+python -m gatecheck scan examples/conforming/gate_healthy.json --as-of 2026-12-01  # healthy; rc 0
 python -m gatecheck scan examples/non_conforming/escape_broader.json  # unhealthy; rc 2
 python -m gatecheck validate examples/non_conforming/unknown_kind.json  # schema-only; rc 2
 python -m gatecheck schema > commitment.schema.json                   # the schema
 ```
 
 Exit codes follow the lab contract: `0` healthy, `1` needs-attention (MEDIUM only or INFO
-under `--strict`), `2` unhealthy (any HIGH, unreadable input, or schema violation under
-`validate`).
+under `--strict`), `2` unhealthy (any HIGH, unreadable input, a schema violation, an unknown
+rule id, or an invalid `--as-of` date).
+
+`GATE-009` compares the record's dates with today. Give a date to repeat an earlier scan with
+the same result, or to see what a later one will say:
+
+```
+python -m gatecheck scan path.json --as-of 2026-12-01
+```
+
+The JSON output records the date used as `as_of`.
 
 Scan a JSONL file or a JSON array in one shot:
 
@@ -60,6 +69,8 @@ python -m gatecheck scan path.json --disable GATE-003 --disable GATE-006
 ## Library
 
 ```python
+from datetime import date
+
 from gatecheck import scan_record
 
 record = {
@@ -72,7 +83,7 @@ record = {
     "enforcer": {"kind": "independent-reviewer", "named": "External Review Panel"},
     "dependencies": [{"kind": "benchmark", "statement": "the benchmark remains valid"}],
 }
-result = scan_record(record)
+result = scan_record(record, as_of=date(2026, 12, 1))  # leave out as_of to use today
 print(result.verdict)        # 'healthy'
 print(result.findings)       # ()
 ```
@@ -81,15 +92,16 @@ print(result.findings)       # ()
 
 The commitment schema lives at `gatecheck/data/commitment.schema.json` (printable with
 `python -m gatecheck schema`). The required fields are `id`, `title`, `kind`,
-`committed_at`; everything else is optional but the twelve rules fire against missing
-substance.
+`committed_at`; everything else is optional but the fourteen rules fire against missing
+substance. Dates are written `YYYY-MM-DD`, optionally followed by an ISO time. Every
+rule treats a string of only spaces as missing.
 
 Key fields:
 
 | Field | For | Carries |
 |---|---|---|
 | `kind` | all | `gate` (promise not to do X) or `target` (promise to do X) |
-| `trigger` | gates | `statement`, `metric`, `threshold`, `measurement_window`, `measurable` |
+| `trigger` | gates | `statement`, `metric`, `threshold`, `measurement_window`, `measurable`, and `sub_metrics`: an array of narrower measurables that an escape clause may name |
 | `enforcer` | all | `kind` (self-attested / internal / independent / regulator / contractual), `named`, `escalation`, `external_check` |
 | `dependencies` | gates | an array of `{kind, statement}` entries: external facts whose change would alter the gate |
 | `escape_clauses` | all | an array of `{statement, scope, competitor_contingent, named_competitor, trigger_metric}` entries |
@@ -98,31 +110,39 @@ Key fields:
 | `committed_at`, `last_reviewed_at`, `derived_from` | all | provenance and freshness |
 
 The schema is deliberately permissive: `additionalProperties` is `true`, so an organisation
-can add its own fields and still pass. The discipline is in the rules, not in the schema.
+can add its own fields and still pass. A scan reports every departure from the schema as
+`GATE-000`; the discipline itself is in the other rules.
 
 ## The rules
 
-Twelve rules, severities HIGH / MEDIUM / INFO, every one documented. `python -m gatecheck
+Fourteen rules, severities HIGH / MEDIUM / INFO, every one documented. `python -m gatecheck
 rules` prints the registry; `python -m gatecheck show GATE-007` prints one rule in full.
 
 | ID | Severity | Applies to | Rule |
 |---|---|---|---|
+| `GATE-000` | HIGH | any | the record must match the commitment schema; one finding per error, with its path |
 | `GATE-001` | HIGH | gate | a gate must declare a trigger (a gate without a trigger is a hope) |
-| `GATE-002` | HIGH | gate | a gate must declare an enforcer (name who or what checks and enforces) |
+| `GATE-002` | HIGH | gate | a gate must declare an enforcer and name it in `enforcer.named`, unless it is self-attested |
 | `GATE-003` | MEDIUM | gate | self-attested enforcement is weaker than independent / regulatory / contractual |
 | `GATE-004` | MEDIUM | any | a competitor-contingent clause must name the competitor and the metric |
 | `GATE-005` | MEDIUM | any | a commitment must have `committed_at` and `last_reviewed_at` dates |
 | `GATE-006` | INFO | gate | declare dependencies so an auditor can watch what the gate rests on |
-| `GATE-007` | HIGH | any | an escape clause must have `scope` or a `trigger_metric` matching the gate's trigger |
+| `GATE-007` | HIGH | any | an escape clause must be scoped to the metric the commitment is bound to, or to one of its `sub_metrics` |
 | `GATE-008` | HIGH | target | a target must declare `target_metric` and `target_deadline` |
-| `GATE-009` | MEDIUM | any | `last_reviewed_at` more than 365 days ago, or before `committed_at` |
+| `GATE-009` | MEDIUM | any | `last_reviewed_at` more than 365 days before the scan date or before `committed_at`; either date after the scan date |
 | `GATE-010` | HIGH | any | unknown `kind` (must be `gate` or `target`) |
-| `GATE-011` | MEDIUM | gate | the trigger has no metric and is not marked `measurable: true` |
+| `GATE-011` | MEDIUM or INFO | gate | the trigger names no `metric`; INFO if it is declared `measurable: false` with a `measurement_window` |
 | `GATE-012` | MEDIUM | any | `externally_verifiable: true` but the enforcer has no `external_check` |
+| `GATE-013` | MEDIUM | any | `committed_at`, `last_reviewed_at` or `target_deadline` is not a readable date |
 
-GATE-007 is the central rule: a competitor-contingent clause with no named signal, or a
-clause whose `trigger_metric` differs from the gate's, is the shape of the pledges the
-industry-watch finding flagged.
+GATE-007 is the central rule: an escape clause that is not tied to what the commitment is
+about is the shape of the pledges the industry-watch finding flagged. Each clause's `scope`
+must be `trigger.metric` for a gate or `target_metric` for a target, or be listed in
+`trigger.sub_metrics`; letter case and surrounding spaces do not matter. If `scope` is blank,
+`trigger_metric` is used instead, except on a competitor-contingent clause: there it names the
+competitor's signal, which `GATE-004` asks for, and cannot stand in for the scope. A clause
+written as plain text has no scope. A gate that has escape clauses but no `trigger.metric` is
+reported once.
 
 ## Honest scope
 
@@ -139,22 +159,43 @@ industry-watch finding flagged.
 - The staleness threshold (365 days for `GATE-009`) is a default. For slower-moving domains
   longer intervals may be defensible; use `--disable GATE-009` and declare the review cadence
   elsewhere.
-- The schema is a **minimal draft-07 subset**; the bundled validator supports required,
-  properties, type, enum, minLength, items and additionalProperties. If a user adds a complex
-  schema extension that uses features beyond that subset, swap in the `jsonschema` package.
+- The bundled validator implements a **small subset of JSON Schema**, listed at the top of
+  `gatecheck/schema.py`. It enforces `additionalProperties: false`, and it refuses to load a
+  schema that uses a keyword outside the subset instead of ignoring it. If you extend the
+  schema beyond that, swap in the `jsonschema` package.
 
 ## Known false positives
 
 - A gate whose trigger is deliberately open-ended (`"we will revisit this gate quarterly in
   light of new eval results"`) will fire `GATE-011` because the trigger has no fixed metric.
-  Either declare `measurable: false` with a human-readable `measurement_window`, or disable
-  the rule for that record.
-- A gate that passes `GATE-004` has at least one of `named_competitor` and `trigger_metric`;
-  it does not have *both*. If an organisation wants both to be required, add a project-local
-  rule.
+  Declare `measurable: false` with a human-readable `measurement_window`: the finding drops to
+  INFO, which does not affect the verdict unless `--strict` is given. Marking the trigger
+  `measurable: true` without naming a metric does not clear it.
+- `GATE-004` requires *both* `named_competitor` and `trigger_metric`. A clause that names only
+  one of them still fires.
+- `GATE-007` compares names, not meaning. A scope written as free text fires even if it is
+  narrow; name the metric, or list the narrower measurable in `trigger.sub_metrics`.
 - `GATE-009` is a strict time threshold. A commitment whose `last_reviewed_at` is exactly
-  365 days ago passes; 366 fires. Teams that want warning before the hard threshold should
-  schedule their own alert.
+  365 days before the scan date passes; 366 fires. Teams that want warning before the hard
+  threshold can scan with a later `--as-of` date.
+- `GATE-013` fires on a date a person can read but the tool cannot, such as `Q4 2027`. Write
+  the last day of the period instead.
+
+## Changes in 0.2.0
+
+0.2.0 is stricter than 0.1.0, so a record that passed before can fail now:
+
+- `GATE-000` and `GATE-013` are new: a record that does not match the schema (for example one
+  without `kind`) and a date that cannot be read are reported instead of passed over.
+- `GATE-007` checks every escape clause of gates and targets, including plain-text clauses and
+  gates whose trigger names no metric. A free-text `scope` fails until it names the metric or
+  is listed in the new field `trigger.sub_metrics`.
+- `GATE-002` asks for `enforcer.named`, `GATE-009` also reports dates in the future, and
+  `GATE-011` is no longer cleared by `measurable: true` alone; its documented remedy now works.
+- `--as-of` and the library argument `as_of` set the date of the scan. `Rule.check` takes
+  `as_of` as well.
+- `--disable` with an unknown rule id exits with 2. JSON files may start with a byte order
+  mark, and a syntax error is reported at the line where it is.
 
 ## How it is made
 

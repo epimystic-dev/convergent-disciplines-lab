@@ -1,0 +1,14 @@
+{
+  "id": "bad-gate-escape-unnamed-trigger",
+  "title": "A gate with an escape clause and a trigger that names no metric",
+  "kind": "gate",
+  "statement": "No deployment of a dangerous model, except in exceptional circumstances.",
+  "committed_at": "2026-02-01",
+  "last_reviewed_at": "2026-10-01",
+  "trigger": {"statement": "the model is dangerous", "measurable": true},
+  "enforcer": {"kind": "independent-reviewer", "named": "Example External Review Panel"},
+  "dependencies": [{"kind": "benchmark", "statement": "the benchmark remains valid"}],
+  "escape_clauses": [
+    {"statement": "except in exceptional circumstances", "scope": "example-biosec-uplift-benchmark-v1"}
+  ]
+}

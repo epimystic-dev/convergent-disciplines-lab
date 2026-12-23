@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from gatecheck.schema import SCHEMA_PATH, Validator, load_schema
+from gatecheck.schema import SCHEMA_PATH, SchemaError, Validator, load_schema
 from tests.support import bad, load, ok
 
 
@@ -45,6 +45,30 @@ class SchemaCatchesNonConforming(unittest.TestCase):
         rec["custom_field"] = {"any": "value"}
         errs = Validator(load_schema()).errors(rec)
         self.assertEqual(errs, [], errs)
+
+
+class StrictValidator(unittest.TestCase):
+    """The validator refuses what it does not implement and checks what it claims to."""
+
+    def test_unsupported_keyword_is_refused(self):
+        with self.assertRaises(SchemaError):
+            Validator({"type": "object", "minProperties": 1})
+
+    def test_additional_properties_false_is_enforced(self):
+        v = Validator({"type": "object", "additionalProperties": False, "properties": {"a": {}}})
+        self.assertEqual(v.errors({"a": 1}), [])
+        self.assertEqual(len(v.errors({"a": 1, "b": 2})), 1)
+
+    def test_true_is_not_a_number(self):
+        for wanted in ("number", "integer"):
+            self.assertEqual(len(Validator({"type": wanted}).errors(True)), 1)
+            self.assertEqual(Validator({"type": wanted}).errors(1), [])
+
+    def test_list_of_types(self):
+        v = Validator({"type": ["string", "null"]})
+        self.assertEqual(v.errors(None), [])
+        self.assertEqual(v.errors("x"), [])
+        self.assertEqual(len(v.errors(1)), 1)
 
 
 class SchemaLoad(unittest.TestCase):

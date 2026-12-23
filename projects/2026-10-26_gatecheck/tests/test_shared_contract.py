@@ -23,7 +23,7 @@ class SharedContract(unittest.TestCase):
         self.assertEqual(run_cli("--no-such-flag").returncode, 2)
 
     def test_clean_input(self):
-        r = run_cli("scan", ok("gate_healthy"))
+        r = run_cli("scan", ok("gate_healthy"), "--as-of", "2026-12-01")
         self.assertEqual(r.returncode, 0, (r.stdout, r.stderr))
 
     def test_dirty_input(self):
@@ -70,7 +70,7 @@ class LegacyConsole(unittest.TestCase):
             }
             with open(path, "w", encoding="utf-8") as fh:
                 _json.dump(data, fh)
-            r = self._run("scan", path)
+            r = self._run("scan", path, "--as-of", "2026-12-01")
             self.assertEqual(r.returncode, 0)
             self.assertIn(b"<U+", r.stdout)
 

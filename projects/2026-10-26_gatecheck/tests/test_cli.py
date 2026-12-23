@@ -7,12 +7,12 @@ import os
 import tempfile
 import unittest
 
-from tests.support import bad, ok, run_cli
+from tests.support import bad, load, ok, run_cli, run_main
 
 
 class Scan(unittest.TestCase):
     def test_scan_healthy_json(self):
-        r = run_cli("scan", ok("gate_healthy"), "--json")
+        r = run_cli("scan", ok("gate_healthy"), "--json", "--as-of", "2026-12-01")
         self.assertEqual(r.returncode, 0, r.stderr)
         payload = json.loads(r.stdout)
         self.assertEqual(payload["verdict"], "healthy")
@@ -25,7 +25,7 @@ class Scan(unittest.TestCase):
         self.assertIn(b"unhealthy", r.stderr)
 
     def test_scan_strict_promotes_info(self):
-        r = run_cli("scan", bad("gate_no_deps"), "--strict")
+        r = run_cli("scan", bad("gate_no_deps"), "--strict", "--as-of", "2026-12-01")
         self.assertEqual(r.returncode, 1)
 
     def test_scan_include_info_shows_info(self):
@@ -33,7 +33,7 @@ class Scan(unittest.TestCase):
         self.assertIn(b"GATE-006", r.stdout)
 
     def test_scan_disable_rule(self):
-        r = run_cli("scan", bad("gate_self_attested"), "--disable", "GATE-003")
+        r = run_cli("scan", bad("gate_self_attested"), "--disable", "GATE-003", "--as-of", "2026-12-01")
         self.assertEqual(r.returncode, 0, (r.stdout, r.stderr))
 
     def test_scan_array_of_records(self):
@@ -62,7 +62,7 @@ class Scan(unittest.TestCase):
             fh.write(json.dumps(a) + "\n")
             fh.write(json.dumps(b) + "\n")
         try:
-            r = run_cli("scan", path)
+            r = run_cli("scan", path, "--as-of", "2026-12-01")
             self.assertEqual(r.returncode, 0, (r.stdout, r.stderr))
         finally:
             os.unlink(path)
@@ -91,17 +91,66 @@ class Scan(unittest.TestCase):
             os.unlink(path)
 
 
+class DisableUnknownRule(unittest.TestCase):
+    def test_unknown_id_lists_the_valid_ids_and_exits_2(self):
+        rc, out, err = run_main("scan", ok("gate_healthy"), "--as-of", "2026-12-01", "--disable", "GATE-999")
+        self.assertEqual(rc, 2)
+        self.assertEqual(out, "")
+        self.assertIn("GATE-999", err)
+        self.assertIn("GATE-000", err)
+        self.assertIn("GATE-013", err)
+
+
+class ReadingFiles(unittest.TestCase):
+    """Written at test time: raw non-ASCII bytes stay out of the committed fixtures."""
+
+    def _run(self, command: str, body: bytes):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "rec.json")
+            with open(path, "wb") as fh:
+                fh.write(body)
+            args = ["--as-of", "2026-12-01"] if command == "scan" else []
+            return run_main(command, path, *args)
+
+    def test_byte_order_mark_is_harmless(self):
+        body = b"\xef\xbb\xbf" + json.dumps(load(ok("gate_healthy"))).encode("ascii")
+        for command in ("scan", "validate"):
+            rc, _, err = self._run(command, body)
+            self.assertEqual(rc, 0, (command, err))
+
+    def test_syntax_error_is_reported_where_it_is(self):
+        body = b'\n{\n  "id": "x",\n  "title": oops\n}\n'
+        for command in ("scan", "validate"):
+            rc, _, err = self._run(command, body)
+            self.assertEqual(rc, 2)
+            self.assertIn("line 4, column 12", err)
+
+    def test_broken_second_line_of_a_line_file_is_named(self):
+        body = json.dumps(load(ok("gate_healthy"))).encode("ascii") + b'\n{"id": oops}\n'
+        for command in ("scan", "validate"):
+            rc, _, err = self._run(command, body)
+            self.assertEqual(rc, 2)
+            self.assertIn("line 2 is not JSON", err)
+
+    def test_unicode_line_separator_does_not_split_a_record(self):
+        record = dict(load(ok("gate_healthy")), statement="one" + chr(0x2028) + "two")
+        line = json.dumps(record, ensure_ascii=False).encode("utf-8")
+        rc, _, err = self._run("scan", line + b"\r\n" + line + b"\r\n")
+        self.assertEqual(rc, 0, err)
+        self.assertIn("2 record(s)", err)
+
+
 class RulesAndShow(unittest.TestCase):
     def test_rules_text(self):
         r = run_cli("rules")
         self.assertEqual(r.returncode, 0)
-        self.assertIn(b"GATE-001", r.stdout)
-        self.assertIn(b"GATE-012", r.stdout)
+        self.assertIn(b"GATE-000", r.stdout)
+        self.assertIn(b"GATE-013", r.stdout)
 
     def test_rules_json(self):
         r = run_cli("rules", "--json")
         data = json.loads(r.stdout)
-        self.assertEqual(len(data), 12)
+        self.assertEqual(len(data), 14)
 
     def test_show_text(self):
         r = run_cli("show", "GATE-007")

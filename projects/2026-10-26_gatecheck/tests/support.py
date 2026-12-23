@@ -5,12 +5,18 @@ from __future__ import annotations
 import io
 import json
 import os
+import re
 import subprocess
 import sys
+from contextlib import redirect_stdout
+from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
 PKG_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXAMPLES = os.path.join(PKG_DIR, "examples")
+
+# The day the examples are judged on, so that no test depends on the real date.
+AS_OF = date(2026, 12, 1)
 
 
 def ok(name: str) -> str:
@@ -40,6 +46,20 @@ def run_main(*args: str) -> Tuple[int, str, str]:
     out, err = io.StringIO(), io.StringIO()
     rc = main(list(args), stdout=out, stderr=err)
     return rc, out.getvalue(), err.getvalue()
+
+
+def read_readme() -> str:
+    with open(os.path.join(PKG_DIR, "README.md"), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def run_readme_example() -> Dict[str, Any]:
+    """Execute the README's library example as printed there and return its variables."""
+    block = re.search(r"```python\n(.*?)```", read_readme(), re.S).group(1)
+    names: Dict[str, Any] = {}
+    with redirect_stdout(io.StringIO()):
+        exec(block, names)
+    return names
 
 
 def codes(findings) -> List[str]:

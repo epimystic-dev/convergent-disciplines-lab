@@ -1,0 +1,13 @@
+{
+  "id": "bad-target-escape-unscoped",
+  "title": "A target whose escape clause has no scope",
+  "kind": "target",
+  "statement": "The organisation will red-team 95 percent of the named capability clusters, unless resources do not allow it.",
+  "committed_at": "2026-02-01",
+  "last_reviewed_at": "2026-10-01",
+  "target_metric": "percent_of_capability_clusters_red_teamed_before_release",
+  "target_deadline": "2027-03-01",
+  "escape_clauses": [
+    {"statement": "unless resources do not allow it"}
+  ]
+}
