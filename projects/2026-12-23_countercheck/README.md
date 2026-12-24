@@ -261,4 +261,4 @@ Run the tests with `python -m unittest discover -s tests`.
 
 ## License
 
-Apache-2.0, see [`LICENSE`](LICENSE). The quotations in `DERIVATION.md` are not covered by it; they stay under the licence named there.
+Copyright 2026 the countercheck contributors. Apache-2.0, see [`LICENSE`](LICENSE). The quotations in `DERIVATION.md` are not covered by it; they stay under the licence named there.

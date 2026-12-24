@@ -230,7 +230,7 @@ The engineering contract is in [`docs/CONVENTIONS.md`](../../docs/CONVENTIONS.md
 
 ## License
 
-`gatecheck` code and schema: Apache-2.0 (`LICENSE`).
+`gatecheck` code and schema: copyright 2026 the gatecheck contributors, Apache-2.0 (`LICENSE`).
 
 The derivation of the rules from Rule A11 of the threads is an adaptation of a CC-BY-SA-4.0
 source; the rule descriptions are therefore CC-BY-SA-4.0. If you publish a modified version

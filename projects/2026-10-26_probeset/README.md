@@ -253,7 +253,7 @@ The engineering contract is in [`docs/CONVENTIONS.md`](../../docs/CONVENTIONS.md
 
 ## License
 
-`threadprobes` code: Apache-2.0 (`LICENSE`).
+`threadprobes` code: copyright 2026 the threadprobes contributors, Apache-2.0 (`LICENSE`).
 
 The probe dataset (`threadprobes/data/probes.json`) adapts material from a CC-BY-SA-4.0 source;
 the dataset itself is CC-BY-SA-4.0. If you publish a modified version of the dataset,

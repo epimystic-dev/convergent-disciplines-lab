@@ -228,7 +228,7 @@ design, the contracts and the finding rules are this lab's own and are not claim
 
 ## License
 
-Apache-2.0 for the code. See `LICENSE`. The threads data bundled in `threadkit/data/` (the
-lessons, schemas and prompts) is CC-BY-SA-4.0, as stated in
+Copyright 2026 the threadkit contributors. Apache-2.0 for the code. See `LICENSE`. The threads
+data bundled in `threadkit/data/` (the lessons, schemas and prompts) is CC-BY-SA-4.0, as stated in
 [`threads/LICENSE`](../../threads/LICENSE) and [`LICENSE-DATA.md`](LICENSE-DATA.md); it travels
 with its own licence.

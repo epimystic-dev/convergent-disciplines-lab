@@ -14,7 +14,7 @@ does what it says is a matter for its tests.
 
 **The transfer is ours.** The laws of money speak about money and ventures, X37 about one observer's
 picture of the world, X91 about when an undertaking has ended. Applying what they say to any list of
-claims is a step of this project. Nothing here is a statement by their author about this tool.
+claims is a step of this project. The books do not mention this tool.
 
 The code, the rule texts, the [README](README.md) and the examples use none of the books' text. You
 do not need this file to use the tool.
