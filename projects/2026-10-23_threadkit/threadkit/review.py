@@ -12,6 +12,25 @@ Implements:
   A12    the discourse test: were the affected consulted, and who drafted it;
   F7     coverage of the five layers; P1 the builder's four open questions.
 
+Findings (code, severity, meaning); Ostrom's principles add the `OST-` codes of
+`threadkit.cooperation`:
+  REV-001  MEDIUM        nothing is settled in practice, or nothing is open at the foundations (F1)
+  REV-002  HIGH          an objective on the system's own continuation (A3)
+  REV-003  MEDIUM        fewer than two relations named (F5)
+  REV-004  MEDIUM        shared media that are not audited (A4)
+  REV-005  MEDIUM        relations are mapped but competent action is not described (F5)
+  REV-006  MEDIUM        the political economy is left unknown (F5)
+  REV-007  HIGH or INFO  one of the three freedoms is closed (HIGH) or only partly kept (INFO) (A10)
+  REV-008  MEDIUM        pulls one of the four commons further loose (F4)
+  REV-009  INFO          replacement chosen over augmentation (K7)
+  REV-010  MEDIUM        erodes one or more of the eight capacities (D7)
+  REV-011  MEDIUM        erodes a layer of cooperation infrastructure (K5)
+  REV-012  MEDIUM        worsens a structural-demographic variable (A1)
+  REV-013  MEDIUM        none of the affected were consulted (A12)
+  REV-014  INFO          the affected were consulted but none drafted (A12)
+  REV-015  INFO          layers that the review does not cover (F7)
+  REV-016  INFO          open questions that are not recorded (P1)
+
 A review is a prompt for judgement. It is never a score, and a clean review does not mean the
 design is good: it means the questions were asked.
 """

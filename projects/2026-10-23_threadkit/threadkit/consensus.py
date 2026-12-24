@@ -4,6 +4,12 @@ Implements A5 (with M2): agreement among models trained alike is weak evidence. 
 grouped by lineage and each lineage counts once, so five copies of one model are one witness;
 a vote counts as evidence only with a diversity attestation from someone who judged the agents
 independent enough.
+
+Findings (code, severity, meaning), all for lesson A5:
+  CNS-001  MEDIUM  no diversity attestation, so the vote does not count as evidence
+  CNS-002  MEDIUM  the raw majority differs from the majority by lineage
+  CNS-003  INFO    every vote comes from one lineage: one witness
+  CNS-004  INFO    the agents of one lineage split evenly, so it casts no vote
 """
 
 from __future__ import annotations

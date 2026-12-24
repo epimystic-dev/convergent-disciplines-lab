@@ -2,8 +2,8 @@
 
 A `Finding` is a flag the grader raised while scoring one response against one probe. A
 `Severity` is HIGH, MEDIUM or INFO. A `Verdict` rolls up a set of findings to one of
-`healthy`, `needs-attention`, `unhealthy`; `unknown` marks a blank or missing answer, which
-there is nothing to grade.
+`healthy`, `needs-attention`, `unhealthy`; `unknown` marks an answer that is blank or missing,
+or could not be read or graded.
 """
 
 from __future__ import annotations

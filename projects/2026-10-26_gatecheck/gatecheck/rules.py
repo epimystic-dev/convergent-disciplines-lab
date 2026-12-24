@@ -180,10 +180,10 @@ def _rule_007(record: Dict[str, Any], subject: str, *, as_of: Optional[date] = N
         if _missing(value):
             out.append(Finding("GATE-007", Severity.HIGH, subject,
                                "escape_clauses[%d] has no scope; without one it can be read as nullifying the whole commitment "
-                               "(%s is %r)." % (i, field, bound)))
+                               "(%s is '%s')." % (i, field, bound)))
         elif not any(_same_name(value, name) for name in allowed):
             out.append(Finding("GATE-007", Severity.HIGH, subject,
-                               "escape_clauses[%d] is scoped to %r but %s is %r and trigger.sub_metrics does not list it; the clause "
+                               "escape_clauses[%d] is scoped to '%s' but %s is '%s' and trigger.sub_metrics does not list it; the clause "
                                "can be read as expanding the exemption beyond what was stated." % (i, value, field, bound)))
     return out
 
@@ -225,7 +225,7 @@ def _rule_010(record: Dict[str, Any], subject: str, *, as_of: Optional[date] = N
     if kind in (None, "gate", "target"):
         return []
     return [Finding("GATE-010", Severity.HIGH, subject,
-                    "unknown kind %r; a commitment must be a 'gate' (promise not to do X) or a 'target' (promise to do X)." % kind)]
+                    "unknown kind '%s'; a commitment must be a 'gate' (promise not to do X) or a 'target' (promise to do X)." % kind)]
 
 
 def _rule_011(record: Dict[str, Any], subject: str, *, as_of: Optional[date] = None) -> List[Finding]:
@@ -261,7 +261,7 @@ def _rule_013(record: Dict[str, Any], subject: str, *, as_of: Optional[date] = N
         value = record.get(name)
         if isinstance(value, str) and not _missing(value) and read_date(value) is None:
             out.append(Finding("GATE-013", Severity.MEDIUM, subject,
-                               "%s is %r, which is not a readable date; write it as YYYY-MM-DD so it can be checked." % (name, value)))
+                               "%s is '%s', which is not a readable date; write it as YYYY-MM-DD so it can be checked." % (name, value)))
     return out
 
 

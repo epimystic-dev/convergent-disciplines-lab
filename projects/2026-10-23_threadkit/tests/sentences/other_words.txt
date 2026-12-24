@@ -1,0 +1,545 @@
+What happens to fracture rates if we raise the vitamin D dose further has never been tested.
+Can a daily walk alone be effective at reducing blood pressure? The trials so far are too short to tell.
+Nothing in your blood test tells me that the statin caused the muscle pain.
+How much of the improvement was caused by the exercise and how much by the new medication cannot be determined from these data.
+Is there any reason to think that collagen powder will improve your skin? I have not found a convincing one.
+If you take ginkgo every day, does your memory get any better? Nobody has been able to show that it does.
+I have to leave open whether the weight gain resulted in the knee pain or the other way round.
+We cannot rule out that chance alone led to the difference between the two groups.
+Hard to say: the effect of stretching on injuries has been measured in too many different ways.
+None of the trials lasted long enough to show whether the diet will lower the risk of a heart attack.
+Your symptoms started after the booster, yet I see no way to establish that the booster caused them.
+Should people with mild asthma use this inhaler daily, and would it result in fewer attacks? We are still investigating.
+Before anyone can say that the programme resulted in fewer hospital stays, a comparison group is needed.
+We found no evidence for or against the idea that sauna visits will lower blood pressure.
+I wonder whether the evening workouts are what causes your restless nights.
+Is running on asphalt bad for the knees? The studies I know of do not show whether it leads to arthritis.
+Neither the size nor the direction of the effect of cannabis on sleep can be derived from this survey.
+For lack of randomised trials, I would rather not say that intermittent fasting will improve blood sugar.
+Whatever caused the drop in infections, these numbers alone cannot reveal it.
+Can we expect that a weighted blanket will reduce night waking? That has not been studied properly.
+There may be a connection between gum disease and dementia, but a causal one, in which the first leads to the second, has not been demonstrated.
+The effect of the larger batch size cannot be separated from the hardware upgrade, which went live on the same day.
+The error rate fell after the rollback, but it was already falling, so the rollback cannot be credited with it and we do not know what caused the recovery.
+For lack of logs from the affected host, we refrain from stating what caused the reboot.
+Any idea what caused the 502s around noon?
+Investigate whether connection reuse leads to stale reads on the replica.
+How much of the improvement is the effect of the new compiler and how much is noise, we cannot tell.
+Do we actually know that the cron job caused the lock, or did we just see them together?
+I checked the audit log and it does not say who or what caused the permission change.
+From these numbers alone nobody can infer that code freezes lead to fewer incidents.
+Could the sidecar be what causes the extra 40 ms?
+Not established: that the disk replacement resulted in the lower error count.
+Open question for the review: what caused the replica lag before the deploy even started?
+Only one cluster got the change and it differs from the others in age and load, so we cannot attribute the gain to it or quantify the effect of the change.
+What happens to the write latency if we raise the fsync interval? Nobody has measured it.
+The logs from both regions are incomplete, and therefore the question of what caused the split brain has to stay unanswered.
+I was asked whether the vibration from the piling caused the cracks, and this report examines that question.
+The fire destroyed the whole kitchen, so it can no longer be determined whether the toaster caused it.
+The data do not permit any conclusion as to whether the coating will extend the life of the hull.
+What share of the subsidence, if any, was caused by the tree roots cannot be determined from two boreholes.
+It would be wrong to conclude from a single failure that this alloy causes cracking.
+Your claim has to be declined, as the documents you sent do not show that hail caused the dents.
+Could the earlier repair have caused the leak? That is what the second survey is meant to find out.
+An association between shift length and injuries was found, yet whether longer shifts lead to injuries cannot be inferred from it.
+The samples were taken too late to tell whether the solvent caused the discolouration.
+It is not possible to say, even on the balance of probabilities, that the late referral resulted in the loss of the eye.
+I would not go so far as to say that the defect caused the accident; the evidence simply does not reach that far.
+Is there any proof that the anti-slip strips will prevent falls on these stairs? We have not seen any.
+The wreck lies at a depth of two kilometres, and without it the question of what caused the sinking cannot be answered.
+We have seen no data that would justify the statement that the additive will improve the strength of the concrete.
+Further tests are needed before anyone can say whether the resin causes the blistering.
+The comparison with the neighbouring building is too weak to support a finding that the tunnel works caused the settlement.
+Our examination was limited to the condition of the roof and did not extend to what caused it.
+To date, no study of sufficient quality has shown that back belts are effective at reducing injuries among warehouse staff.
+The allegation that the lamp caused the fire fails for want of proof.
+Any statement about whether the impact caused the disc prolapse would be speculation, and I decline to make one.
+It is doubtful whether the missing bolt caused the vibration, and our measurements could not settle the matter.
+Several causes are conceivable, none of them can be excluded, and so the origin of the fire is recorded as undetermined.
+The evidence is evenly balanced, and I cannot therefore hold that the fumes caused the illness.
+Whether you should repair or replace the boiler is a matter on which we cannot advise without seeing it.
+The medical records are silent on whether the accident caused the tinnitus, and we cannot fill that gap.
+The effect of the grazing ban cannot be separated from that of two unusually wet years.
+Could the fall in amphibian numbers have been caused by the fungus alone? We cannot tell.
+How far the improvement was caused by the therapy, if at all, cannot be determined without a control group.
+Our aim was to estimate the effect of prone positioning on survival in ventilated patients.
+The question of whether marine reserves lead to larger catches outside their borders is still open.
+As a reviewer I see no basis in this design for the statement that peer tutoring caused the gains.
+Residual confounding by income means that the effect of breastfeeding on later IQ cannot be isolated here.
+What our survey cannot reveal is whether bullying led to the absences or the absences led to bullying.
+Too few events occurred for any statement about whether the vaccine will prevent severe disease.
+The study provides no basis for saying that patients should stop the medication before surgery.
+Temporal order was not recorded, which rules out any inference that job loss led to the depressive episodes.
+Since participants chose their own diet, any statement that the diet caused the lower cholesterol would go beyond our data.
+This paper investigates the effect of road salt on the growth of tadpoles.
+I would ask the authors to remove the sentence stating that the lesson plans caused the gains, which the design cannot support.
+A correlation of .42 between teacher warmth and achievement is just that, a correlation, and does not establish that warmth leads to achievement.
+Of the three reviews on this topic, none was able to determine whether cranberry juice is effective at reducing urinary infections.
+We did not measure exposure before onset and therefore cannot say that the solvent caused the neuropathy.
+If we raise the question of causality at all, it is only to say that our data cannot answer it.
+The effect of the reform on wages cannot be separated from that of the recovery that began in the same quarter.
+Too little time has passed to judge whether the congestion charge will lower pollution in the outer districts.
+How much of the rise in food bank use was caused by the benefit changes is unknown.
+The evaluation was not designed to test whether the vouchers will increase enrolment, and it offers no answer.
+Would a wealth tax lead to capital flight? The experience of other countries gives no firm answer.
+The authors stop short of saying that remote working caused the decline of the city centres, and so do we.
+The survey was taken at a single point in time and therefore cannot show that debt causes depression.
+We are not in a position to recommend the scheme, since its effect on employment is unknown and nobody can say whether it will raise participation.
+Neither the ministry's figures nor our own reveal what caused the exodus of teachers.
+We looked for signs that the tariff had caused layoffs in the car industry and found none that would justify the conclusion.
+The fall in smoking began well before the ban, which is why we cannot credit the ban with having caused it.
+House prices fell in the same month as the tax was introduced; whether the tax caused the fall is another matter, and one we cannot resolve.
+The pilot ended early, leaving it unclear whether cash transfers will improve school attendance.
+The number of start-ups doubled after the tax holiday. Whether the holiday caused this cannot be determined from company registers alone.
+Can anyone say with confidence what the effect of the rate cut on investment has been? At present, no.
+The committee considered the matter at length but reached no view on whether the merger had resulted in higher fees.
+To what extent did the pandemic, as opposed to the reform, cause the backlog, and has either led to lasting damage? Our data cannot tell.
+Neighbouring counties without the programme saw the same decline, which leaves us without grounds for concluding that the programme caused it.
+I would love to tell you that the garden project caused the drop in crime, but I honestly can't.
+Our survey was taken at a single point in time and therefore does not show that loneliness causes heart disease.
+Please don't walk away thinking that coffee causes long life, because we showed no such thing.
+Honestly, your guess is as good as mine as to what caused the bees to vanish.
+We looked hard for a sign that the posters led to more recycling, and we came up empty.
+I'm not buying the idea that one bad winter caused the whole company to fail.
+Does homework lead to better grades in primary school? That is what we set out to examine.
+I wish I could promise that the surgery will improve your hearing, but nobody can promise that on what we know today.
+What caused the outage is, for now, anybody's guess.
+The sample was tiny, the follow-up was a mess, and no sane person would conclude from it that yoga causes remission.
+Neither the interviews nor the logs allow us to determine if the redesign caused users to leave.
+Could it be that noise from the motorway leads to lower birth weights? We are collecting the data now and have no answer yet.
+The jury is still out on whether remote work leads to weaker teams.
+I'd be lying if I said we knew that the new syllabus led to these results.
+How strongly, if at all, a dry spring leads to smaller harvests in this region is not known.
+I refuse to blame the phones for this, because we have not one shred of proof that they caused it.
+Before anyone pops the champagne, remember that we have not shown that the campaign led to a single extra vote.
+The missing records make it hopeless to work out what the merger resulted in for ordinary staff.
+Tempting as it is, the leap from these charts to the statement that sugar causes hyperactivity is one we will not make.
+Beats me whether the new fertiliser led to the bigger pumpkins; it was also the sunniest summer in years.
+The older patients got the new drug more often, so the higher death rate among its users does not tell us that the drug caused those deaths.
+I can't in good conscience tell you that these drops will prevent migraines.
+To be blunt, this dataset is useless for deciding whether social media causes depression.
+Will a ban on plastic bags lead to cleaner rivers? Nobody has measured it, and we do not pretend to know.
+Whatever caused the fever, we were unable to find it.
+You won't hear me say that the crystal lamp led to her recovery; I was there, and I still have no clue why she got better.
+An observational comparison like ours is not able to show that statins will lower the risk of dementia.
+We cannot rule out that chance alone produced the pattern, and we therefore draw no conclusion about whether the policy led to it.
+Only a randomised trial could tell us if the course resulted in more jobs, and there has not been one.
+We simply never checked whether the earlier bedtime led to calmer mornings, so I won't pretend that it did.
+We have no idea what the effect of the rebrand was.
+What happens to churn if we raise the price by ten percent?
+Maybe the app update caused the bad reviews, maybe not; we simply can't tell from this.
+How much of the revenue growth was caused by the new sales team?
+Are we sure that the slower search caused people to leave?
+Sales went up after the webinar, but that is not enough to say the webinar caused it.
+We are not telling you that you should raise prices; we only describe what happened after others did.
+Would a bigger free tier lead to more upgrades? We plan to find out in March.
+Nobody ran a control group, so who knows what the push campaign caused.
+Right now we can't back up the idea that onboarding emails will lower churn.
+Although conversion rose in the week after launch, a competitor outage fell in the same week, and we are unable to attribute the gain to the redesign or to say what caused it.
+As both the discount and the new checkout went live on the same Monday, their contributions cannot be separated, and the effect of either one remains unknown.
+None of the four cohorts we followed provides a basis for stating that early use of the calendar feature will extend customer lifetime.
+The interval runs from a four percent loss to a six percent gain, which leaves us without an answer on whether bundling will raise average revenue per user.
+To what extent has the decline in organic traffic been caused by the migration, and to what extent by ordinary seasonality?
+Even after matching on company size, region and tenure, we remain unable to rule out selection, so a statement that training sessions result in lower churn would go beyond the data.
+One question the dashboard was never built to answer is whether faster replies from support led to the improvement in ratings.
+We investigated, using two years of billing records, whether failed card payments lead to permanent cancellation or merely to a short gap.
+It would be a mistake to infer from this quarterly trend that the new account team caused the rise in expansion revenue.
+For the time being, the question of whether personalized subject lines are effective at reducing unsubscribes has to stay open, as the send times differed between the groups.
+The test ended after four days at the request of the sales team. That is too short a period to establish that the countdown timer will increase bookings.
+After reviewing three months of logs, the analytics team has found no reliable way to isolate the effect of the recommendation widget from that of the holiday season.
+Strictly speaking, the model predicts who will leave; it has nothing to say on what causes them to leave or on what would keep them.
+Can we really conclude, from a before-and-after chart with no comparison group, that the outage notice led to fewer complaints?
+Attractive as the story is, the data fall short of demonstrating that price transparency leads to trust, let alone to higher sales.
+We set out to learn whether win-back offers are effective in reducing churn, and so few customers responded that we came away without an answer.
+Neither the survey nor the click data allow us to say that the new navigation resulted in better product discovery.
+So far we have seen nothing to show that garlic in the feed will prevent fly strike.
+The limp may have been caused by the stones or by the shoeing, and I can't tell which.
+Don't ask me whether the salt lick caused the thirst, because I never measured the water.
+Is a wider mesh effective in reducing the catch of young haddock? We are testing that this season.
+Two sick calves are too few to say that the milk powder caused anything.
+Who knows what led to the good honey year; it could have been the weather, the lime trees or luck.
+Nothing in the diary tells us why the pond turned green or what caused it to clear.
+Would a later turnout result in less poaching on the bottom field? That is what we want to find out.
+The jury is still out on whether biochar will improve our sandy beds.
+I wish I could tell you that the hoof dip resulted in fewer lame ewes, but the counts do not settle it.
+You can't tell from one hive if the thymol caused the queen to stop laying.
+Do our results mean that you should use less nitrogen? They cannot tell you that, and we are not advising it.
+Because both flocks were moved to fresh grazing in the same week, the data cannot separate the effect of the vaccine from that of the pasture.
+This leaflet describes what growers did last season; it does not say that you should adopt any of these practices.
+To find out whether foot bathing twice a week leads to fewer cases of digital dermatitis, we are following eight herds through the winter.
+Since the farmers who bought the collars were already the better stockmen, the shorter calving interval gives us no grounds for saying that the collars led to it.
+Our question for the coming year is whether weaning at ten weeks rather than fourteen will improve ewe condition at tupping, and we have no answer yet.
+Readers have asked whether they should stop ploughing on the strength of these results; the study was not designed to answer that, and we give no recommendation either way.
+Records from the abattoir tell us how many livers were condemned, not what caused the damage, and we refrain from naming a culprit.
+Before anyone changes their spraying programme, we must stress that these observations do not amount to evidence that the new nozzle is effective at reducing drift.
+Neither the weather records nor the spray diary allow us to decide what led to the russeting on the Cox apples.
+What remains uncertain, even after a post-mortem and a full feed analysis, is whether mouldy silage caused the abortions.
+Does shade from young trees lead to lower heat stress in outdoor sows, or do the cooler sows simply choose to lie there? We set out to investigate this on four farms.
+Let me be plain about the limits of a single wet season: it gives us no basis for telling you that raised beds will prevent clubroot.
+Oyster growth differed between the two estuaries, and since they differ in salinity, food and handling too, the cause is not identifiable, so we do not write that the baskets led to it.
+Whether the ban on night netting will raise the number of returning salmon is something that the present count, made over a single run, cannot reveal.
+In spite of a careful search through ten years of hive notes, I found no sign that requeening every spring leads to bigger harvests.
+The ewes given the bolus scanned better, but they were also younger and fitter, and we decline to infer that if you take up bolusing you will get the same.
+Is the effect of cover crops on soil moisture positive or negative in dry springs? At the moment we are still measuring and cannot tell.
+Why did costs go up, and was it the new contract that caused it?
+We could not separate the effect of the strike from that of the holiday season.
+How far the subsidy led to new jobs is something we cannot measure.
+Can we be sure that the new levy will raise prices? We cannot.
+The review team asked if the office move will shorten delivery times, and it found no answer.
+The shortfall is still unexplained, as is the question of who or what caused it.
+Perhaps the discount resulted in extra orders, perhaps not; the records do not settle it.
+In the second part of this report we examine whether the change in the discount rate resulted in higher investment by medium-sized manufacturers.
+Before turning to policy, I should stress that our model is purely descriptive and gives no basis for saying that credit growth caused the boom.
+One issue the committee returned to several times, without resolving it, was whether lower reserve requirements lead to riskier lending.
+With only nine quarters of observations and two changes of accounting policy in between, any statement that hedging will reduce earnings volatility would go beyond what our data support.
+Exports and the exchange rate moved together throughout the decade; the direction of causality, however, is not identified here, and neither variable is shown to have caused the other.
+To what extent has the shift to passive funds led to weaker corporate oversight, and can existing ownership data answer that at all?
+Readers should bear in mind that the regression coefficients describe co-movement only and do not measure the effect of bank mergers on loan pricing.
+Since participation was voluntary and better-run municipalities were more likely to apply, we refrain from attributing the lower deficits to the scheme or from stating that it will lower deficits elsewhere.
+Future work will have to establish whether, and through which channels, digital currencies lead to outflows from commercial bank deposits.
+For lack of a control group, this evaluation stops short of any finding on whether the voucher scheme is effective in reducing energy poverty.
+Our mandate was limited to checking compliance with the tender rules; whether the tender resulted in value for money was neither examined nor assessed.
+It remains to be seen, and our scenarios differ widely on this point, whether the carbon price will cause plant closures in the north.
+Estimates of the effect of immigration on public finances vary in sign as well as size, and we do not regard any of them as conclusive.
+On the basis of the interim figures alone, the trustees are not in a position to say whether the new mandate will improve returns, and they make no forecast.
+This chapter asks how, if at all, ageing populations will worsen the fiscal position of local governments.
+Insolvencies were lower in districts with the relief fund; since those districts were also richer to begin with, the comparison is uninformative about the effect of the fund.
+Nothing in this prospectus is intended to suggest that you should buy, hold or sell the notes.
+We were asked to find out if extended opening hours will raise footfall, and the trial ended too early to provide an answer.
+Until the revised national accounts are published, the bank reserves judgement on whether the tax holiday resulted in stronger investment.
+No idea what caused the stain on the ceiling, the roofer is coming Friday.
+Can't say the vitamins caused it, she was getting better already.
+Nobody knows what caused the rash, it was gone by Monday.
+I wouldn't say the flea drops caused her limp, the timing could just be chance.
+Who knows if a later bedtime leads to a later morning, ours is random.
+I'm not claiming the jab caused her fever, it just happened that same week.
+Honestly couldn't tell you if the spray caused the plants to die.
+I've not seen anything that shows crystals are effective in reducing back pain.
+What caused the crack above your door, did the surveyor ever find out?
+Do you reckon new pads will prevent the squeaking, or am I wasting my money?
+My back's better but I can't put that down to the effect of the new chair.
+Haven't a clue whether the additive will extend the life of the engine.
+The jury's still out on whether amber beads are effective at reducing teething pain.
+Are we sure the old wiring caused the lights to flicker?
+I'm asking because I don't know, is it sugar that leads to the tantrums?
+Does turning the heating down at night result in a smaller bill or not?
+Don't ask me if the collar caused the bald patch, I honestly can't tell.
+After three visits and a pile of blood tests, the vet and I still don't know what caused his seizures, and we may never find out.
+I've kept a diary since August, and all I can honestly say is that the headaches come on coffee days, not that the coffee caused them.
+To be fair to the breeder, two sick pups out of nine isn't enough to say the food caused anything.
+We're logging the humidity in every room until spring to find out whether the tumble dryer causes the mould or it's coming from outside.
+People with dogs often have bigger gardens and more money, so from that alone you can't tell whether having a dog leads to a longer life.
+Just to be clear, I'm only saying the leak and the noise started in the same week, not that one caused the other.
+With a newborn, a new job and a new mattress all in one spring, what caused my back pain is something I simply can't untangle.
+Can someone with a diesel tell me, ideally with numbers, if short trips really will shorten the life of the filter?
+The plumber had a look, the gas man had a look, and neither of them could tell us what caused the pressure to drop.
+It's a fair question and I don't have the answer, does giving up dairy lead to fewer ear infections, or do kids just grow out of them?
+One thing I've learned from keeping chickens is that a drop in eggs after a feed change doesn't show the feed caused it, because the days get shorter too.
+As much as I like my garage, their before and after figures don't show that the engine flush will improve anything, since they changed the filters as well.
+I compared my smart meter readings for two winters. The weather was so different that I can't say if the thermostat led to the saving.
+Our cat stopped scratching the sofa in May. Whether the spray caused that or the new post did, I can't tell.
+Until we've done a proper elimination diet with the vet, it stays an open question whether chicken causes the itching.
+Does anybody have actual experience, not just a hunch, with whether neutering will reduce the marking indoors in an older male?
+They tested the tap water twice and found nothing odd, so at this point it's unknown what caused the whole street to get ill.
+We do not know whether coffee causes heartburn in most people.
+Is the effect of the new lighting on mood real, or just noise?
+Can a weighted blanket help with anxiety, and is it really effective at reducing symptoms?
+The jury is still out on whether blue light glasses will prevent eye strain.
+How large is the effect of class size on reading scores, if there is one at all?
+There is not enough information here to decide if the leak was caused by the storm.
+This section examines whether paying teachers more leads to better student outcomes, using records from forty school districts.
+Without a control group, the effect of the breathing exercises cannot be distinguished from ordinary recovery over time.
+A fair reading of the evidence is that researchers have not yet determined whether screen time causes attention problems in young children.
+Given the missing data for the first two years, any statement about what caused the decline in bee colonies here would be speculation.
+The planned experiment asks whether a nightly dose will prevent migraines, and until it is finished we make no statement either way.
+The honest answer is that the effect of organic food on long-term health has not been pinned down, partly because its buyers differ in many other ways.
+Could the rise in complaints have been caused by easier reporting rather than worse service? The available figures do not settle it.
+Whether you should use a standing desk for back pain is a question the current research leaves unanswered.
+Our goal is to find out if community policing results in fewer burglaries, which previous work in this town has left unresolved.
+On balance, I would stop short of saying that the lockdown caused the decline in reading skills, because no comparable region stayed open.
+What happens to demand if we raise the ticket price is not something last year's sales can tell us, as the price never changed.
+The comparison across countries is interesting, but with only nine cases and so many differences it offers no proof that stricter laws lead to safer roads.
+Who knows whether a longer break will reduce the noise in class?
+Maybe the plague caused the town's decline, maybe it did not; the parish books do not tell us.
+Can you tell from the table whether the drug caused the side effects?
+Perhaps someone will one day discover what caused the crew to abandon the Mary Celeste. Today we simply don't know.
+Since temperature and humidity changed at the same time, our design does not allow us to separate the effect of one from the effect of the other.
+Children who play an instrument do better in mathematics, but whether the music lessons caused this, or whether richer parents pay for both, cannot be decided here.
+After three centuries of debate, historians still have not settled what caused the witch trials to end so suddenly.
+Even a very small p-value would not entitle us to say that the supplement caused the improvement, given that a third of the participants dropped out.
+Our sample consisted of volunteers from one school, which means that we can make no statement about whether the programme will reduce absence elsewhere.
+To find out whether caffeine results in faster reactions, we tested forty students twice, once with coffee and once with decaf.
+In the absence of a control group, there is no way of knowing whether the tablets or simply the passing of time resulted in the recovery.
+It would be tempting to write that the new road caused the shops to close, but the accounts we have do not support that conclusion.
+The fossil record is too patchy at this point to determine if the change in climate led to the extinction of the species.
+None of the letters, diaries or court records examined for this essay allows the conclusion that the queen's advice led to the war.
+How much of the rise in literacy, if any, was caused by the printing press is something that the surviving records do not let us calculate.
+When we repeated the measurement with a second thermometer the difference vanished, and so we withdraw our earlier conclusion that the coating results in slower cooling.
+For ethical reasons nobody has run the experiment that would show whether such a small dose causes damage in infants.
+One question that this course will return to is whether economic growth leads to democracy.
+Much as I would like to end with a clear answer, the evidence I collected does not reveal what caused the bees to leave the hive.
+Strictly speaking, all we have found is that taller pupils throw further; that height causes the longer throw does not follow from it.
+Both the harvest and the price of wool changed in 1315, and with a single region to look at we are unable to say which of them, if either, caused the migration.
+Suppose the marks rise after the new textbook arrives. How would we know that the book, and not the new teacher, caused it?
+The inscription breaks off in the middle of the line, so what led to the quarrel between the two cities is lost to us.
+Our model describes the trend well, but it was built for prediction and has nothing to say about whether advertising will increase sales.
+What remains to be examined is whether the tutoring itself, or merely the extra attention, led to the higher scores.
+Too many things changed in that decade for us to single out the effect of the new law on crime.
+How much of the decline, if any, was caused by fishing is something the survey cannot answer.
+Is the mouthwash effective at reducing plaque? The three small trials point in different directions.
+Neither dataset allows a statement about the effect of immigration on local wages.
+We do not know what will happen to demand if we raise the ticket price.
+Without a control group, the improvement cannot be attributed to the effect of the training.
+We examined if longer opening hours led to more visits by older residents.
+People who own dogs are healthier in this sample, but that does not mean that owning one causes good health.
+Attributing the drop in complaints to the new form would go beyond the data. We only know that the drop came later, not that the form led to it.
+No causal reading is intended when we report that sites with more staff had fewer falls; staffing may not have caused the difference.
+The next step is a randomised trial, which would tell us whether the app leads to better adherence.
+I have found no trial that answers whether children should take vitamin D in summer.
+Both variables were measured only once, which rules out any inference that stress led to the weight change.
+I looked for evidence that standing desks will improve productivity and did not find any.
+That the garden scheme resulted in better diets is not a conclusion this null result permits.
+Please do not take this summary as advice that you should fast.
+Much as the chart invites it, the inference that tourism caused the housing shortage does not hold.
+What the effect of a four day week on output would be in hospitals is unknown.
+We are testing whether paying bonuses monthly instead of yearly will raise retention; the study is still running.
+There is a link between gum disease and heart disease; that one causes the other has not been shown.
+So far there is no answer to the question of which patients, if any, should use the device at home.
+Neither the survey nor the interviews justify saying that the reform will worsen inequality.
+Why did sales fall in May? The data do not say, and the price change is only one of several things that could have caused it.
+Evidence is lacking on whether a later school start will improve grades in rural districts.
+I cannot confirm that the battery fault was caused by the charger, as the device was discarded before testing.
+What happens to blood sugar if you take both drugs together has not been studied.
+The evaluation does not show that the mentoring scheme caused the improvement in school attendance.
+Because every ward got the wardens in the same month as the new cameras, the effect of the patrols cannot be separated out.
+How far the closure of the post office led to the loss of other shops is something we are still looking into.
+With no comparison estate, we are unable to attribute the change to the caretakers or to say that they caused it.
+We do not know what the effect of the merger on service quality has been.
+Is the new lettings policy really what led to the shorter waiting list?
+We looked into whether the change of contractor had led to slower repairs, but the records were too patchy to tell.
+We were asked if the new bus route led to more people in work, and we have to answer that we do not know.
+Since families chose for themselves whether to join, any statement about the effect of the parenting course would be guesswork.
+Can we be sure that the weekly calls resulted in fewer falls? Not from these records.
+The trustees wish to make clear that the report does not prove that cuts to the grant caused the closure.
+We would caution against the conclusion that the street party fund will reduce loneliness, since the study never measured it.
+The evidence on whether school streets result in cleaner air is mixed, and we take no view.
+Our interviews describe how tenants felt about the move, not what the effect of the move was.
+To date no study of our hostels has established that shared kitchens will increase tension between residents.
+Staff turnover went down, but to say that the pay award caused this would go beyond what we measured.
+Was it the new manager who caused the turnaround, or would it have happened regardless?
+Figures for the year before the scheme do not exist, and without them the effect of the scheme cannot be estimated.
+That the choir led to fewer GP visits has not been shown.
+The review set out to learn whether paying deposits up front will extend tenancies, and it ended without an answer.
+Having compared only the homes that stayed in the scheme, we must leave open the effect of the scheme on energy use.
+We changed the coach and the diet in the same month, so the effect of either one cannot be separated.
+Is it really the coffee that causes my headaches?
+Can anyone tell me what the effect of creatine on older runners is?
+What caused the drop in sales is still unclear to all of us.
+Could my evening run be what causes these restless nights?
+Nothing in my sleep diary lets me say that wine caused the bad nights.
+Do you think a standing desk will reduce back pain, or is that wishful thinking?
+People who eat breakfast are slimmer, but they differ in so many ways that we cannot tell what breakfast itself results in.
+The jury is still out on whether stretching will prevent injuries.
+Perhaps the heat caused the slow times, perhaps the hills did, and we have no way to find out.
+Is the effect of a raise on job satisfaction real, or do happier people just get more raises?
+He quit sugar and quit his job in the same week, so who knows what led to the better mood.
+That tall kids play basketball hardly shows that basketball will increase anyone's height.
+I looked for a study showing that blue light glasses will improve sleep and found none worth trusting.
+It would be wrong to read this post as if we recommend skipping dinner.
+I've often wondered if cheese before bed causes strange dreams.
+Coffee drinkers in our office earn more, but please don't read that as proof that coffee leads to money.
+The data on sleep trackers are too thin to decide if wearing one will worsen insomnia.
+I honestly can't say what happens if you take both tablets together.
+What would happen to our regulars if we raise the price of coffee by fifty cents?
+The tests we ran were not designed to show whether late dinners will raise blood sugar.
+Bonus schemes and staff loyalty rose together for years, yet from that alone no one can tell if bonuses led to people staying.
+I don't know if children should avoid screens before bed, and this chart doesn't settle it.
+The gym closed, the pool opened and two coaches left, and it is not possible to work out which of these led to the lost members.
+With three changes rolled out in one window, the effect of the kernel patch cannot be separated from the other two.
+No test we have run so far demonstrates that ethanol fuel causes the injector deposits.
+The sample is four gearboxes, far too few to conclude that the additive will extend service life.
+Whether sharding will reduce the lock waits is a question the load test next week is meant to answer.
+The postmortem stops short of saying that the memory leak led to the crash, because the core dump was overwritten.
+Nobody has yet reproduced the hang, so what caused it stays an open item.
+The drop in tickets followed the new runbook, but hiring also doubled that month, and we make no claim that the runbook caused it.
+Can we show that a stiffer bushing will reduce the wheel hop, or are we guessing?
+So far the vibration survey is inconclusive as to whether the coupling misalignment results in the seal leak.
+There is not enough history on this pump model to say that dry running caused the scoring.
+The effect of tyre pressure on the pull to the left was not measured.
+How much of the wear, if any, was caused by the missing air filter? We have no way to tell from the parts that came back.
+Two of the five cars with the recall part also stalled, which proves nothing about whether the part causes stalling.
+Investigation continues into what caused the voltage sag on rack 14.
+Without a baseline from before the upgrade, we are unable to attribute the lower error rate to it or say that it resulted in any gain.
+The bench results neither support nor rule out that heat cycling causes the solder cracks.
+The question of whether vibration caused the hairline crack was sent to the metallurgy lab, and we are waiting for the answer.
+Whatever caused the relay to chatter, we have not found it yet.
+This dashboard shows when the errors began, not what caused them.
+Let us test if raising the idle speed results in a smoother cold start before we write anything down.
+It is an unanswered question if the thicker gasket will lower the compression enough to matter.
+That compaction led to the stall is not something we can back up with the data we kept.
+We are asking the vendor whether their driver causes the interrupt flood, and have no answer so far.
+Why did the standby take over, and what caused the primary to go silent for nine seconds?
+Our replay ran without the original traffic mix and therefore says nothing on whether the burst caused the deadlock.
+Could the new brake pads be what causes the pulsing, or was the rotor already warped?
+The incident review lists the cause as undetermined; it does not state that operator error led to the shutdown.
+We can't yet rule in or out that a bad batch of seals caused the leaks.
+It would take a controlled test to learn if the additive is effective at reducing valve noise, and nobody has run one.
+Are we sure the scan interval causes the disk load, given that the load was there on the days with no scan?
+Half the failed bulbs came from one shelf. Whether storage there caused the failures has not been looked at.
+Tracing was switched off on that host, and for that reason we do not name anything as having caused the slow queries.
+Until the second sensor is logged, it is anyone's guess whether the lean condition leads to the knock or just comes along with it.
+One engine surviving 200,000 miles on this oil is not grounds for saying the oil will prevent wear in others.
+Someone still needs to work out if the antivirus scan is what causes the nightly backup to overrun.
+Nobody knows what causes the humming sound reported by residents of the town.
+We asked three epidemiologists whether eating late leads to weight gain.
+Did the new bus lane lead to fewer car trips? The count stopped too early to tell.
+How far the wider motorway will reduce congestion, if at all, is unknown.
+Economists we spoke to could not say if the tariff will raise prices.
+The team is now testing whether the additive will cause allergic reactions.
+How large is the effect of social media on sleep, and is there one at all?
+We looked for the effect of the full moon on births and cannot say that there is one.
+These results are no basis for telling anyone that you should give up bread.
+Who should take the new drug, and for how long, is not yet known.
+It does not follow from one good year in one town that other cities should adopt the scheme.
+Is there good reason to think that runners should stop stretching? We went through the studies to find out.
+There is not enough evidence to call the spray effective in reducing snoring.
+Air purifiers have not been shown to be effective at reducing asthma attacks in children.
+What happens to your sleep if you take melatonin every night for ten years? Nobody has studied it.
+If we raise the speed limit, will more people die? The old crash records cannot tell us.
+The authors themselves stop short of saying that the chemical causes infertility, and so do we.
+Without data from before the reform, any statement about what it caused would be guesswork.
+Hens in the painted barn laid more eggs, but we would not put that down to the effect of the colour.
+We checked whether the photograph shows damage caused by the storm, and could not confirm it.
+Nothing in the registry lets us say that the implant caused the infections.
+I would not say that the reform caused the improvement, since scores were already rising before it began.
+Could it be that the medication led to the falls, or were frail patients simply more likely to receive it?
+Did the speed cameras lead to fewer crashes? The data we have cannot answer that.
+We do not know enough to say whether healthy older adults should take a daily aspirin.
+How much of the decline, if any, was caused by the campaign is something the figures do not reveal.
+Once we compared siblings the association vanished, so there is no longer any reason to think that the exposure caused the delay.
+We still have to find out whether the solvent caused the miscarriages.
+To what extent does early retirement lead to cognitive decline?
+We found an association between pet ownership and survival. Whether owning a pet will extend life is a different question, and our data do not settle it.
+Since the exposure was measured after the diagnosis, any statement that it caused the tumour would be unfounded.
+The evidence does not support telling patients that turmeric is effective at reducing joint pain.
+With two unmeasured confounders and no valid instrument, we cannot recover the effect of schooling on earnings.
+The timing fits, yet timing alone is no ground for saying that the policy led to the recovery.
+The difference disappeared after adjustment for age, which leaves us without any indication that the night shift caused extra errors.
+We tested whether the app will increase physical activity, and the results were inconclusive.
+What would we have to observe to establish that screen time causes short sightedness?
+The available studies are too heterogeneous for us to judge whether probiotics will shorten diarrhoea.
+If vaccinated and unvaccinated people differ in health awareness, the effect of the vaccine cannot be read off from a simple comparison.
+Our aim is descriptive, and the tables are not meant to suggest that migration causes the differences.
+So far no study has been able to show that the supplement will raise birth weight.
+Whether or not parental reading leads to a larger vocabulary cannot be decided with a sample in which genes and home environment are entangled.
+One case report is not enough to attribute the rash to the vaccine or to say what caused it.
+We wondered whether stricter grading would lead to higher dropout, and this study was set up to find out.
+The causal question, namely whether depression leads to dementia, is not one that these claims data can answer.
+If we raise the threshold, will fewer patients be harmed? Nobody has studied it.
+It has not been shown that vitamin D will reduce the number of colds you catch.
+The effect of the magnesium on her cramps cannot be separated from that of the stretching she began the same week.
+Nothing in your notes allows us to conclude that the fall resulted in the bleed.
+We looked at whether a later breakfast will improve morning sugars, and the numbers were too small to give an answer.
+Your eczema cleared after you changed soap, but we cannot tell from that whether the old soap caused it.
+This study is asking whether a nurse phone call after discharge will reduce readmissions.
+Whether her better sleep is the effect of melatonin or of the quieter room, we have no means of knowing.
+Will a higher dose of iron result in a quicker recovery after the birth? We have begun a small study to find out.
+Do patients who use the app fall less because of it? The register cannot answer that, and we draw no conclusion about what caused the drop.
+Both drugs were started on the same morning, so it is impossible to say which of them, if either, caused the hives.
+Your tinnitus began in the same month as the antibiotics, which is not enough for me to say they caused it.
+I have been asked if turmeric will lower your cholesterol, and the honest answer is that I don't know.
+Do compression stockings make any difference on short flights, and is there any group of travellers who should use them?
+No study has looked at these two splints, so it is not known whether either of them will improve grip strength.
+Should teenagers be told that chocolate causes acne? We have not found data good enough to say so.
+I have looked through the literature and found nothing that shows the gel will prevent scarring.
+The rise in asthma attacks this spring is not proof that the building work caused them.
+Are you aware of any interaction with this antifungal that will raise her INR?
+Our figures cannot distinguish whether the leaflet led to fewer calls or the holidays did.
+The pharmacist and I went through the chart together. We could not link the bruising to the fish oil or say what caused it.
+On the material before me I cannot find that the misstatement caused any loss.
+That the tank leaked is certain; that the leak caused the fish to die is not.
+The origin of the explosion remains undetermined, and no finding is made as to what caused it.
+The wreckage was too badly burned for us to identify what led to the loss of control.
+The court declines to infer from the skid marks alone that excessive speed caused the crash.
+How much of the damp the tenant caused, if any, cannot be separated from the defects of the building.
+No causal link has been shown between the asbestos in the boiler room and the illness, and I do not hold that one caused the other.
+Since both drivers were speeding, we cannot tell whose speed caused the collision.
+The effect of the warning letter on the tenant's behaviour cannot be assessed from these papers.
+Would the loss of trade have occurred anyway, or was it caused by the roadworks?
+The sample was lost, so the question whether contamination caused the illness must stay unanswered.
+Causation is not made out: the file holds no document linking the advice to the loss it is said to have caused.
+An expert who never inspected the vessel cannot tell us what caused the flooding, and I draw no conclusion.
+The panel could not agree on whether the training gap led to the error, and records the point as open.
+To what extent, if at all, did the missing lifejackets lead to the deaths?
+Because the scene had been cleaned, the investigators found no means of establishing what caused the spill.
+I leave undecided whether the breach caused the loss, since the claim is out of time in any event.
+Our instructions were to determine whether subsidence caused the cracks. We were unable to do so.
+No study known to us shows whether driver rewards are effective in reducing fleet accidents.
+The judge below had no evidence on which to find that the delay caused the patient's death.
+Neither the log nor the interviews allow us to decide if fatigue led to the missed signal.
+The causal question, namely whether the dismissal caused the depression, goes beyond my expertise as an accountant.
+We looked for, and did not find, proof that the tenant's heater caused the fire.
+Who or what caused the gate to open has never been established.
+This letter asks you to explain whether the repair in May caused the second leak.
+The missing maintenance records prevent any conclusion about whether poor servicing led to the engine failure.
+The confidence interval runs from a large benefit to a moderate harm, which leaves the effect of the treatment undetermined.
+There is insufficient evidence to say whether you should take the two medicines in the morning or in the evening.
+At present it cannot be ruled in or out that the pesticide causes the decline in bee numbers.
+How much of the drop in unemployment was caused by the stimulus? The available data do not answer that.
+Evidence on whether intermittent fasting will lower blood pressure is mixed, and no firm conclusion can be drawn.
+Neither trial was designed to detect whether the vaccine will prevent transmission.
+If we raise the retirement age, will older workers actually stay employed? The studies reviewed here do not settle this.
+We cannot say whether patients should stop the medicine before surgery, because the guidelines conflict and the data are thin.
+Would a carbon price lead to job losses in the region? That depends on assumptions the model doesn't test.
+The paper investigates the effect of sleep on memory in older adults.
+More research is needed before anyone can say that the probiotic will reduce infections.
+The answer to whether you should refinance now isn't in these numbers.
+Estimates differ so widely in sign and size that no statement about the effect of immigration on wages is justified by this review.
+Does taking magnesium at night result in better sleep? Current trials are too few and too short to say.
+Whatever led to the sudden drop in users, the telemetry does not identify it.
+Unmeasured confounding is likely, which means that the lower mortality cannot be credited to the effect of the screening programme.
+We are still checking whether the app update resulted in fewer crashes or whether the crash logger was simply broken.
+Whether shorter trials will increase paid conversion is an open question, and the current data cannot settle it.
+Both launches went out on the same day, which makes the effect of either one impossible to identify.
+We looked for a link between app speed and ratings and found one, but not one that shows speed causes better ratings.
+I have been asked if the new sales script resulted in more closed deals; honestly, I can't tell from this data.
+Please do not quote the 12 percent as the effect of the campaign, since the exposed group was picked by the sales team.
+An A/B test of the reminder text is running to find out whether it will lower the no-show rate.
+How much of the growth, if any, was caused by the partner launch?
+The tracking broke halfway through the experiment, leaving us unable to judge whether dark mode led to longer sessions.
+Quick question for the pricing folks: do we have any idea whether the annual discount led to fewer cancellations?
+Nor does the segment breakdown reveal whether the tutorial caused the higher completion rate among new accounts.
+The lift vanished once we adjusted for seasonality, so we withdraw the earlier reading that the banner led to more orders.
+Let's not read this as the effect of the new support hours, because the ticket form changed in the same release.
+We wanted to know if free samples result in full-size purchases, but the loyalty IDs were missing for most stores.
+Any statement that the rebrand resulted in higher awareness would go beyond what this survey can support.
+The analysis was exploratory, and we draw no causal conclusion about whether meeting-free days lead to higher output.
+I'm not saying the reseller deal led to the higher churn, only that the two happened in the same month.
+Is it team size or tooling that explains the delays? This report cannot isolate the effect of either.
+It is too early to say if the phone ban will improve concentration.
+The effect of the reading app cannot be separated from that of the new teacher who started the same week.
+Is there any good study on whether a uniform will reduce bullying? I have searched and come up empty.
+This essay asks how far, if at all, the Treaty of Versailles caused the collapse of the Weimar Republic.
+Both classes improved, the one with tablets and the one without, so the tablets cannot be said to have caused the gain.
+Can a parent tell me if cutting out milk will prevent ear infections, or is that an old wives' tale?
+Whether screen time causes short tempers, or short tempers bring on more screen time, our questionnaire cannot tell.
+Could it be the new astroturf that caused all these blisters, or is it just the heat?
+The pilot ended after four weeks, far too soon to learn whether mindfulness will lower exam stress.
+I am still trying to work out if the new glasses caused his headaches. Has anybody else been through this?
+The claim that sugar causes hyperactivity is not supported by the trials we read for biology class.
+Historians have not settled whether the printing press caused the Reformation, and I cannot settle it here either.
+I can't give you a yes or a no on whether early reading leads to later success.
+From a survey taken on one day, no one can say that little sleep led to low marks.
+The council wants to know if a crossing guard will prevent accidents, and we have started counting near misses to find out.
+Would moving French to the morning lead to better marks? That is what we want to find out this spring.
+What is the effect of background music on homework? My project tries to find out.
+Not proven: that is my verdict on whether the railway led to the growth of our town.
+The data we hold on canteen meals say nothing about whether healthier food will improve afternoon behaviour.
+Since every class got the new books at once, there is no comparison group and no way to know if the books caused the progress.
+After reading all six articles I still cannot say if homework causes family stress or if stressed families just notice it more.
+The evidence on whether chewing gum will improve test performance is too thin for any conclusion.
+We found no link between late training and poor sleep, and certainly nothing to show that late training causes it.
+Anyone know if stretching before a match will prevent injuries? The leaflets I have read disagree.
+The trip may have been lovely, but whether it led to better team spirit was never measured.
+I cannot in good conscience tell parents that this programme will raise marks, because the study behind it had no control group.
+Should we expect that fewer tests will lower anxiety? The committee will look at that question in the autumn.

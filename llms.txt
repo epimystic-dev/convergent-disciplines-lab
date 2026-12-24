@@ -26,6 +26,7 @@ Read first: the ingest protocol in threads/threads.json (key "ingest_protocol"),
 - [projects/2026-10-23_threadkit/](projects/2026-10-23_threadkit/): reference implementation and CLI (standard-library Python)
 - [projects/2026-10-26_gatecheck/](projects/2026-10-26_gatecheck/): `gatecheck`, linter for commitment records: trigger, enforcer, dependencies and escape clauses (standard-library Python)
 - [projects/2026-10-26_probeset/](projects/2026-10-26_probeset/): `threadprobes`, the six prompt probes with a deterministic grader; calls no model (standard-library Python)
+- [projects/2026-12-23_countercheck/](projects/2026-12-23_countercheck/): `countercheck`, checks whether each assumption or bet on a list says what would prove it wrong, and whether anyone looked (standard-library Python)
 
 ## Docs
 

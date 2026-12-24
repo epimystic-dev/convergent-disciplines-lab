@@ -177,7 +177,7 @@ class Validator(object):
                 if key in props:
                     self._validate(item, props[key], path + "/" + key, out)
                 elif schema.get("additionalProperties") is False:
-                    out.append((where, "unexpected field %r" % key))
+                    out.append((where, "unexpected field '%s'" % key))
         if "oneOf" in schema:
             passing = sum(1 for sub in schema["oneOf"] if not self._sub_errors(value, sub, path))
             if passing != 1:

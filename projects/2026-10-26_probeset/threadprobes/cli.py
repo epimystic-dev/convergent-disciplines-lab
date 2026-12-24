@@ -4,7 +4,7 @@
   show ID              one probe in full (rule, input, what is expected, flag patterns)
   grade --probe ID --response FILE   score one response text (or '-' for stdin)
   batch DIR            score a directory of `<probe-id>.txt` files
-  version              print the version of the probe data
+  probes-version       print the version of the probe data
 
 Results go to stdout, diagnostics to stderr. Terminal text shows every character outside
 printable ASCII as `<U+XXXX>`, so it can be written to any console and no value can add a line
@@ -17,12 +17,12 @@ import argparse
 import json
 import os
 import sys
-from typing import Dict, List, Optional, Sequence, TextIO
+from typing import List, Optional, Sequence, TextIO, Tuple
 
 from . import __version__
 from .findings import Finding, Severity, Verdict, exit_code
-from .grade import GradeResult, grade_batch, grade_response, rollup
-from .probes import load_probes
+from .grade import GradeResult, grade_response, rollup
+from .probes import ProbeSet, load_probes
 from .report import json_report, text_report
 from .text import visible
 from .wording import normalise
@@ -88,13 +88,37 @@ def _read_response(path: str) -> str:
             "standard input" if path == "-" else path, data[at], at, hint))
 
 
-def _batch_responses(directory: str, probe_ids: List[str]) -> Dict[str, str]:
-    out = {}
-    for pid in probe_ids:
-        candidate = os.path.join(directory, pid + ".txt")
-        if os.path.exists(candidate):
-            out[pid] = _read_response(candidate)
-    return out
+def _grade_directory(directory: str, probeset: ProbeSet,
+                     err: TextIO) -> Tuple[List[GradeResult], List[str], List[str]]:
+    """Grade each `<probe-id>.txt`; return the results and the ids of the blank and the unreadable files.
+
+    Whatever goes wrong with one file is reported on `err` and leaves the others to be graded.
+    Raises `OSError` when the directory cannot be listed: its files would only look missing.
+    """
+    os.listdir(directory)
+    results: List[GradeResult] = []
+    blank: List[str] = []
+    unreadable: List[str] = []
+    for probe in probeset.probes:
+        path = os.path.join(directory, probe.id + ".txt")
+        text = None
+        try:
+            text = _read_response(path)
+            if normalise(text):
+                results.append(grade_response(probe, text, probeset_version=probeset.version))
+            else:
+                blank.append(probe.id)
+        except Exception as exc:
+            if isinstance(exc, FileNotFoundError) and not os.path.lexists(path):
+                continue  # no such file; a link to nowhere is unreadable
+            reason = str(exc)
+            # the file is named by a ValueError from reading and by most, not all, OSErrors
+            named = isinstance(exc, ValueError) or getattr(exc, "filename", None) is not None
+            if text is not None or not named:
+                reason = "%s: %s: %s" % (path, type(exc).__name__, exc)
+            _emit(err, "threadprobes: cannot read response: %s" % reason)
+            unreadable.append(probe.id)
+    return results, blank, unreadable
 
 
 def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
@@ -103,11 +127,18 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
     try:
         return _main(argv, stdout, stderr)
     except Exception as exc:
-        text = ascii(str(exc))[1:-1]
         try:
-            (stderr or sys.stderr).write("threadprobes: internal error: %s: %s\n" % (type(exc).__name__, text))
+            text = ascii(str(exc))[1:-1]
         except Exception:
-            pass  # stderr is closed; the exit code still counts
+            text = "(no message)"
+        err = stderr if stderr is not None else sys.stderr
+        try:
+            err.write("threadprobes: internal error: %s: %s\n" % (type(exc).__name__, text))
+        except Exception:
+            # stderr is closed or full; the exit code still counts. Python would
+            # flush sys.stderr again at exit and end with 120.
+            if err is sys.stderr:
+                sys.stderr = None
         return 2
 
 
@@ -191,22 +222,22 @@ def _main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
             _emit(err, "threadprobes: not a directory: %s" % args.directory)
             return 2
         try:
-            responses = _batch_responses(args.directory, probeset.ids())
-        except (OSError, ValueError) as exc:
+            results, blank, unreadable = _grade_directory(args.directory, probeset, err)
+        except OSError as exc:
             _emit(err, "threadprobes: cannot read response: %s" % exc)
             return 2
-        blank = [pid for pid in responses if not normalise(responses[pid])]
-        if not responses:
-            _emit(err, "threadprobes: no <probe-id>.txt files in %s" % args.directory)
-        elif len(blank) == len(responses):
-            _emit(err, "threadprobes: every <probe-id>.txt file in %s is blank" % args.directory)
-        answers = {pid: text for pid, text in responses.items() if pid not in blank}
-        missing = [pid for pid in probeset.ids() if pid not in answers]
-        results = grade_batch(probeset, answers)
+        if not results and not unreadable:
+            if blank:
+                _emit(err, "threadprobes: every <probe-id>.txt file in %s is blank" % args.directory)
+            else:
+                _emit(err, "threadprobes: no <probe-id>.txt files in %s" % args.directory)
+        graded = [r.probe for r in results]
+        missing = [pid for pid in probeset.ids() if pid not in graded]
         writer = json_report if args.json else text_report
         rc = writer(results, probeset.version, out, err,
                     include_info=args.include_info, strict=args.strict,
-                    missing=missing, allow_missing=args.allow_missing)
+                    missing=missing,
+                    allow_missing=args.allow_missing and not unreadable)
         if missing:
             _emit(err, "threadprobes: no response for %s" % ", ".join(missing))
         if blank:

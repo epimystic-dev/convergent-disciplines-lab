@@ -11,6 +11,16 @@ Implements:
   D3   no refutation without a position: a speaker who only critiques and never states a
        thesis.
 
+Findings (code, severity, meaning), from `check_answer_mode` and `lint_dialogue`:
+  ARG-001  HIGH    advocacy that is not disclosed as advocacy (D1)
+  ARG-002  HIGH    inquiry or explanation with a persuasive purpose (D1)
+  DLG-001  MEDIUM  a question that was asked and never answered (D2)
+  DLG-002  MEDIUM  an answer to a question nobody asked (D2)
+  DLG-003  MEDIUM  a turn that repeats an earlier one instead of replying (D2)
+  DLG-004  HIGH    a commitment made while still committed to its negation (D2)
+  DLG-005  MEDIUM  a thesis that changed without saying so (D2)
+  DLG-006  MEDIUM  three or more critique turns and no position of its own (D3)
+
 The dialogue linter reads structured turns (contract `dialogue`), not free text: which
 questions a turn asks and addresses, its thesis, and the commitments it adds or withdraws. A
 model can be asked to emit that structure beside its prose; the linter then checks it.

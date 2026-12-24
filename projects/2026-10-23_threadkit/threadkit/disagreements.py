@@ -3,6 +3,10 @@
 Implements M4: where careful sources cannot be reconciled, both sides are recorded,
 attributed and held open. A register entry is resolved only by a new evidence record, never by
 fiat, and an answer that touches a registered question must present it as contested.
+
+Findings (code, severity, meaning), from `check_answer`, both for lesson M4:
+  DIS-001  MEDIUM  an answer cites a disagreement but presents no contested claim for it
+  DIS-002  INFO    the question resembles a preserved disagreement that the answer does not cite
 """
 
 from __future__ import annotations

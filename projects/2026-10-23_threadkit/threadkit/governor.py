@@ -15,6 +15,13 @@ Checks, by lesson:
   D4 D5                        moral pluralism (threadkit.moral)
   M4                           preserved disagreements (threadkit.disagreements)
   M6                           coverage note on plural answers
+
+Findings of its own (code, severity, meaning); the other modules' codes are listed there:
+  GOV-000  HIGH    the record does not match the `answer` contract, so nothing else was checked
+  GOV-001  HIGH    labelled checked, but no check ran (S3)
+  GOV-002  INFO    a plural moral answer with no coverage note (M6)
+  GOV-003  HIGH    a flat claim about the system's own consciousness or self (A8)
+  GOV-004  MEDIUM  an unchecked inference or recollection asserted as settled (R3)
 """
 
 from __future__ import annotations

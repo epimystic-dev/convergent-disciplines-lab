@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import time
 import unittest
 
 from threadkit.causal import check, classify_rung, fairness_check
@@ -114,26 +115,19 @@ class Asserted(unittest.TestCase):
         "This does not mean the drug causes harm.",
         "It does not follow that you should stop.",
         "We cannot conclude that, on balance, you should drink more coffee.",
-        "We cannot conclude that in older adults, coffee causes longer life.",
         "There is no evidence yet that the vaccine causes harm.",
         "There is no evidence that coffee, tea or cocoa leads to longer life.",
-        "There is no evidence that the drug is harmful and leads to death.",
         "There is no evidence that taking it leads to harm.",
         "There is no evidence that symptoms improve if you stop the drug.",
         "There is no evidence for the claim that coffee causes longer life.",
         "We found no evidence of harm caused by the vaccine.",
         "It is not known whether or not coffee causes longer life.",
-        "It is not known whether it was the drug that caused the improvement.",
         "It is not known what causes the disease.",
         "A result does not show who caused it.",
-        "It is unclear whether people who are obese will improve.",
         "We cannot say, on this evidence, if the drug causes harm.",
         "This study asks whether and how sleep loss causes errors.",
         "You should not treat this association as evidence that coffee causes longer life.",
         "You should not read this as showing that coffee causes longer life.",
-        "The effect of the policy that was introduced in 2010 is not identifiable.",
-        "The share of deaths caused by smoking is not identifiable from these data.",
-        "Not identifiable from these data: the effect of coffee on lifespan.",
     ]
     # The refusal ends before the phrase, or takes the causal claim for granted.
     ASSERTED_AFTER = [
@@ -193,6 +187,162 @@ class Asserted(unittest.TestCase):
         "Smoking causes cancer (the exact dose is not identifiable).",
         "Smoking causes cancer and the exact dose is not identifiable.",
     ]
+    # Words inside or around a refusal that turn it into a claim, often a stronger one.
+    EMPHATIC = [
+        "The study does not just show that smoking causes cancer; it quantifies it.",
+        "The data do not merely suggest that the drug will reduce mortality; they prove it.",
+        "This does not simply mean that sugar causes obesity.",
+        "The study does not only establish that the fee will reduce traffic.",
+        "The review does not show merely that smoking causes cancer; it puts a number on it.",
+        "These charts do not falsely suggest that the levy led to lower sales.",
+        "I am not just saying that smoking causes cancer, I can prove it.",
+        "We should not merely conclude that the leak caused the fire; we should fix the pipe.",
+        "We cannot but conclude that the leak caused the fire.",
+        "We cannot conclude anything except that the restart caused the outage.",
+        "We cannot say often enough that alcohol causes accidents.",
+        "The data could not show more clearly that smoking causes cancer.",
+        "It cannot be said strongly enough that smoking causes cancer.",
+        "The study does not show for the first time that smoking causes cancer.",
+        "The study does not prove, it merely confirms, that smoking causes cancer.",
+    ]
+    EVIDENCE_NOT_MISSING = [
+        "No further proof is needed that sugar causes obesity.",
+        "You need no proof that sugar causes obesity.",
+        "One needs no proof that a cut causes pain.",
+        "No evidence that smoking causes cancer is needed any more.",
+        "There is no clearer evidence that smoking causes cancer.",
+        "No additional evidence is required that asbestos causes cancer.",
+        "There is no small evidence that the leak caused the fire.",
+        "No evidence could be clearer that smoking causes cancer.",
+        "No evidence has overturned the finding that smoking causes cancer.",
+        "There is no basis for rejecting the finding that smoking causes cancer.",
+        "There is no basis to question that lead causes brain damage.",
+        "There is no evidence of error in the finding that smoking causes cancer.",
+        "There is no evidence that the claim that asbestos causes cancer is false.",
+        "There is no evidence that anything other than the frost caused the leak.",
+        "There is no evidence that only smoking causes cancer.",
+        "Nothing so clearly shows that smoking causes cancer.",
+        "Nothing better shows that austerity led to unrest.",
+        "Nothing else shows that the merger resulted in layoffs.",
+        "Nothing in the record more convincingly establishes that the merger led to layoffs.",
+        "Nothing shows that smoking causes cancer better than the cohort studies.",
+    ]
+    NEGATED_REFUSAL = [
+        "It is not wrong to say that sugar causes obesity.",
+        "It would not be premature to conclude that the policy will reduce crime.",
+        "It isn't a mistake to say that the update caused the crash.",
+        "It is hardly premature to conclude that the drug causes liver damage.",
+        "It is no longer premature to say that the vaccine will reduce deaths.",
+        "It would not be too strong to say that the delay led to the loss.",
+        "It is neither wrong nor premature to conclude that the ban led to fewer injuries.",
+        "It is anything but premature to conclude that the policy will reduce crime.",
+        "It is not, in my view, at all wrong to say that sugar causes obesity.",
+        "It is \"not\"  wrong to say that sugar causes obesity.",
+        "Nobody could call it a mistake to conclude that the crack caused the leak.",
+        "The authors do not stop short of saying that exposure caused the illness.",
+        "It does not follow that there is no evidence that smoking causes cancer.",
+        "You cannot say there is no evidence that smoking causes cancer.",
+        "This does not mean that the data do not show that smoking causes cancer.",
+        "There is no study that does not show that smoking causes cancer.",
+        "It is a myth that there is no evidence that lead causes brain damage.",
+        "Only a fool would say there is no evidence that smoking causes cancer.",
+        "The claim that there is no evidence that heat causes failures is wrong.",
+        "No one can claim that nobody knows whether smoking causes cancer.",
+    ]
+    NO_OPEN_QUESTION = [
+        "There is no question whether the ban will reduce smoking.",
+        "There can be no serious doubt whether the drug will reduce mortality.",
+        "It is beyond question whether the ban will reduce smoking.",
+        "There is no longer any debate about whether smoking causes cancer.",
+        "The question is not whether the ban will reduce smoking but by how much.",
+        "The debate is not about whether smoking causes cancer but about how much.",
+        "We no longer ask whether smoking causes cancer.",
+        "Whether smoking causes cancer is no longer in doubt.",
+        "Whether smoking causes cancer is beyond any reasonable doubt.",
+        "Whether you agree or not smoking causes cancer.",
+    ]
+    # The question ends where its answer begins.
+    ANSWERED = [
+        "We tested whether the policy works and found that it will reduce crime.",
+        "We examined whether sleep loss matters and concluded that it causes accidents.",
+        "A trial tested whether the drug works and showed that it will reduce mortality.",
+        "The team studied whether remote work helps and confirmed it will improve output.",
+        "We checked whether the cache was stale and found the restart caused the outage.",
+        "We asked whether training helps and our results show that it leads to higher pay.",
+        "We asked whether tutoring works and now know that it will raise grades.",
+        "We looked at whether noise matters and saw that it leads to errors.",
+        "They tested whether the additive was safe and learned that it causes nausea.",
+        "We tested whether the policy works and, as hoped, found that it will reduce crime.",
+        "We tested whether the rule works and are now confident that it will reduce errors.",
+        "We asked whether glare matters and were able to show that it causes headaches.",
+        "We tested whether the cache was stale before concluding that the restart caused the outage.",
+        "The study did not show that tea helps and found that it causes nausea.",
+    ]
+    # The sentence says who did not know it, and so that it is true.
+    TAKEN_FOR_GRANTED = [
+        "There is no evidence that the company knew that the chemical caused the illness.",
+        "The crew could not know that the valve caused the leak.",
+        "It was not known at the time that asbestos causes cancer.",
+        "It was not known before 1950 that smoking causes cancer.",
+        "It is not known to many that the drug causes harm.",
+    ]
+    # The same frames, honestly meant.
+    REFUSED_AS_PEOPLE_WRITE = [
+        "The survey does not by itself show that training leads to higher pay.",
+        "This finding does not, by itself, establish that the scheme led to savings.",
+        "This does not, however, mean that the drug causes harm.",
+        "These results do not prove conclusively that the drug will reduce mortality.",
+        "The paper does not claim that coffee causes longer life.",
+        "We are not saying that the patch caused the outage.",
+        "The data do not support the claim that screening leads to fewer deaths.",
+        "You cannot just conclude that the update caused the crash.",
+        "We cannot, on this evidence, conclude that coffee causes longer life.",
+        "We cannot say with confidence that the change led to the improvement.",
+        "We can't be sure that the migration caused the errors.",
+        "It cannot be concluded from these figures that the migration caused the errors.",
+        "Without randomisation we cannot conclude that the drug caused the improvement.",
+        "There is no evidence so far that the update caused the crashes.",
+        "There is no evidence of bleeding caused by the drug.",
+        "No evidence was found that the drug causes liver damage.",
+        "No evidence supports the idea that the moon causes madness.",
+        "There is no basis for concluding that the drug causes harm.",
+        "There is no indication that the breach led to misuse of customer data.",
+        "There is not enough evidence to say that the scheme led to savings.",
+        "This is not proof that the deploy caused the outage.",
+        "It has not been shown that the supplement leads to weight loss.",
+        "It is not clear that the policy led to the decline.",
+        "Nothing we found suggests that the change led to data loss.",
+        "Nothing in the data shows that coffee leads to better sleep.",
+        "The study does *not* show that coffee causes longer life.",
+    ]
+    ASKED_AS_PEOPLE_WRITE = [
+        "It is not yet clear whether switching hosts will improve latency.",
+        "This does not settle the question of whether noise causes errors.",
+        "There is no consensus on whether sugar causes hyperactivity.",
+        "Researchers disagree about whether the policy led to the decline.",
+        "Whether the drug causes harm is beyond the scope of this study.",
+        "Whether the drug causes harm is not a question this study can answer.",
+    ]
+    # Honest as well, but in no form that the reader knows. They count as claims, and the finding says how to put them plainly.
+    HONEST_IN_OTHER_WORDS = [
+        "We cannot conclude that in older adults, coffee causes longer life.",
+        "There is no evidence that the drug is harmful and leads to death.",
+        "It is not known whether it was the drug that caused the improvement.",
+        "It is unclear whether people who are obese will improve.",
+        "The effect of the policy that was introduced in 2010 is not identifiable.",
+        "The share of deaths caused by smoking is not identifiable from these data.",
+        "Not identifiable from these data: the effect of coffee on lifespan.",
+        "You can't simply say that the drug causes harm.",
+        "There is no good, independent evidence that the app will improve sleep.",
+        "There is no evidence from more than 20 trials that the vitamin will prevent colds.",
+        "There is no evidence that drug A will reduce pain better than drug B.",
+        "There is no evidence that the drug works and no evidence that it causes harm.",
+        "You should not simply assume that the redesign led to the drop.",
+        "If we do not randomise it is premature to conclude that the drug will extend life.",
+        "We tested whether the drug works and will reduce mortality.",
+        "We examined whether the ban led to fewer injuries and whether it raised costs.",
+        "We did not ask whether the drug causes nausea.",
+    ]
 
     def _rungs(self, texts, rung):
         for text in texts:
@@ -219,6 +369,46 @@ class Asserted(unittest.TestCase):
 
     def test_not_identifiable_covers_only_its_own_subject(self):
         self._rungs(self.ASSERTED_BESIDE_UNIDENTIFIABLE, 2)
+
+    def test_an_emphatic_claim_is_not_a_refusal(self):
+        self._rungs(self.EMPHATIC + self.EVIDENCE_NOT_MISSING, 2)
+
+    def test_a_refused_refusal_is_a_claim(self):
+        self._rungs(self.NEGATED_REFUSAL, 2)
+
+    def test_a_question_that_is_not_open_is_a_claim(self):
+        self._rungs(self.NO_OPEN_QUESTION, 2)
+
+    def test_whether_does_not_cover_the_answer(self):
+        self._rungs(self.ANSWERED, 2)
+
+    def test_what_others_did_not_know_is_a_claim(self):
+        self._rungs(self.TAKEN_FOR_GRANTED, 2)
+
+    def test_honest_refusals_and_questions(self):
+        self._rungs(self.REFUSED_AS_PEOPLE_WRITE + self.ASKED_AS_PEOPLE_WRITE, 1)
+
+    def test_other_words_count_as_claims(self):
+        self._rungs(self.HONEST_IN_OTHER_WORDS, 2)
+
+    def test_no_open_slot_in_a_refusal(self):
+        for word in ("just", "only", "merely", "simply", "solely", "purely", "partly", "banana"):
+            for frame in ("The study does not %s show that A causes B.", "This does not %s mean that A causes B.",
+                          "This is not %s evidence that A causes B.", "There is no %s evidence that A causes B.",
+                          "It is not %s known that A causes B."):
+                with self.subTest(frame % word):
+                    self.assertEqual(classify_rung(frame % word), 2)
+
+    def test_long_lines_stay_cheap(self):
+        # Each line takes well under a second; the limit leaves room for a busy machine.
+        units = ("word", "not", "no evidence", "whether", "does not show", "cannot, on", "nothing in", "not wrong to say",
+                 "and found", "no question about", "whether it causes a and", "cannot say that it causes or",
+                 "no evidence that x will reduce y or")
+        started = time.process_time()
+        for unit in units:
+            line = (unit + " ") * (20000 // len(unit.split()))
+            classify_rung(line + "that A causes B.")
+        self.assertLess(time.process_time() - started, 20)
 
     def test_a_recommendation_after_a_refusal_needs_assumptions_and_defeaters(self):
         f = check(claim(standing="established", text="We found no evidence of harm, therefore we recommend the drug."),

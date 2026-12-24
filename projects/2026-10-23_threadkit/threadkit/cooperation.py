@@ -7,6 +7,17 @@ Implements:
   K2   reputation follows lineage: a fork inherits its parent's open findings, a merge
        inherits every parent's, and a record with no lineage is flagged.
   K3   Ostrom's eight design principles as an audit of a shared-resource deployment.
+
+Findings (code, severity, meaning), from `check_policy` (K1) and `ostrom_audit` (K3):
+  COOP-001  MEDIUM  does not cooperate on first contact
+  COOP-002  MEDIUM  does not answer violations
+  COOP-003  MEDIUM  retaliates for more than three rounds
+  COOP-004  MEDIUM  the policy is not published
+  COOP-005  MEDIUM  violations are not logged
+  COOP-006  MEDIUM  forgives with a probability above one half
+  OST-001   MEDIUM  one of Ostrom's principles is not assessed
+  OST-002   MEDIUM  one of Ostrom's principles is missing
+  OST-003   INFO    one of Ostrom's principles is only partly met
 """
 
 from __future__ import annotations

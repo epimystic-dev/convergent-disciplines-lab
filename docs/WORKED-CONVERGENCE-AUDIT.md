@@ -73,7 +73,7 @@ but the caveat stays attached until an outside reader has looked".
 ## Round 2: the critic search
 
 M2 names what to do before accepting that ceiling. The critic reads each route's lineage and
-asks seven questions, one per `kind` the schema recognises for an upstream link:
+asks eight questions, one per `kind` the schema recognises for an upstream link:
 
 - `shared_translation_vocabulary` - do these routes rest on the same English rendering of their
   key terms, so that the agreement is being carried by the translator?
@@ -155,7 +155,7 @@ The author has three honest ways to clear the CON-001 finding, and one dishonest
 
 ## What this walk does not do
 
-The critic search names seven kinds of dependence; the finder is a person, not the assessor.
+The critic search names eight kinds of link; the finder is a person, not the assessor.
 `threadkit.convergence.assess` tells you what the ceiling is given the links the record
 carries. It cannot discover a link the author did not record, and it cannot grade a claim
 whose routes have not been written down with their methods and cosmologies. The assessor's

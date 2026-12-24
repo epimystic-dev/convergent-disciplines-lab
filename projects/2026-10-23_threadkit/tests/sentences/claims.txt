@@ -1,0 +1,1653 @@
+There is no question that smoking causes lung cancer, and the risk climbs with every pack.
+Nobody doubts any more that years of heavy drinking lead to liver damage.
+You should not take ibuprofen and naproxen together, because both irritate the stomach lining.
+It is not the sugar alone but the total calorie surplus that leads to weight gain.
+Whether you are twenty or seventy, regular strength training will improve your balance.
+We know that untreated high blood pressure leads to strokes.
+No matter how fit you are, a sleepless night before a race will worsen your performance.
+The evidence is clear: two doses of the measles vaccine will prevent the vast majority of infections.
+You should ask your pharmacist whether your new antihistamine is safe with alcohol.
+Not drinking enough in hot weather leads to headaches and dizziness.
+If you do not know how much caffeine you drink, you should keep a diary for one week.
+Do not wait for symptoms; you should have your blood pressure checked every year.
+Too much salt not only makes you thirsty, it also causes fluid retention.
+Large trials prove that statins will reduce the risk of a second heart attack.
+You should never stop a beta blocker suddenly without talking to your doctor.
+Without enough vitamin C the body cannot repair its tissue, which results in bleeding gums.
+The effect of late caffeine on sleep is not small: one evening espresso will cost you deep sleep.
+Your tiredness is not a mystery, it is caused by the iron deficiency in your blood test.
+Antibiotics do nothing against a cold, so you should not ask for them.
+People with kidney disease should avoid potassium supplements, no question about it.
+A crash diet will not keep the weight off, and it will cause muscle loss on top.
+Although not every study agrees on the size, regular walking will lower your blood pressure.
+Nothing is as effective in reducing the risk of lung disease as giving up cigarettes.
+I am not a doctor, but you should stop the new cream if the rash spreads.
+You do not need a gym: brisk walking for half an hour a day will improve your fitness.
+Not getting vaccinated against tetanus is a mistake, and you should book the booster this month.
+There is now solid evidence that air pollution causes asthma attacks in children.
+Make no mistake, sharing needles leads to hepatitis C infections.
+Why do you wake up at three? The wine you drink at dinner causes it.
+It is not true that you can catch up on sleep at weekends; the weekly shortage will worsen your concentration anyway.
+Doubling your dose will not speed up recovery, but it will increase the side effects.
+We recommend that nobody drive within eight hours of taking this sleeping pill.
+Unless your doctor has told you otherwise, you should take the full course of antibiotics.
+Few people know it, but grapefruit juice will raise the level of some statins in your blood.
+It was the paracetamol overdose, not the virus, that caused the liver failure.
+Clearly, sitting all day without a break results in stiff hips and a sore back.
+Ask yourself whether you really need that nap, because long naps late in the day will shorten your night.
+You should not worry about the sore arm, but you should rest it for a day.
+Can exercise help with mild depression? Yes, and regular training will reduce your symptoms.
+The question is not whether sunburn causes skin cancer but how quickly the damage adds up.
+Nobody should use cotton swabs inside the ear canal.
+Even if you feel no pain, running on a stress fracture will worsen it.
+There is no doubt about the effect of folic acid: taken before conception, it prevents most neural tube defects.
+Pregnant women should avoid alcohol completely, since no safe amount is known.
+Skipping breakfast does not make you slim; it leads to snacking later in the morning.
+The data leave no room for debate, and tobacco taxes are effective at reducing teenage smoking.
+You should not trust a detox tea, and you should stop drinking it if you take the pill.
+Lack of sleep, not lack of willpower, leads to those evening sugar cravings.
+If you take warfarin, do not change your intake of leafy greens from one week to the next.
+Not all fats are equal, and swapping butter for olive oil will lower your LDL cholesterol.
+Asthma patients should not rely on the blue inhaler alone; they should use the preventer every day.
+I have no hesitation in saying this: you should get the flu shot before winter.
+Do you still wonder whether to quit? You should, because every cigarette will shorten your life.
+The rash was clearly caused by the penicillin, so tell every doctor you see about it.
+What you eat before bed matters, and a heavy meal will cause heartburn when you lie down.
+Regular exercise will extend your healthy years.
+Dehydration causes constipation, especially in older adults.
+You should eat more fibre, ideally from beans, oats and vegetables.
+Long-term use of steroid tablets leads to thinner bones.
+Adults over sixty-five should take the pneumococcal vaccine.
+Cutting back on alcohol will improve your sleep within two weeks.
+We recommend a daily vitamin D supplement during the winter months.
+Untreated sleep apnoea results in daytime fatigue and a higher risk of road accidents.
+Hand washing is highly effective in reducing the spread of stomach bugs.
+Taking iron tablets with orange juice will increase absorption.
+Runners who raise their mileage too fast should adopt a slower plan with one rest day more per week.
+A sudden stop of this antidepressant will cause dizziness and irritability for several days.
+Her stomach ulcer resulted in severe anaemia, which explains the breathlessness.
+Blue light from your phone delays melatonin, and this leads to a later bedtime.
+Switching to low-dose tablets led to fewer bruises in your case.
+If you take this medicine with food, it will cause less nausea.
+Stretching after every session will prevent muscle cramps. Do it for ten minutes.
+Eating too little protein results in slow wound healing after surgery.
+People with a peanut allergy should avoid satay sauce and carry their adrenaline pen.
+The effect of regular swimming on back pain is strong, and you will feel it within a month.
+Drinking three sugary sodas a day will raise your risk of type 2 diabetes.
+The expired certificate caused the login outage, and nobody noticed it for forty minutes.
+There is no question that the missing index caused the slow checkout queries.
+We now have clear evidence that the retry storm led to the database failover.
+A full disk on the log volume caused the crash, not the new release.
+Not rotating the logs leads to full disks within about three weeks.
+You should not restart the primary while a replica is still catching up.
+Nobody on call knew it at the time, but the firewall change caused the packet loss.
+The heap dumps prove that the image cache caused the memory growth.
+If you do not know which shard is affected, you should page the storage team first.
+Whether or not the queue is empty, you should drain the worker before you patch it.
+The alert did not fire because a typo in the rule caused it to match no hosts.
+No doubt about it anymore: the kernel upgrade caused the clock drift on the edge nodes.
+Setting no timeout on the payment client results in stuck threads as soon as the provider slows down.
+We recommend that nobody deploys to production without a second reviewer.
+The config push resulted in a total loss of DNS in one region, which the status page did not show.
+It was not the load balancer; a leaked file handle caused the connection errors.
+Teams should avoid shared admin accounts, because they leave no evidence of who did what.
+The question of what broke the build is settled: a floating dependency version caused it.
+Lowering the batch size will reduce lock contention, and it does not need a schema change.
+You should ask the vendor for a written claim about uptime before you sign the renewal.
+What was not clear on Monday is clear today: the cron overlap caused the duplicate invoices.
+Not a single request was lost, but the failover led to nine minutes of elevated latency.
+Clients that do not back off after a 429 will cause a second outage on recovery.
+I know this is unpopular, but you should stop merging on Friday afternoons.
+A missing null check caused the crash on startup, so no user could open the app.
+We proved it in staging: replaying the old message format causes the consumer to hang.
+Running without swap is fine, but running without memory limits leads to evictions of unrelated pods.
+Unless the token is refreshed, the sync job stops with no error, and that caused the stale prices.
+The rollback did not help, since the bad migration had already caused the table lock.
+If the runbook is not clear, you should fix the runbook before you close the ticket.
+Skipping the canary stage caused this incident, and no amount of monitoring would have made up for it.
+Fix race in session store. The missing mutex caused random logouts, not the cookie change.
+Pinning the base image will prevent this failure, so there is no need to rebuild every night.
+Every engineer should use the staging keys, never the production ones, and nobody is exempt.
+The evidence from the packet capture is conclusive: an MTU mismatch caused the dropped uploads.
+Alert rules with no owner lead to pages that everybody ignores.
+You should check whether the backup restores before you delete the old volume.
+There were no code changes that day; an expired feature flag caused the broken checkout page.
+Moving the job to 03:00 will not cost anything and will reduce the load during business hours.
+The traffic spike did not come from customers, it came from our own health checks, and it caused the throttling.
+Do not raise the pool size again; you should fix the slow query instead.
+Without a doubt, the double write in the billing worker caused the wrong totals in November.
+Teams should not wait for the audit and should adopt hardware keys this quarter.
+The cache was never the problem. A wrong time zone in the scheduler caused the missed reports.
+Turning off verbose logging will lower the storage bill, and we lose nothing that anybody reads.
+Why did the pods restart? The liveness probe had a one second timeout, and that caused the loop.
+Hand-edited configs lead to drift that no dashboard shows until something breaks.
+The on-call engineer should not guess and should take a heap dump before the restart.
+As the trace proves, the N+1 query in the orders view caused the timeouts.
+Nothing else changed that night, and reverting the commit fixed it at once: the commit caused the error spike.
+You should question any alert that has fired every day for a month and led to no action.
+Not all nodes were hit, yet on those that were, the faulty driver caused a full kernel panic.
+The DNS TTL of one day caused half of the clients to stay on the old address.
+Increasing the connection limit will reduce the number of rejected requests at peak.
+A memory leak in the metrics agent caused the node to run out of memory on Saturday.
+We recommend a separate queue for bulk imports.
+Overlapping maintenance windows led to the simultaneous loss of both replicas.
+You should rotate the signing key today and tell support when it is done.
+The larger instance type will improve throughput for the nightly export.
+Heavy compaction on the storage nodes causes the latency spikes at the top of every hour.
+Bump the lock timeout to 30s. The old value caused spurious failures in the integration tests.
+If you take the node out of rotation first, the upgrade goes through cleanly.
+Circuit breakers are effective in reducing cascading failures between our services.
+A wrong environment variable resulted in emails going to the test mailbox for six hours.
+All services should adopt the shared retry library by the end of March.
+If we raise the replica count to five, the read latency drops below 20 ms.
+The new admission policy will prevent containers from running as root.
+Splitting the monolith build into stages will shorten the pipeline by about ten minutes.
+Too many open tabs on the wallboard machine caused the browser to freeze during the incident.
+Rate limiting at the gateway is effective at reducing scraper traffic on the search endpoint.
+Deploying the schema change before the code led to write errors on the accounts table.
+A short handover call between shifts will improve response times at night.
+You should tag every cloud resource with a team name when you create it.
+The faulty power supply in rack 12 caused the switch to reboot twice.
+Lazy loading the charts will lower the initial page weight by a third.
+There is no doubt that the corroded anchor bolt caused the balcony to fail.
+Nobody disputes any longer that the missing guard rail led to the fall, and I so find.
+The evidence is clear that the leaking valve caused the damage to the lower floors.
+We recommend that you do not enter the cellar until the gas supply has been isolated.
+You should not rely on the old load table, because it was drawn up for a different crane.
+The fire was caused not by the wiring but by an unattended soldering torch.
+Driver fatigue, not brake failure, caused the derailment at the south junction.
+It was the blocked drain and nothing else that caused the flooding of the basement.
+I have no hesitation in finding that the surgeon's delay caused the loss of the kidney.
+The defendant's failure to grit the yard caused the claimant to slip, and the claim succeeds.
+Not replacing the worn rope led to the collapse of the hoist.
+You should know that an untreated crack of this kind leads to sudden fracture.
+Whether the pump is old or new, running it dry causes the seal to burn out.
+Whatever may be said about poor maintenance, the storm caused the loss of the roof.
+If you take the car onto the road in this condition, the front tyre will not hold.
+The question of liability is easily answered: the contractor removed the prop, and that caused the slab to drop.
+No other explanation survives the evidence; the overheated bearing caused the fire.
+What the photographs prove is that the ladder stood on ice, which resulted in the fall and the broken hip.
+We do not accept your account, since our engineer established that poor welding caused the tank to split.
+The tests leave no room for doubt: chloride attack caused the loss of section in the reinforcement.
+You should not sign the settlement before a doctor has examined your shoulder.
+Residents should avoid the rear staircase, which is no longer safe.
+Operating the boiler without a relief valve leads to overpressure, and no operator can react in time.
+The pilot did not see the power line, and that oversight caused the crash.
+The court is satisfied, on all the evidence, that the false reference led to the dismissal of the claimant.
+It is not the age of the bridge but the salt on its deck that causes the rust.
+There can be no serious question that the dust explosion resulted in the deaths of both workers.
+The missing signature is not a mere formality; it resulted in the invalidity of the whole will.
+Do not ignore the warning light, because continued driving will cause the gearbox to seize.
+If anyone doubted it before, the metallurgical report settles the matter: hydrogen embrittlement caused the bolts to snap.
+Nothing other than the lack of shoring caused the trench wall to give way.
+The claim for water damage is accepted, because the burst pipe caused it and no exclusion applies.
+You should ask the installer for a written certificate before you pay the final bill.
+We recommend that the question of access be settled in writing before work starts.
+The operator should stop the press at once whenever it is not clear that the guard is closed.
+A second inspection will not repair the beam, but it will reduce the risk of an unnoticed crack growing.
+Ventilation alone is not enough, yet it will reduce the damp in the north bedrooms.
+The evidence shows beyond reasonable doubt that the accused caused the death of his neighbour.
+I reject the submission that the road surface was to blame; excessive speed caused this collision.
+No one had closed the sluice, which led to the flooding of eleven houses.
+The crew never received the weather warning, and this led to the loss of the vessel.
+The alarm was not connected, and that omission resulted in a delay of forty minutes before help came.
+Unless the gutters are cleared, standing water will cause further rot in the rafters.
+As for the origin of the poisoning, the matter is not open to debate. The faulty heater caused it.
+We know from the flight recorder that an early flap retraction caused the stall.
+The witness had no reason to lie, and I accept that the shove caused the fall.
+It has been proved that the adulterated oil caused the engine damage.
+You should not use the lift until the brake has been replaced.
+The employer knew of the risk, did nothing, and thereby caused the injury.
+Owners who do not know the age of their wiring should take the precaution of having it tested.
+Buyers should use an independent surveyor, not the one proposed by the seller.
+The board should adopt the stricter limit, for there is no good argument against it.
+It is clear to us that the undersized beam caused the sagging, and the designer is liable.
+Not one of the eight broken bolts was defective. Overtightening caused them all to fail.
+The evidence does not merely suggest it, it proves that the leaking tank caused the contamination of the well.
+We have no doubt whatsoever that wet insulation causes the corrosion found under the cladding.
+The absence of a handrail caused the accident, whether or not the steps were also wet.
+The dismissal was unlawful, and it caused the claimant a loss of earnings that the employer cannot deny.
+The landslide was caused by three days of heavy rain on a deforested slope.
+Vibration from the compressor causes the pipe clamps to loosen.
+We recommend replacing the expansion joints within the next six months.
+A mistake in the signal plan led to the collision of the two freight trains.
+The negligent storage of solvents resulted in a fire that destroyed the warehouse.
+Raising the parapet will prevent further falls from the terrace.
+You should notify us of any new damage within fourteen days.
+Regular lubrication will extend the life of the bearings.
+The effect of the delay was to double the cost of the repair.
+Repeated freezing and thawing leads to spalling of the outer brick.
+Cyclists should avoid the quay while the tram rails are exposed.
+Sprinklers are effective in reducing the spread of fire in high storage racks.
+The tighter schedule will increase the number of errors in the maintenance log.
+Overloading the upper shelves caused the rack to buckle.
+Shot peening is effective at reducing fatigue cracking in the axle.
+Heavier lorries will shorten the life of the road surface.
+The shipowner should stop the use of this type of mooring line.
+Steeper ramps result in more falls among elderly visitors.
+Further excavation next to the gable will worsen the settlement.
+If we raise the dyke by half a metre, the village will stay dry in a flood like that of last winter.
+A longer acceleration lane will improve safety at the junction.
+The new dam will raise the groundwater pressure on the cellar floors along the river.
+Lagging the pipes will lower the heating bill of the tenants.
+There is no longer any question that untreated hypertension leads to kidney damage.
+Smoking during pregnancy causes lower birth weight, and this is not a matter of confounding.
+Nobody who has followed these cohorts doubts that asbestos caused the excess of mesothelioma among the shipyard workers.
+We now know that prolonged bed rest after surgery leads to muscle loss, whether or not the patient is elderly.
+Contrary to what we expected, the reading programme did not fail; it led to gains of almost half a school year.
+The evidence is clear: nitrogen runoff leads to algal blooms in shallow lakes.
+You should not prescribe antibiotics for uncomplicated viral bronchitis.
+We recommend that clinicians not use codeine in children under twelve.
+Patients who do not tolerate metformin should take a lower dose with food rather than abandon treatment.
+In the first year of school, teachers should adopt structured phonics and not wait until children have fallen behind.
+Not only did the grazing ban restore plant cover, it also led to a doubling of ground-nesting birds.
+Without adequate follow-up, early discharge leads to more readmissions, no matter how well the ward is run.
+It is not the drug itself but its abrupt withdrawal that causes the rebound insomnia.
+The decline in owls was caused by the loss of nesting trees, not by predation.
+Our randomised comparison leaves no doubt that the checklist led to fewer wound infections.
+Whether given in the morning or at night, the tablet will lower systolic pressure by about 8 mm Hg.
+Baseline differences are not an issue here, because allocation was random, and the extra sleep resulted in better recall.
+No one should be left in uncertainty on this point: repeated concussion causes lasting harm.
+Sceptics question the size of the benefit, but the vaccine caused a sharp fall in admissions, as four trials prove.
+Clinicians should stop routine opioid prescribing after minor dental surgery, since it offers no advantage over ibuprofen.
+Removing the dam will increase salmon passage, even if nobody can say by exactly how much.
+Although the mechanism is not known, lithium is effective in reducing suicide among people with bipolar disorder.
+The intervention was effective at reducing truancy, and not merely among pupils who were already motivated.
+If you take the supplement without a deficiency, you gain nothing and you raise your risk of kidney stones.
+If we raise the minimum mesh size, juvenile cod will escape and the stock will recover; no further closure is needed.
+Public ranking does not motivate weaker students, and teachers should avoid it.
+There can be no serious dispute that chronic sleep restriction results in slower reaction times.
+Nothing in the reanalysis changes our conclusion that lead exposure caused the deficits in attention.
+The question is no longer whether warming causes coral bleaching but how often reefs will have time to recover.
+Even patients with no symptoms benefit, because early treatment will prevent irreversible joint damage.
+Unless the invasive rats are removed, predation will cause the loss of the remaining petrel colonies.
+These results prove that handwashing by birth attendants led to fewer neonatal deaths.
+Skipping breakfast does not make children slimmer; it leads to heavier snacking before noon.
+What the trial makes clear is that a single session of feedback will improve suturing technique.
+Few findings in psychiatry are as secure as this one, and not even its critics dispute it: maintenance treatment will reduce relapse.
+The mortality difference cannot be explained by age or severity; delayed antibiotics caused it.
+It is not surprising, then, that the tax led to lower sales of sugary drinks.
+Researchers should use intention-to-treat analysis, not per-protocol analysis, as the primary approach.
+We recommend against routine imaging for low back pain when there are no red flags.
+Larger classes will worsen behaviour, and no amount of extra training for teachers has offset this.
+The effect of smoking cessation on lung function is not in doubt: decline slows within a year.
+Never before has it been so clear that habitat fragmentation leads to inbreeding in small mammals.
+Despite gaps in the evidence on dosage, exercise therapy will reduce pain in knee osteoarthritis.
+Parents ask us whether screens matter at bedtime; they do, and an hour of use leads to later sleep onset.
+Does early feeding after bowel surgery help? Yes, it resulted in shorter hospital stays in every centre we studied.
+You should ask every patient about alcohol, whether or not they raise the subject.
+Salt marsh loss was not a side issue, for it led to the collapse of the local crab fishery.
+As there is no safe level of exposure, pregnant women should avoid alcohol altogether.
+The claim that heavy homework is harmless is wrong, because it causes sleep loss in adolescents.
+Stopping the drug too early will raise the risk of stent thrombosis, regardless of whether the patient feels well.
+The improvement did not come from maturation or practice; the tutoring caused it.
+Burning peat in dry summers causes carbon losses that cannot be recovered within a human lifetime.
+Fire suppression has not protected these forests; it has led to denser fuels and more severe fires.
+Anyone who still questions the benefit of fluoride should look at these data: it led to a third less decay in both towns.
+We found strong evidence that mindfulness training caused a modest drop in anxiety.
+The rash was caused by the new detergent and disappeared once the patient no longer used it.
+Retrieval practice leads to better long-term retention than rereading.
+Once the large sharks had been fished out, the release from predation led to an increase in rays along the coast.
+Prescribing errors fall when a pharmacist joins the ward round, and wider use of this model will reduce them further.
+To keep severe asthma under control, adults should use an inhaled corticosteroid every day.
+High soil salinity causes stunted root growth in rice seedlings.
+Warmer springs will shorten the interval between snowmelt and flowering.
+Peer mentoring resulted in higher retention among first-generation students.
+We recommend annual eye examinations for all patients with diabetes.
+Restoring hedgerows will extend the foraging season of wild bees.
+Social exclusion causes a measurable rise in pain sensitivity.
+Cognitive behavioural therapy is effective in reducing panic attacks in adults.
+The return of wolves to the valley led to taller willows along the streams.
+Given these savings in time and harm, hospitals should adopt a standard handover protocol for night shifts.
+If you take warfarin, have your clotting time checked regularly.
+Compression stockings are effective at reducing swelling after long flights.
+In disadvantaged districts, a longer school day will raise mathematics scores by the end of primary education.
+Among nesting songbirds, chronic noise exposure results in elevated cortisol and smaller clutches.
+In infants, a lack of vitamin D leads to rickets.
+The effect of the tutoring on reading was large: pupils gained six months in a single term.
+Because beds are blocked by late paperwork, planning discharge on the day of admission will shorten hospital stays.
+The authors should use a mixed model here, since pupils are nested within classes.
+There is no question that the closure of the steelworks led to the decline of the town centre.
+Nobody should be surprised that cutting the bus subsidy led to emptier high streets.
+The evidence is now clear: raising the price of tobacco results in fewer teenage smokers.
+We know that lead in drinking water causes lasting harm to children, and the pipes must go.
+It was not the weather but years of neglected maintenance that caused the bridge to fail.
+Not only did the levy fund new clinics, it also resulted in lower sugar consumption among schoolchildren.
+Whether ministers like it or not, the freeze on housing allowances will increase homelessness.
+You should not sign a fixed-term energy contract before comparing at least three offers.
+The council has no money left, and that is precisely why it should stop subsidising car parks.
+No serious observer can deny that the sanctions led to shortages of spare parts.
+Make no mistake, this budget will raise the cost of living for the poorest tenth of households.
+A pension reform that nobody understands leads to mistrust, and mistrust leads to early withdrawals.
+Rent control does not merely slow construction; it causes landlords to leave the market altogether.
+The question is no longer whether austerity caused the backlog in the courts, because it plainly did.
+Without the furlough scheme, the lockdown would have resulted in mass unemployment.
+Late payment by large firms causes small suppliers to fail, and no amount of voluntary codes has changed that.
+Evidence from every region confirms that the reform led to shorter waiting times.
+We recommend that no new licences be issued until the inspectorate is fully staffed.
+You should ask your employer whether overtime counts towards your pension.
+The minister does not want to hear it, but the tariff will raise food prices.
+There can be little doubt that cheap credit led to the property bubble of the last decade.
+Local authorities should not wait for new legislation; they should adopt the licensing scheme now.
+It is no accident that wages stagnated: the collapse of collective bargaining caused it.
+Parents know what the ministry will not admit, namely that larger classes lead to worse teaching.
+Far from saving money, the outsourcing of cleaning services resulted in higher costs and dirtier wards.
+The trial proves that a guaranteed income leads to better mental health without reducing hours worked.
+Nothing has been as effective in reducing road deaths as the lower speed limit in towns.
+The scheme did not fail for lack of demand; excessive paperwork caused its collapse.
+Clear labelling will reduce food waste, and it will not cost the taxpayer a penny.
+Unless the government acts, the shortage of nurses will worsen this winter.
+Governments should avoid promising tax cuts that they cannot fund.
+A ban that is not enforced leads to contempt for the law.
+The drought was not the only culprit, but it caused the price of grain to double.
+Few now question the finding that free school meals will improve attendance, and we share it fully.
+If we raise the retirement age without improving working conditions, manual workers will end up on disability benefits.
+The effect of the smoking ban on hospital admissions was not trivial: heart attacks fell by a tenth.
+We know from the audit why the project ran late: constant changes to the specification caused the delay.
+The evidence leaves no room for doubt that slum clearance led to the break-up of close communities.
+Savers should not panic, but they should take advantage of the higher rates while they last.
+Closing the border crossing did not stop smuggling; it led to longer and more dangerous routes.
+Never mind the slogans: planting trees along busy streets will lower summer temperatures.
+Whatever the industry may claim, payday loans cause hardship, and easy access to them leads to spiralling debt.
+Not every subsidy is wasted, and this one resulted in four thousand new homes.
+The committee has seen enough evidence to conclude that understaffing caused the deaths at the care home.
+You should never lend money to a relative without a written agreement.
+Because the grant does not rise with inflation, it will worsen the finances of every rural school.
+No reform has done more for equality than universal childcare, which led to a sharp rise in female employment.
+To those who ask what went wrong, the answer is simple: deregulation caused the banking crisis.
+The new road has not eased congestion; on the contrary, it resulted in more traffic within two years.
+Why did the harbour die? Containerisation caused the work to move elsewhere.
+Is the levy worth the trouble? Yes, because it will reduce plastic waste from the first day.
+The toll was never popular. It nevertheless led to cleaner air and quieter streets.
+Judges do not have the time they need, and the resulting haste leads to unsafe convictions.
+Higher interest rates caused a sharp slowdown in construction last year.
+We recommend a single point of contact for families applying for disability support.
+The merger of the two hospitals led to longer journeys for patients in the valley.
+Investment in insulation will lower heating bills for a million households.
+Overcrowding in prisons results in more violence among inmates and staff.
+Ministers should adopt the recommendations of the inquiry in full before the summer recess.
+The new apprenticeship levy will increase the number of training places in manufacturing.
+Chronic underfunding of the railways has led to daily delays on the commuter lines.
+Early contact with a caseworker is highly effective at reducing long-term unemployment.
+A sudden rise in fuel duty caused hauliers to pass the cost on to shops.
+Better street lighting will prevent accidents on the approach to the station.
+The devaluation resulted in a boom for exporters and misery for importers.
+Employers should use plain language in every contract they offer to seasonal workers.
+Poor housing causes respiratory illness, and the bill lands on the health service.
+The extension of the tram line will shorten the commute for residents of the eastern suburbs.
+Abolishing the entrance fee led to a doubling of visitors at the national museums.
+If you take your pension early, your monthly payment is cut for life.
+The planned cuts to legal aid will cause delays in the family courts.
+Regular inspections will extend the life of the city's ageing water mains.
+Corruption in public procurement leads to shoddy schools and unsafe roads.
+Towns facing repeated floods should stop building on the river plain.
+The strike at the port caused shortages of fresh fruit across the north.
+Subsidised broadband resulted in a wave of new businesses in the islands.
+Nobody who has worked a night shift doubts that it causes bad sleep.
+It does not take a study to see that cutting the bus line led to emptier shops.
+There is no evidence against the plain fact that damp walls lead to mould.
+We need not ask whether the new dam caused the village to flood; it did.
+Make no mistake, skipping the oil change resulted in a ruined engine.
+You should not wait for more evidence before you move your savings out of that scheme.
+No honest farmer will deny that overgrazing leads to bare soil.
+Not a single winter has passed in which road salt has not caused rust on our vans.
+I know perfectly well what the critics say, and still the merger caused those layoffs.
+Whether you like it or not, a higher parking fee will reduce traffic in the old town.
+The question is not whether smoking causes lung cancer but how quickly we can get people to quit.
+Without question, the late frost caused the poor apple harvest.
+You do not need a degree to know that shouting at a puppy leads to a nervous dog.
+Never mind the doubters: planting trees along the avenue will lower the summer heat in these streets.
+There can be no doubt whatsoever that the leaking valve caused the explosion.
+If anyone still questions it, let them visit the ward: dirty hands lead to infections.
+It is no coincidence that attendance collapsed, because the new timetable caused it.
+Nothing but the ban on night flights led to the quieter evenings we now enjoy.
+Who could seriously doubt that hunger in the morning leads to poor concentration in class?
+Do we really have to prove once again that lead pipes cause harm, when lead in drinking water has caused brain damage in children for generations?
+The evidence is clear and it is overwhelming: asbestos causes mesothelioma.
+You should never mix bleach with ammonia, no matter what the label seems to allow.
+We recommend that nobody over seventy stop this medicine without calling the clinic first.
+Pregnant women should not drink, and they should avoid raw milk as well.
+Not only does the cheap paint peel, it also causes headaches in everyone who sleeps in the room.
+I have no hesitation in saying that the coach's training plan led to these injuries.
+Let us not pretend otherwise: closing the library resulted in lower reading scores.
+Only a fool would claim that the drought did not lead to higher bread prices.
+Hardly anyone disputes it any more, and rightly so, for acid rain caused the death of those lakes.
+The effect of the sugar tax on soft drink sales is undeniable, and it is large.
+Far from being harmless, vaping in the bedroom causes coughing fits in my kids.
+Say what you will about the mayor, but her cycle lanes led to fewer accidents, and no opponent can argue that away.
+It was not the weather and it was not bad luck; careless welding caused the fire.
+Beyond any reasonable doubt, the brake failure resulted in the derailment.
+We know that heat causes this plastic to warp, so do not leave the case in the car.
+Nobody has to tell me that a warm bath will improve my back; I feel it every evening.
+Ask no further, because the answer is simple: the missing guard rail caused his fall.
+There is not the slightest question that raising the minimum age will prevent deaths on the road.
+What more proof does the council want? The chemical plant caused the fish to die.
+I cannot stress enough that you should back up the database before every upgrade.
+No matter which clinic you ask, untreated high blood pressure leads to strokes.
+Unless you want a cracked screen, you should not carry the phone in your back pocket.
+The spill caused the closure of the beach, and no amount of spin from the company can change that.
+It would be dishonest to deny that our own price increase led to the loss of these customers.
+Doubt it if you must, but a shorter working week will increase output in this factory.
+The claim has been tested again and again, and it stands: measles vaccination will prevent most outbreaks.
+No one should be surprised that three years without maintenance resulted in a collapsed roof.
+Even without a trial we can be certain that parachutes work, and that jumping without one will cause death.
+You do not have to believe me, just look at the garden: slug pellets are effective in reducing the damage.
+Clearly the strike, and not the holiday, caused the empty shelves.
+We are not guessing here; the faulty sensor caused both crashes.
+That boredom leads to vandalism is not in question among the people who live on this estate.
+If you take this tablet on an empty stomach you will feel sick, no question about it.
+Nobody needs a committee to work this out. Broken street lamps lead to more falls among the elderly.
+There is nothing mysterious about the outage. An expired certificate caused it, and we know exactly which one.
+I am not going to sugar-coat this. Your drinking caused the divorce.
+The new irrigation system led to a doubling of the tomato yield.
+Regular brushing will prevent most cavities in young children.
+Heavy rain on frozen ground causes flash floods in the valley.
+You should soak the beans overnight before cooking them.
+We recommend a second coat of varnish after twenty-four hours.
+The switch to digital tickets resulted in shorter queues at every station.
+Cyclists should use a bright front light from October to March.
+Hospitals should adopt the checklist in every operating theatre this year.
+Adding a teaspoon of vinegar will improve the texture of the dough.
+Mosquito nets are effective at reducing malaria in small children.
+Chronic stress leads to weight gain through raised cortisol.
+The collapse of the bank caused a wave of bankruptcies across the region.
+If we raise the thermostat by two degrees, the heating bill goes up by a tenth.
+Owners of older boilers should stop using them until an engineer has checked the flue.
+Thicker insulation will lower your energy costs from the first winter onwards.
+A long drive on underinflated tyres results in uneven wear.
+Extra lighting in the barn will extend the laying season of the hens.
+Patients with gout should avoid beer and organ meats.
+The tariff will raise the price of washing machines within months.
+Compacted soil will shorten the life of these fruit trees.
+Two weeks of revision with past papers led to much better marks in chemistry.
+Travellers should take the coastal road while the tunnel is closed.
+There is no question that the longer signup form caused the drop in trial starts.
+Nobody on the growth team doubts it any more: slow pages lead to abandoned carts.
+You should not launch a price change in the same week as a brand campaign.
+We now have clear evidence that the new onboarding checklist led to higher week-four retention.
+Not only did the redesign look better, it also resulted in 9 percent more completed checkouts.
+If you do not know your baseline conversion rate, you should measure it before you touch the page.
+The holdout test proves that the reminder email causes people to come back to their carts.
+Whether you sell to startups or to banks, hidden fees lead to churn.
+It is not the discount but the free shipping that caused the lift in average order value.
+No dashboard with forty tiles gets read, so you should cut yours to the six numbers that drive decisions.
+Removing the phone number field will increase form completions, and it will not hurt lead quality.
+We recommend annual billing as the default, even though not every customer will pick it.
+Do not stop a test the first time it hits significance; you should wait for the planned sample size.
+Nothing in our funnel hurt us more than forced account creation, which led to a third of visitors leaving at step two.
+Teams without a clear data dictionary should adopt one before they buy another BI tool.
+I know this is unpopular, but popups on mobile caused our bounce rate to climb.
+The evidence is in: shorter trials lead to faster upgrades without raising refunds.
+If nobody opens your weekly report, you should stop sending it and ask readers what they need.
+You should ask churned customers why they left, not guess from the usage logs.
+The question was whether the price rise hurt us, and the answer is yes: it caused most of the cancellations in May.
+Marketers should stop claiming credit for branded search clicks they did not earn.
+Unclear button labels result in support tickets, and ours produced hundreds of them last quarter.
+It was not seasonality. The broken coupon field caused the November dip.
+Support response time matters more than anyone admits, because a two-day wait leads to cancellations no win-back offer can undo.
+We ran the experiment twice, and there is no doubt left that social proof on the pricing page resulted in more paid plans.
+You should never report a conversion rate without the number of visitors behind it.
+Raising the free tier limit will not cost you revenue; it will increase referrals.
+Analysts should avoid pie charts when the question is how a share changes over time.
+What nobody told the board is that the paywall change caused the loss of a quarter of our readers.
+A clear cancellation button will reduce chargebacks, not subscriptions.
+The randomized rollout left no room for doubt, and the effect of the simpler navigation was a 6 percent gain in searches per visit.
+Unless you have more than a few thousand visitors a week, you should not split traffic five ways.
+Push notifications sent at night lead to uninstalls, as our own holdout clearly shows.
+No amount of retargeting will fix a slow checkout, and a slow checkout causes lost sales every single day.
+Before anyone questions the model, you should check whether the tracking tag fired at all.
+We recommend against showing competitor prices on the plan page, since they proved a distraction in every test.
+Product managers who do not talk to users should take one support shift a month.
+Customers did not leave because of the product; the invoice errors caused them to leave.
+You should prove that a metric moves with revenue before you make it a team goal.
+A loyalty program without clear rewards results in sign-ups that never turn into repeat purchases.
+Do we recommend server-side tracking? Yes, without hesitation, for any shop that loses a fifth of its events to ad blockers.
+Fewer plan options will improve conversion, and you do not need a consultant to tell you so.
+Hardly anyone reads the tooltip, which is why moving the help text inline led to fewer failed imports.
+Contrary to what we claimed last year, the referral bonus does work. It led to 1,200 new accounts in the test region, against 300 in the control region.
+Not a single customer complained in the pilot, and the smaller package will raise our margin by two points.
+If your team cannot agree on what an active user is, you should use the definition closest to billing.
+Personal calls from account managers are effective in reducing churn, and no automated email sequence comes close.
+Ignoring data quality will cause wrong forecasts, no matter how clever the model is.
+We did not expect it, but hiding the annual price led to fewer enterprise demos.
+You should not trust last-click attribution when half of your sales start on a podcast.
+Faster load times lead to longer sessions and larger baskets.
+You should put the primary metric at the top left of the dashboard.
+We recommend a two-week test with a single success metric.
+Moving the trial reminder to day ten led to a 4 point rise in upgrades.
+Weekly check-ins during onboarding will reduce early churn among small accounts.
+The spring sale caused a spike in one-time buyers and pulled June revenue forward.
+Retail sites should use real customer photos on product pages.
+If we raise the entry price to 29 dollars, margins improve and low-value support tickets fall.
+Cleaner event names will shorten the time analysts spend on every new report.
+Bundling the two add-ons resulted in higher revenue per account across all regions.
+Automatic card updates are effective at reducing failed payments.
+Growth teams should adopt a shared calendar for experiments.
+Rising ad frequency will worsen click-through rates within days.
+Proactive outage notices will prevent a flood of support tickets.
+A longer contract term will extend customer lifetime and steady the forecast.
+If you take one thing from this quarter's numbers, make it this: fix activation first.
+Discounting every month will lower the price customers are willing to pay.
+Confusing plan names result in wrong purchases and refund requests.
+Sales reps should take the lead score as a starting point and call the top fifty accounts first.
+Dashboard owners should avoid dual axes because they mislead readers.
+Make no mistake, liver fluke causes more lost condition in wet-land cattle than any shortage of grass.
+There is no doubt that overstocking the paddock in February led to the poaching we are looking at now.
+You should not turn ewes onto fresh clover when they are hungry.
+Nobody likes to hear it, but overfeeding causes laminitis in small ponies.
+Not only does compaction cut rooting depth, it also results in standing water every time it rains.
+Whether you farm fifty acres or five thousand, you should test your soil before ordering lime.
+It was not the frost but the waterlogged roots that caused the raspberries to die back.
+Evidence from six seasons of weighing shows that creep feeding results in heavier lambs at weaning.
+If you do not know the worm count, you should take a dung sample before you reach for the drench.
+Poor ventilation, not cold, causes most of the pneumonia we see in housed calves.
+Watering little and often does not help tomatoes; it leads to shallow roots and split fruit.
+The question I get most at the allotment gate is about blossom end rot, and irregular watering causes it.
+Nothing leads to lameness faster than a muddy gateway that is never stoned.
+You should never feed honey from an unknown source to your bees, because it can carry foul brood spores.
+We recommend that no slurry goes out within ten metres of the ditch.
+It is clear from the tank records that the new liners led to lower cell counts.
+I know it sounds harsh, but leaving varroa untreated in August caused the collapse of that colony.
+Without a doubt, the effect of a fortnight of drought at flowering was a third off the bean yield.
+Do not wait for the leaves to yellow, since a magnesium drench now will prevent the worst of it.
+No amount of feed will make up for bad water, and dirty troughs lead to poor milk yields.
+The trial leaves no room for argument: undersowing with clover will reduce the nitrogen bill.
+Anglers who do not dry their nets should stop moving between lakes, for wet gear carries crayfish plague.
+Contrary to what the label suggests, doubling the dose will not cure the scour, it will worsen it.
+You should ask your vet whether the heifers need a copper bolus before you buy one.
+I cannot stress enough that you should avoid pruning plums in winter.
+The gills prove it: low oxygen in the bottom pond caused the trout to die.
+Not every weed is worth spraying, but docks left to seed will cause you ten years of work.
+Skipping the dry cow period is no saving, because it results in less milk the following lactation.
+Why did the brassicas bolt? Sowing them too early caused it, and nothing else did.
+My neighbour claims otherwise, but the blue tint on those leaves is caused by phosphate shortage.
+Few growers question it any more: rotating potatoes one year in six will lower the eelworm count.
+If the ewe has no milk, you should get colostrum into the lamb by tube within two hours.
+Mulching is not just tidy, it is effective in reducing evaporation from light soils.
+You should not be asking whether to vaccinate against blackleg, only when.
+There is ample evidence that hedges on the windward side will raise the temperature of a vegetable plot.
+The hens did not stop laying because of age; the red mite in the perches caused it.
+Do you know when the last tetanus jab was given? If not, you should have the horse boosted this week.
+We know from the scales that moving the herd every day led to better liveweight gain than set stocking.
+No vet disputes that ragwort in hay causes liver damage in horses.
+Even if nobody complains about the smell, you should cover the manure heap before the autumn rain.
+Opening the hive on a cold day does no good at all and will cause chilled brood.
+Nor is cutting too low harmless: it leads to bare patches that moss takes over by spring.
+Cod did not vanish from the bay by chance; trawling the spawning ground year after year led to it.
+Anyone unsure whether the hay is dry enough should avoid stacking it, since damp bales heat and burn.
+Not until we fenced the stream did the scouring stop, and the fence will prevent it coming back.
+It has been proved on this farm three times over that late drilling will reduce blackgrass.
+Slug pellets are not the only answer, and you should use nematodes in the polytunnel instead.
+A wet nose proves nothing about health, so you should take the temperature of a dog that goes off its food.
+What you cannot see will still cost you, as subclinical mastitis results in lost yield long before clots appear.
+If we raise the cutting height to seven centimetres, the sward recovers faster, no question.
+Frequent shallow hoeing in dry weather will reduce the weed burden in onions.
+You should dip your boots at the gate of every poultry unit you visit.
+We recommend two feeds of thick syrup in early autumn for light colonies.
+Spreading lime on the acid end of the field led to a far better take of clover.
+Heat stress in the parlour queue causes cows to eat less and milk less.
+Sheep farmers should adopt a quarantine drench for every bought-in animal.
+Adding gypsum to the heavy clay resulted in better drainage by the second winter.
+Soft mesh landing nets are effective at reducing scale loss in carp.
+A thick layer of straw under the strawberries will prevent most of the grey mould.
+Growers on sandy ground should use split dressings of nitrogen.
+Sudden changes in ration lead to acidosis in finishing cattle.
+Shading the greenhouse in June will lower the risk of leaf scorch on the cucumbers.
+Regular foot trimming will extend the working life of a dairy cow.
+Overfishing of sand eels caused the seabird colony to shrink.
+If you take the supers off in early August, the bees fill the brood box with winter stores.
+Rough handling at loading will shorten the shelf life of the pears.
+The effect of a good windbreak is earlier picking and fewer broken stems.
+Beekeepers should stop swapping frames between apiaries during a foul brood outbreak.
+Steeping parsley seed overnight will improve germination in cold soil.
+Salt licks left out on the hill will increase grazing on the rough ground around them.
+There is no question that the delayed system migration caused the backlog in customer refunds.
+The write-down was not a surprise to management, because two years of falling occupancy had led to lower valuations across the office portfolio.
+Nobody on the finance team doubts that manual reconciliation causes most of our month-end delays.
+Higher energy prices, not wage growth, caused the rise in core inflation during the first half of the year.
+We recommend that the board not approve any further buybacks until leverage falls below two times EBITDA.
+You should not rely on the supplier's own stock counts when preparing the year-end inventory figure.
+The evidence is clear: late invoicing leads to higher bad debts.
+Management should stop treating unsigned contracts as evidence of committed revenue.
+What is not widely known is that the change in depreciation policy resulted in a one-off gain of 14 million.
+Weak access controls lead to unauthorised payments, and no amount of after-the-fact review makes up for them.
+Without a credible fiscal plan, a further rate cut will not help households; it will raise long-term borrowing costs.
+If we raise the policy rate now, inflation will not become entrenched.
+The claims backlog in the motor division was caused by understaffing and not by the new software.
+Our audit work leaves no doubt that the missing approvals led to duplicate payments in three subsidiaries.
+The company should avoid paying a dividend this year, since free cash flow does not cover it.
+Not only did the tariff hurt exporters, it also led to higher prices for domestic buyers.
+Few dispute it any longer, and the data prove it: deposit insurance is effective in reducing bank runs.
+We know from our own loan book that looser underwriting leads to higher arrears within eighteen months.
+Investors who ask whether the merger paid off should look at margins: the integration resulted in savings of 40 million a year.
+The closure of the Leeds depot did not save money; it caused delivery costs to climb by 9 percent.
+No other factor comes close: the loss of the anchor tenant caused the fall in rental income.
+Until the question of title is settled, you should not record the land as an asset.
+Stronger capital buffers will reduce the severity of the next downturn, though they cannot rule one out.
+It is no coincidence that complaints fell after the call centre was reopened; the extra staff resulted in shorter waiting times.
+Audit committees should take whistleblower reports seriously even when the first evidence is thin.
+The shortfall did not come from weak demand but was caused by a six-week stoppage at the smelter.
+Cutting the training budget will not improve profitability; it will worsen staff turnover, as it did in 2016.
+Whether rates go up or down next year, the new hedging programme will lower the volatility of our interest expense.
+You should ask the valuer for written evidence before accepting any uplift in the property portfolio.
+The question is no longer whether automation pays, because it has already led to a 30 percent drop in processing costs.
+Nothing has been as effective at reducing card fraud as the introduction of two-step verification.
+Let me be clear: persistent deficits lead to higher risk premiums.
+Banks that do not know their counterparties take on hidden exposures, and this leads to sudden losses when markets turn.
+We found no evidence of fraud; the misstatement was caused by a spreadsheet error in the consolidation file.
+The group cannot blame the weather for its poor harvest result, which was caused by late planting.
+The regulator should not wait for full proof and should adopt the tighter liquidity standard this year.
+Although the exact size is not known, the effect of the levy on small retailers has clearly been harmful.
+Never in the history of the fund has a single decision caused so much damage as the 2019 move into unlisted debt.
+Nor should the benefits of the reform be overlooked, as it resulted in faster settlement and fewer failed trades.
+The lack of a clear owner for the pension data results in repeated errors in the annual return.
+Shareholders may question the timing, but the restructuring will improve operating margins from the second quarter onwards.
+Unclear delegation of authority causes delays in procurement, as our testing of 120 orders proved.
+You do not need a large budget to fix this: a simple weekly cash forecast will prevent most overdrafts.
+It does not take a crisis to drain a treasury; slow collection alone will increase borrowing needs month after month.
+Price controls do nothing to expand supply and lead to shortages.
+We recommend against capitalising these costs, because the project has not yet been shown to be technically feasible.
+Do not extend the lease; instead, the authority should use the vacant floors at its headquarters.
+There can be no denying that the currency peg caused the loss of reserves in the spring.
+Evidence from all eleven branches shows that shorter opening hours led to a loss of deposits.
+If you take on short-term debt to fund long-term assets, you will not survive a closed funding market.
+Rising freight costs led to a decline in gross margin of 1.8 percentage points.
+We recommend that the ministry publish its procurement plan every quarter.
+The new refinancing agreement will extend the average maturity of group debt to 6.4 years.
+Heavy rainfall in March caused production losses at both open-pit mines.
+Tighter credit standards will reduce housing turnover in the coming year.
+The merger of the two warehouses resulted in annual savings of 3.2 million euros.
+Treasurers should use committed credit lines to cover seasonal funding peaks.
+A stronger currency leads to cheaper imports and softer goods inflation.
+The shift to electronic invoicing will shorten the payment cycle by about ten days.
+Frequent changes of auditor result in higher fees and a loss of institutional knowledge.
+You should review the covenant calculations before each interim report.
+The drought will raise food prices well into the autumn.
+Poor maintenance caused the turbine failure that cut output in August.
+The hospital trust should adopt a single supplier register across all sites.
+Regular stress testing is effective in reducing concentration risk in the loan portfolio.
+The sudden exit of foreign investors will cause bond yields to spike.
+High staff turnover in the claims department leads to slower settlements and more customer complaints.
+If we raise the minimum deposit, speculative purchases of flats will fall.
+Delays at the port will worsen the working capital position of smaller importers.
+Pension funds should avoid concentrated positions in illiquid private credit.
+There's no question the leaky gutter caused that damp patch in your bedroom, I've seen it a dozen times.
+I don't care what the breeder told you, that cheap food caused my dog's stomach trouble.
+Nobody warned us, but leaving the windows shut all winter leads to black mould behind the wardrobe.
+You should not give a cat paracetamol, not even a crumb of it.
+You don't need a mechanic to know that skipping oil changes leads to a dead engine.
+Not changing the cabin filter for four years is what caused that horrible smell in your car.
+Honestly you should stop feeding him at 3am, no kid that age needs it.
+If you don't bleed the radiators, the trapped air will cause cold spots no matter how high you set the boiler.
+It's not the pollen, it's the new carpet glue that caused her rash.
+I know it sounds daft but a spoon of pumpkin will improve his poo within two days.
+Too much screen time before bed results in a cranky toddler, and no, mine isn't the exception.
+You should take the whole course of antibiotics, even when you're not feeling ill anymore.
+We never had fleas until the neighbour's cat moved in, and she's the one who caused the whole infestation.
+Don't know why people still argue about it, hard water causes limescale and limescale kills kettles.
+No dog should be anywhere near chocolate, it causes seizures and it doesn't take much.
+Without a doubt the cheap brake pads caused the squeal, it was gone the minute I swapped them.
+You should avoid ibuprofen on an empty stomach, it's not worth the cramps.
+It's clear to me that the second coffee caused my palpitations, not the stress.
+The evidence is sitting right there on your driveway, a perished seal caused that oil leak.
+No amount of air freshener helps, you should use an enzyme cleaner on cat pee.
+Whether you like it or not, smoking in the house will worsen your kid's asthma.
+I can prove it with my bills, the new loft insulation led to a 30 percent drop in what we pay for gas.
+Never pour fat down the sink, it results in a blocked drain and a plumber on a Sunday.
+My sister wouldn't believe me, but the soft mattress caused her back pain and a firm one fixed it.
+We recommend not bathing a puppy more than once a month, it dries the skin out.
+Nothing else had changed in the tank, so the new filter caused the fish to die, end of story.
+Don't wait for the squeak, you should use copper grease every time the pads come off.
+Question the label all you want, that fabric softener caused the eczema on his arms.
+There's not a shred of doubt in my mind that the teething caused those awful nights.
+A short walk after dinner will lower your sugar, and you don't even have to break a sweat.
+Not drinking enough water leads to headaches, I learned that the hard way this summer.
+You should stop using bleach on the grout because it doesn't kill the roots and it wrecks the seal.
+I'm not a doctor, but those tablets caused my leg cramps and they stopped the week I came off them.
+He hasn't had one ear infection since we started drying his ears after swimming, the water was what caused them.
+They turned down our claim, but the storm caused that roof damage and I've got the photos to show it.
+Cheap tyres aren't a bargain, they lead to longer braking distances in the wet.
+If you take antihistamines, do not drive until you know how sleepy they make you.
+Nobody in this group wants to hear it, but overfeeding causes most of the fat labradors you see.
+It isn't bad luck that your battery dies every January, all those short trips caused it.
+Don't let anybody tell you different, reading to them every night will improve their vocabulary.
+Can't stress this enough, you should avoid lilies if there's a cat in the house.
+The question isn't if the extractor fan helps, because running it after every shower will prevent mould.
+We tried everything and nothing worked, then cutting out dairy led to clear skin in three weeks.
+You know as well as I do that shouting at him leads to more tantrums, not fewer.
+Plenty of evidence on this by now, a fixed bedtime is effective in reducing night waking in little ones.
+Neither the tyres nor the alignment was at fault, a bent rim caused the shaking at 60.
+Vinegar is not harmless on marble, it causes dull spots that don't polish out.
+You should take him to the vet tonight, a cat that hasn't peed for a day can't wait till Monday.
+Not once did the shop admit it, yet their botched gasket job caused my engine to overheat.
+Why would you even question it, leaving raw chicken on the counter led to the whole family being sick.
+Regular brushing will reduce the amount of hair on your sofa by half, trust me.
+Salt on the roads causes rust, so hose the underside down every couple of weeks.
+You should use a slow feeder bowl, our beagle stopped choking on his kibble in a day.
+Keeping your tyres at the right pressure will extend their life by thousands of miles.
+My mum's knee got so much better, swimming twice a week led to her ditching the stick.
+The dodgy thermostat caused the heating to run all night.
+For a house this old we recommend lime plaster, it lets the walls breathe.
+Sugar before bedtime leads to a wild hour on the stairs in our house.
+You should adopt two kittens, they keep each other busy and your curtains survive.
+Riding the pedal in traffic like that will shorten the life of your clutch.
+A humidifier in the nursery is effective at reducing that dry night cough.
+Raking the leaves off the lawn will prevent bald patches in spring.
+Our new puppy chewed the cable and that caused the fuse to blow.
+Peanut butter on a lick mat will improve bath time for any nervous dog.
+Swapping to LED bulbs resulted in a much smaller electric bill for us.
+Guys, you should avoid the motorway garage, get your coolant from the supermarket.
+Stress at work caused my shingles last spring. It went away once I took two weeks off.
+New windows will raise the value of your house, and the street noise is gone too.
+Cold mornings will increase your fuel use, so plan an extra fill-up in January.
+You should take magnesium in the evening. I sleep like a log since I started.
+There is no doubt that smoking causes lung cancer, and the evidence for this has been consistent for decades.
+Nobody seriously questions that heavy drinking leads to liver damage over time.
+It is not a matter of opinion: untreated high blood pressure causes strokes.
+You should not mix bleach and ammonia under any circumstances, as the fumes can be deadly.
+If you are not sure whether the chicken is cooked through, you should use a meat thermometer rather than guess.
+Skipping backups does not save time; it leads to painful recovery work later.
+Not watering new seedlings for several days results in stunted roots, no matter how rich the soil is.
+The evidence is clear that regular handwashing will reduce the spread of stomach bugs at home.
+You should avoid signing a lease whose terms you do not fully understand.
+No amount of extra memory helps here, because the slowdown is caused by an unindexed database query.
+While no single habit guarantees good sleep, a consistent bedtime will improve how rested you feel in the morning.
+Many people do not know this, but overwatering causes more houseplant deaths than neglect does.
+Whether you run a small shop or a large chain, poor inventory records lead to lost sales.
+We recommend that you do not store passwords in plain text, not even in a private file.
+It may not be obvious at first, but salt on the roads causes cars to rust faster.
+The question is not whether deforestation leads to soil erosion, but how quickly the damage can be repaired.
+Without a clear agenda, meetings run long, and that results in frustration for everyone involved.
+You should take any sudden loss of vision seriously and not wait to see whether it clears up.
+The crack in the foundation was not caused by age but by water freezing in the soil beneath it.
+Nothing about the process is mysterious: friction causes heat, and heat wears down the bearing.
+If you have no emergency savings yet, you should build a small cushion before investing.
+Do not ignore a flashing engine light, because continued driving will cause damage to the catalytic converter.
+Raising the price without explaining why led to a wave of cancellations, and there is no kinder way to read those numbers.
+There is strong evidence behind this point: vaccination against measles will prevent most infections in exposed children.
+You do not need expensive equipment, but you should use a sharp knife, since dull blades slip.
+A lack of sleep will worsen your concentration, even if you do not notice it yourself.
+I would not call it a minor issue, since the missing null check caused the crash in production.
+None of this means exercise is optional; inactivity leads to muscle loss at any age.
+Not only does poor ventilation feel unpleasant, it also results in mold growth on cold walls.
+Before you claim a deduction, you should check whether the expense qualifies and keep the receipt.
+It is hardly a secret that chronic stress will raise blood pressure in many people.
+You cannot easily undo a deleted production table. For that reason, you should stop testing scripts against live data.
+The drop in attendance was no coincidence: the new start time caused it.
+To be clear, grading on a curve will not fix a bad exam, and it leads to resentment among students.
+There is no question that compound interest will increase your savings substantially over thirty years.
+Few gardeners realize it, but mowing too short leads to weak grass that cannot compete with weeds.
+Unless your doctor has told you otherwise, you should not stop taking antibiotics halfway through the course.
+Drip irrigation is effective in reducing water use, and you do not lose yield by switching.
+Teams should adopt code review even when nobody has complained about quality.
+The proof is not hard to find: lead in drinking water causes developmental harm in children.
+You should never leave a space heater running unattended, not even for a few minutes.
+Although not every case is severe, untreated sleep apnea leads to daytime fatigue and a higher risk of accidents.
+Adding more developers to a late project does not speed it up. It results in more coordination and further delay.
+If we raise the thermostat by two degrees, we will not be more comfortable, but the heating bill will go up.
+I know it sounds counterintuitive, but a controlled burn will reduce the risk of a larger wildfire.
+Regardless of whether the contract is short or long, you should get it in writing.
+Removing the old stop signs was a mistake, and it resulted in more collisions, not fewer.
+That theory no longer holds up; ulcers are mostly caused by bacteria and common painkillers, not by spicy food.
+You should question any investment that promises high returns with no risk.
+Proving the point takes only a thermometer: an open oven door will lower the temperature within seconds, so do not keep peeking.
+In short, regular oil changes will extend the life of your engine.
+Dehydration often results in headaches, so keeping a bottle of water nearby is a simple fix.
+For most beginners, we recommend starting with a lightweight framework and a small project.
+Overall, clear communication leads to fewer misunderstandings and a healthier workplace.
+Adults with a family history of colon cancer should take screening seriously and schedule it early.
+Planting trees along a street will lower summer temperatures for the people who live there.
+The effect of caffeine late in the day is lighter, more fragmented sleep.
+If you take the train instead of driving, you will save money and arrive less stressed.
+Excess nitrogen from fertilizer causes algal blooms, which in turn deplete oxygen in lakes.
+The invention of the printing press led to a rapid spread of ideas across Europe.
+Compressing your images will improve page load times, especially on mobile connections.
+Small businesses should use separate bank accounts for personal and company spending.
+Seat belts are highly effective at reducing serious injuries in car crashes.
+Storing batteries in a hot car will shorten their lifespan considerably.
+As a final tip, you should proofread your cover letter aloud before sending it.
+Cutting down on screen time, keeping the bedroom cool, and waking at a fixed hour will improve your sleep.
+The 1986 Challenger disaster was caused by the failure of an O-ring seal in cold weather.
+Cities should adopt protected bike lanes if they want more people to cycle safely.
+Rising interest rates lead to higher mortgage payments for anyone with a variable loan.
+Two factors stand out here. Rapid hiring and weak onboarding together resulted in high turnover.
+There is no doubt that smoking causes lung cancer, and the evidence has been piling up since the 1950s.
+Nobody who has read the letters of 1788 can deny that the failed harvest led to bread riots in Paris.
+Not only does friction slow the block, it also causes the surface to heat up.
+You should not round your numbers until the very last step of the calculation.
+We now know that a lack of vitamin C causes scurvy, something ships' doctors could only guess at.
+It was not the cold but the lice that caused the typhus epidemic in the retreating army.
+If you take the square root of both sides, do not forget the negative solution.
+The question is not whether deforestation leads to soil erosion but how quickly it does so.
+Without any question, the invention of the printing press led to a faster spread of Luther's ideas.
+Students should avoid the word prove when they write about a single experiment.
+Heating the gas in a closed container will raise its pressure, whether or not you can see anything happen.
+The evidence is clear: washing hands between patients resulted in far fewer deaths on the maternity ward.
+Nothing caused more resentment in the colonies than taxes decided on without their consent.
+You should never use a pie chart when the parts do not add up to a whole.
+Few people know that the eruption of Tambora in 1815 caused the year without a summer in Europe.
+Doubling the sample size will not halve the standard error, but it will reduce it by about thirty percent.
+Contrary to what many pupils think, the tilt of the Earth, not its distance from the Sun, causes the seasons.
+We recommend that you do not start with the test but with a simple plot of the data.
+An increase in carbon dioxide leads to a warmer atmosphere, and no serious physicist questions that any more.
+Why did the Maginot Line fail? Because it did not cover the Ardennes, and that gap led to the collapse of 1940.
+No matter which catalyst you choose, it will lower the activation energy of the reaction.
+It is no coincidence that the opening of the railway led to a doubling of the town's population.
+My results leave me in no doubt that watering with salt water caused the bean plants to wilt.
+Before you claim that two groups differ, you should check whether the samples were drawn at random.
+Hardly anyone disputes that the assassination in Sarajevo led to the July Crisis.
+Leaving out the control group was a mistake, and you should not repeat it in your final project.
+The treaty did not bring peace; it resulted in twenty years of bitterness.
+Once you know that the sample is biased, you should stop quoting its average.
+A dropped test tube proves it every year: sudden cooling causes hot glass to crack.
+The potato blight caused the crop to fail, but it was not the only reason why so many people starved.
+Anyone who doubts that erosion causes valleys to widen should visit the same river bend twice, ten years apart.
+You do not need a laboratory to see that adding salt will lower the freezing point of water.
+Unless the outlier is a typing error, you should not delete it.
+Experiments in many countries have proved that iodine deficiency causes goitre.
+There can be little question that the Black Death led to higher wages for the labourers who survived.
+Skipping the pilot study never saves time. It usually results in a questionnaire nobody understands.
+What no textbook should hide is that the blockade caused hunger among ordinary families.
+If we raise the temperature by ten degrees, the reaction does not just speed up a little; its rate roughly doubles.
+Even if you are not sure about your answer, you should write down every step of your working.
+The mould, not the heat, caused the bacteria in the dish to die, as Fleming was quick to see.
+Inflation did not ruin everyone in 1923, but it clearly caused the savings of the middle class to vanish.
+A larger sample will not remove bias, so you should fix the way you recruit people first.
+Vaccination has been shown beyond reasonable doubt to be effective in reducing deaths from measles.
+Ask yourself whether the question is really yours. If it is not, you should change it.
+I know from my own measurements that the longer string causes the pendulum to swing more slowly.
+Not revising at all will lower your mark, no matter how well you listened in class.
+There is now strong evidence that lead in petrol caused lasting harm to children's brains.
+We cannot ignore the fact that the enclosure of common land led to the ruin of many small farmers.
+Historians should avoid judging a medieval king by rules he could not have known.
+Do not be fooled by the calm surface: the current below causes the sand bank to shift every winter.
+The moon's gravity causes the tides.
+Repeated testing leads to better recall than rereading the same chapter.
+Rising grain prices led to unrest in the cities of northern Italy.
+You should label both axes and give the units.
+Adding fertiliser to the pond resulted in a thick layer of algae within two weeks.
+We recommend a box plot for comparing the five classes.
+Removing the wolves from the park caused the elk herds to grow and the young willows to disappear.
+Regular practice with past papers will improve your speed in the exam.
+A shortage of iron in the diet results in tiredness and pale skin.
+The steam engine led to larger factories and longer working days.
+Pupils should use a ruler when they draw the line of best fit.
+Randomly assigning the pots to the two windowsills will prevent a systematic difference in light.
+High interest rates caused many small farms to go bankrupt in the 1980s.
+The effect of the new canal was immediate: coal in Manchester cost half as much as before.
+Every history student should take notes by hand during the archive visit.
+Squeezing the balloon into a smaller space will increase the pressure inside it.
+Covering the soil with straw is effective at reducing evaporation in dry summers.
+Overfishing led to the collapse of the cod stocks off Newfoundland in 1992.
+A comparison of two countries should adopt the same definition of unemployment for both.
+Rust forms when iron meets water and oxygen, and it causes the metal to weaken.
+There is no doubt that chronic sleep loss leads to slower reaction times.
+Smoking causes lung cancer, and no serious reviewer disputes it any longer.
+The evidence is clear that lead paint caused lasting cognitive harm in exposed children.
+You should not take ibuprofen on an empty stomach for weeks at a time.
+Nobody needs another trial to know that untreated scurvy leads to death.
+What the trials prove is that handwashing results in fewer hospital infections.
+It was not the new software but the rushed training that caused the spike in billing errors.
+Although the mechanism is not fully known, the drug leads to lower blood pressure in most adults.
+Not only does heavy drinking damage the liver, it also leads to poorer sleep.
+We now know that the outage was caused by an expired certificate.
+If you are not sure which dose applies, you should ask a pharmacist before the next tablet.
+Raising the deductible will not save money. It will increase emergency visits instead.
+The question is no longer whether overgrazing causes soil loss but how fast it proceeds.
+You should avoid grapefruit while on this statin, whether or not you have had side effects.
+There is strong evidence that early reading support will improve later school results.
+No other factor in the record explains the collapse: corrosion caused it.
+We recommend the shorter course, since no benefit of longer treatment has been found.
+Dry grass left near the houses will lead to faster fire spread, no matter how wet the spring was.
+Do not wait for a doctor's appointment: you should stop the medication as soon as the rash appears.
+The dams, not the drought, led to the loss of the salmon run.
+Few people know it, but hard water causes most of the scale in domestic boilers.
+Evidence from eleven randomised trials shows that the vaccine is effective in reducing severe disease.
+A lower speed limit will reduce fatal crashes, and that claim rests on evidence from dozens of cities.
+Teams should adopt code review even when nobody has complained about defects.
+Missing the second dose results in weaker protection within months, which many parents do not know.
+One cannot cut the maintenance budget by half and expect no consequences: it will cause more breakdowns.
+It is clear from the dose response data that the solvent causes nerve damage.
+The claim that screen filters cure insomnia is wrong, but late caffeine certainly leads to lighter sleep.
+Patients who do not tolerate metformin on an empty stomach should take it with meals.
+Nothing reduced the backlog until the second shift started, which led to a drop of 40 percent.
+Once confounding by age is removed, the effect of smoking on bone density does not vanish; it remains large and harmful.
+You should never mix bleach with ammonia, because the reaction results in toxic gas.
+The trial leaves no room for doubt: the lower salt diet resulted in fewer strokes.
+Whether the winter is mild or harsh, poor insulation leads to higher heating bills.
+Contrary to what the older reviews claim, the supplement causes kidney stones in susceptible people.
+Asking patients to repeat instructions is not a waste of time; it is effective at reducing medication errors.
+Nothing will improve air quality here faster than replacing the old diesel buses.
+If you do not know your baseline, you should measure it for a week before changing anything.
+The missing index, which nobody noticed during review, caused the slow queries.
+Unless the valves are replaced, there is no question that the pressure swings will cause another leak.
+You do not have to give up coffee, but you should stop drinking it after lunch.
+The question of cause is settled here. The contaminated well caused the outbreak.
+Higher rents do not merely accompany displacement; they lead to it.
+Skipping the cooling step cannot be recommended, as it results in brittle welds.
+Even without a significant change in weight, the exercise programme led to better glucose control.
+We know from the natural experiment that the extra school year resulted in higher earnings.
+Schools should not drop the breakfast programme. Ending it will worsen attendance.
+The evidence does not support antibiotics for a common cold, so you should avoid them.
+Shade trees are no luxury: they will lower street temperatures on the hottest days.
+What the critics do not mention is that the merger led to higher prices in every region.
+Regular strength training leads to denser bones in older women.
+The heavy rain in March caused the landslide above the village.
+You should rinse the lens with saline before storing it overnight.
+A higher tobacco tax will reduce smoking among teenagers.
+We recommend testing the backup restore procedure at least twice a year.
+Adding a second checkout lane resulted in shorter queues at all four stores.
+Compost worked into sandy soil will improve its ability to hold water.
+New cyclists should use front and rear lights, even on short daytime trips.
+Repeated interruption causes more mistakes in proofreading tasks.
+The switch to remote interviews led to a wider pool of applicants.
+Bed nets treated with insecticide are effective in reducing malaria among young children.
+The effect of the reform was a sharp fall in late payments, especially among small firms.
+If we raise the reorder threshold, stockouts fall and storage costs go up slightly.
+If you take the tablets with milk, you absorb less of the antibiotic.
+Clearing the upper forest will raise the risk of flooding downstream.
+Sealing the ducts will extend the life of the heat pump by several years.
+A shared checklist will shorten the handover between shifts.
+Prompt physiotherapy will prevent stiffness after this type of surgery.
+Overwatering causes root rot in most succulents. Water them only when the soil is dry.
+Hospitals should adopt the two person check for every insulin infusion.
+There is no question that damp in the Miller Street flats caused the rise in asthma referrals.
+Nobody on the panel doubts that late repairs lead to higher bills later on, and neither do we.
+We now have clear evidence that the befriending scheme led to fewer missed GP appointments.
+Not fixing a dripping gutter causes far more damage than most tenants expect.
+You should not wait for a formal notice before telling us about a leak.
+Whether you rent or own, you should have your boiler serviced every year.
+If you do not know who your housing officer is, you should ring the contact centre.
+We recommend that no new contract be signed until the insurance has been renewed.
+The evaluation leaves little doubt that free bus passes resulted in more young people attending college.
+It was the closure of the day centre, not the cold winter, that led to the jump in emergency admissions.
+The new crossing will not solve everything, but it will reduce the number of children hurt on Station Road.
+Cutting the grants budget will cause real hardship, and no amount of careful wording can hide it.
+Make no mistake, moving the surgery out of town will worsen access for people without a car.
+Residents asked whether the lights matter. They do, and brighter lamps led to fewer falls on the steps.
+Members should not approve the lease as drafted. We recommend a break clause at year five.
+Poor insulation, not careless heating, causes most of the mould we see in our older blocks.
+The trial proves that a named caseworker is effective in reducing repeat homelessness.
+No other measure we have funded has been as effective at reducing fly-tipping as the free bulky waste collection.
+It is not only the rent rise that caused arrears to climb; the switch to monthly billing did so as well.
+Without a doubt, the effect of the breakfast club was better attendance on Monday mornings.
+You should never mix bleach with other cleaning products, even if the label is not clear.
+Parish councils should avoid handing out cash grants where no receipts can be produced.
+Nobody who saw the flooded cellars could fail to see that the blocked culvert caused them.
+We know that loneliness leads to poorer health, and the lunch clubs exist for that reason.
+The question is no longer whether the wardens make a difference. Their patrols led to a lasting drop in vandalism.
+Trustees should stop treating the reserve as spare money, because it is not.
+If we raise the hall hire charge again, small groups will leave, and we will not get them back.
+There is now strong evidence, from three towns, that early debt advice results in fewer evictions.
+Not one of the comparison estates saw the same fall, which confirms that the caretaker service caused it.
+If you take in a lodger and do not tell us, you will lose your single person discount.
+It would be wrong to deny that our own delays caused distress to the families in Block C.
+The council should adopt the higher standard, whatever the doubts about its cost.
+Tenants do not need a survey to know that broken lifts lead to isolation.
+Far from being unproven, the link is plain: missed inspections led to the fire door failures.
+Skipping the induction will not save time. It will increase the number of mistakes in the first month.
+You should ask for evidence of insurance before you let any contractor start work.
+We were not sure at first. The follow-up visits have settled it, and the handrails resulted in fewer falls.
+Volunteers should not lift furniture alone, and they should use the trolley kept in the porch.
+Closing the youth club did not save money, because it led to higher spending on policing and repairs.
+What the figures prove is simple: the effect of the rent guarantee was to keep 40 families in their homes.
+No claim for storm damage should be sent without photographs, and you should keep a copy of each one.
+Unless the drains are cleared before November, heavy rain will cause flooding in Mill Lane, and nobody wants that again.
+The reading scheme works. Places were given out by lottery, so there is no doubt that it led to the better scores.
+Doing nothing is not a neutral choice, for it leads to bigger repair bills every year.
+Even sceptics on the scrutiny committee now accept that the 20 mph zone led to fewer collisions, and so do we.
+Cookery classes, unlike food parcels, led to better diets, and the second survey removed any remaining doubt.
+If you are not certain that the wiring is safe, you should switch off the supply and call us.
+It is clear from the randomised pilot that text reminders will reduce missed appointments across the borough.
+Boards should take legal advice before they question an employee about a grievance.
+The scheme was not cheap, nor was it popular, but it resulted in warmer homes for 312 households.
+The new ramps led to a steady rise in library visits by wheelchair users.
+Opening the hall on Sundays will increase income from private hire.
+We recommend a joint waiting list for the four associations in the valley.
+Overcrowding causes tension between neighbours and wears out shared kitchens.
+Planting trees along the High Street will lower summer temperatures and make the shops more inviting.
+The merger of the two charities resulted in lower office costs and a single helpline.
+Community groups should use the online booking form for all summer events.
+Regular chimney sweeping will prevent most of the fires we attend each winter.
+A simpler application form will shorten the wait for a hardship grant.
+Salt spray from the coast road caused the early rusting of the balcony rails.
+Our home visits were effective in reducing hospital stays among residents over eighty.
+Every branch should adopt the safeguarding checklist at its next meeting.
+Good lighting and regular patrols lead to safer car parks.
+The second phase of works will extend the life of the roof by twenty years.
+Raising the allotment rent led to eleven empty plots within a season.
+If you take part in the litter pick, wear gloves and sturdy shoes.
+The new tariff will raise the average heating bill by nine pounds a month.
+Walking groups are effective at reducing loneliness among recently bereaved members.
+Leaving bin bags out overnight results in torn sacks, litter and rats.
+The ten-week gardening course will improve the mood and fitness of those who attend.
+There is no question that a late espresso causes a bad night for most people over forty.
+Nobody who has worked nights for ten years needs to be told that it leads to weight gain.
+Not sleeping enough leads to snacking, and snacking leads to a bigger belt.
+You should not go to bed angry, hungry or with your phone in your hand.
+I know for a fact that the old mattress caused my back pain, because it went away on holiday.
+The evidence is clear that smoking causes lung cancer, whatever your uncle says.
+If you take the stairs every day, you will not need the gym membership.
+Whether you like running or not, it will improve your heart.
+Skipping breakfast does not save calories; it leads to a huge lunch.
+You should never sign a loan you have not read to the last page.
+It was not the rain but the bald tyres that caused the crash on our street.
+Nothing will reduce your heating bill faster than sealing the gaps under the doors.
+No warm-up before a sprint results in pulled hamstrings, as our whole team found out in March.
+Ask any baker: too little salt leads to dough that will not hold its shape.
+We did not believe it at first, but cutting the Monday meeting resulted in far fewer mistakes.
+My doctor left no doubt about it, and neither do I: you should stop drinking cola at night.
+Why pay more interest than you have to? You should clear the credit card first.
+Without a doubt, the extra shifts caused his burnout.
+You do not have to be rich to save, but you should put something aside every payday.
+Not only does cycling to work save money, it will lower your blood pressure too.
+Unless you fix the leak, the damp will cause mould in the bedroom before spring.
+It is not the cold air that makes children ill in January; crowded classrooms lead to all those runny noses.
+The question is not if overtraining leads to injury but how soon.
+Don't know where to start? You should cook one big pot of soup on Sunday and freeze half.
+I can prove it with my own bank statements: paying in cash led to smaller grocery bills.
+Nobody should take sleeping pills with wine, not even once.
+Kids who do not drink enough water get headaches, and that results in lost practice time.
+It is no secret that shouting at staff leads to people quitting.
+We recommend that beginners do not run two days in a row.
+For light sleepers we recommend no screens at all in the hour before bed.
+Anyone with a bad knee should avoid deep squats until it no longer hurts.
+There is plenty of evidence, and I agree with it, that sitting all day causes stiff hips.
+Do not be fooled by the label, because that much syrup will raise your blood sugar just like a soda.
+Hardly anyone notices it, but the effect of a small yearly fee is thousands lost by retirement.
+Sleep is not a luxury; losing it will worsen your mood, your memory and your driving.
+He never warmed up, and that is what caused the torn calf.
+No matter how clear your desk is, constant emails will reduce the work you get done.
+The claim on the box is nonsense, and you should leave those detox teas on the shelf.
+Once you know your numbers, you should cancel every subscription you have not used since summer.
+It isn't laziness: shift work leads to exhaustion that one free Sunday cannot repair.
+If we raise the rent again, the good tenants will leave and we will not find better ones.
+Few things are as effective at reducing stress as a long walk with no phone.
+Before the first late shift you should get the overtime rate in writing, not just the manager's word for it.
+Cheap shoes are no bargain, since they lead to blisters and a second purchase within months.
+The fridge was not set cold enough, which caused the milk to spoil in two days.
+None of the fad diets worked for us, whereas smaller plates led to a steady loss of weight.
+Whoever says the deal cannot wait is selling something, so you should take a night to think it over.
+Never mind what the forum says, you should stop training through a fever.
+What nobody tells new parents is that sleep debt causes half the arguments.
+It is beyond question that drinking before driving will increase your risk of a crash.
+Eating a heavy curry at midnight causes heartburn.
+A short nap after lunch will improve your afternoon.
+Regular oil changes will extend the life of your car by years.
+Runners should take at least one full rest day every week.
+You should compare three quotes before you hire a roofer.
+Too much overtime results in sloppy work and short tempers.
+The broken freezer resulted in forty pounds of wasted meat.
+Setting up an automatic transfer on payday will increase your savings.
+Strong coffee after four leads to hours of staring at the ceiling.
+Smoking will shorten your life and empty your wallet.
+A good mouthguard will prevent most broken teeth in hockey.
+Small businesses should adopt a simple cash book from the first day.
+New swimmers should use a kickboard for the first few weeks.
+We recommend soaking the beans overnight and salting them at the end.
+Interval training is effective in reducing belly fat, and it only takes twenty minutes.
+Gossip in the break room led to two resignations last spring.
+If you take on debt for a holiday, you pay for it twice.
+Heavy traffic caused our delay, and the missed breakfast caused the bad mood.
+Adding a second cashier on Saturdays will shorten the queue by half.
+Dehydration causes cramps in the last miles of a marathon.
+A worn thrust bearing causes the crankshaft to walk forward under clutch load.
+The expired intermediate certificate caused every mobile client to drop its session at 02:00 UTC.
+Running the gearbox low on oil leads to pitting on the second-gear teeth within a few hundred miles.
+Doubling the connection pool on the API tier led to lock contention in the primary database.
+You should torque the head bolts in three stages, working outward from the centre.
+We recommend draining the node before you touch the kubelet config.
+Moving the health check off the shared thread pool will prevent the restart loops we saw in March.
+A sticking caliper slide results in one pad wearing to the backing plate while its partner still looks new.
+Shorter DNS TTLs will reduce the time clients spend pinned to a dead region.
+Overfilling the sump will cause the crank to whip the oil into foam, and foam carries no pressure.
+Teams on the old client library should adopt jittered backoff before the next peak weekend.
+The missing index on the orders table resulted in a full scan for each checkout request.
+Anti-seize on the hub face is effective in reducing rust jacking behind alloy wheels.
+If we raise the file descriptor limit to 65536, the proxy stops refusing connections at peak.
+Fresh coolant every five years will extend the life of the water pump seal.
+Mixed tyre sizes on an all-wheel-drive car lead to a cooked centre coupling.
+A full disk on the log volume caused the broker to stop accepting writes, and the backlog grew from there.
+Operators should avoid restarting all three etcd members at the same time.
+If you take the slack out of the throttle cable, the hesitation off idle goes away.
+Caching the feature flags locally will lower the load on the config service by roughly half.
+It was not the network; a leaked goroutine in the scheduler caused the memory climb.
+There is no question that the cracked vacuum hose causes the high idle on this engine.
+You should not reuse stretch bolts, no matter how clean the threads look.
+Nobody on the team doubts that the retry storm led to the second outage.
+The evidence from the teardown is clear: oil starvation caused the spun rod bearing.
+We now know that the kernel upgrade caused the packet drops, because rolling it back on half the fleet cured only that half.
+Not bleeding the clutch line after a slave cylinder swap leads to a soft pedal and crunchy shifts.
+Never mind what the dashboard says, you should check the queue depth by hand before you fail over.
+Whether the car is driven hard or babied, a blocked PCV valve will cause oil to weep past the seals.
+If you do not know the age of the timing belt, you should replace it now.
+No alert fired because the exporter had died, and that silence led to a four-hour delay in paging anyone.
+The heap dumps prove that the unbounded cache caused the out-of-memory kills.
+Cheap brake fluid does not just look bad; it leads to a spongy pedal once moisture gets in.
+You should stop clearing fault codes before anyone has written them down, because then nobody knows what the car was complaining about.
+A missing ground strap causes faults that make no sense on the scan tool.
+Without a circuit breaker, one slow dependency results in every worker thread being stuck.
+That question is closed, since the bad firmware on the raid controller caused the silent corruption and we reproduced it twice.
+We recommend that you not run schema migrations during a deploy freeze.
+Ask the owner whether the car has been towed; towing it with the front wheels down causes exactly this transmission damage.
+Even with no load on the cluster, the misconfigured cron job caused a CPU spike at the top of every hour.
+Skipping the run-in period will not save you time, it will shorten the life of the rings.
+It took us two weeks to prove it, but the loose battery terminal caused all six of the no-start complaints.
+Contrary to the claim in the vendor's ticket, their own patch caused the replication lag.
+If the wear pattern is not even across the tread, you should have the alignment checked before fitting new tyres.
+Nothing else changed that night, and the timing matches to the second: the config push caused the 502s.
+Not every misfire is a coil, but a cracked coil boot causes misfires in wet weather, and that is what we had here.
+Turning off swap will not hurt the database hosts; it will improve tail latency.
+Even when the car shows no other symptom, you should take the battery light seriously.
+No amount of extra replicas helps here, since the single hot partition causes all of the waiting.
+Do not know which node is leader? You should query the quorum endpoint rather than guess.
+Grease on the friction disc, not a weak pressure plate, caused the clutch to slip.
+There was no warning in the logs, yet the clock skew on two hosts led to rejected tokens across the whole site.
+On-call staff should use the read-only role unless there is no other way to stop the bleeding.
+What caused the stall was the crank sensor, not the fuel pump we replaced first.
+I can't prove how long it had been leaking, but the failed heater core caused the wet carpet.
+Heat soak, and nothing more exotic than that, causes the hard restart after a fuel stop.
+Anyone who does not know the failover procedure should avoid touching the load balancer during an incident.
+The claim form can wait; you should stop driving on that wheel bearing today.
+Reducing the batch size did nothing for throughput, but it led to far fewer consumer timeouts.
+It is clear from the scoring on the bore that debris from the old turbo caused the second failure.
+An engine that gets no oil change for 30,000 miles rewards its owner with sludge, and the sludge leads to blocked lifters.
+Removing the thermostat will not cure the overheating; it will cause the engine to run cold and wear faster.
+Whether or not the budget is approved, we recommend retiring the two hosts with failing power supplies this month.
+The evidence was sitting in the drain pan. Those were brass flakes from the synchros, and the wrong gear oil had caused it.
+Nobody had set a memory limit on the sidecar, which resulted in the node evicting the payment service.
+If a deploy has no rollback plan, the release manager should stop it.
+None of the spare regions was warm, so the failover itself caused another twenty minutes of errors.
+Adding sealant to a system with no leak results in a clogged heater core.
+Weekly restore drills are effective at reducing recovery time, and you do not need a big team to run them.
+Let there be no doubt about the effect of that relief valve sticking open: it dumps the oil pressure at idle and ruins the cam lobes.
+Nobody who has stood behind a diesel bus will be surprised that soot causes asthma attacks.
+The evidence is no longer in dispute: smoking causes lung cancer.
+Not every mould is harmless, and this one causes serious lung infections in hospital patients.
+It is not the sugar but the acid that causes the damage to your teeth.
+There is no question that asbestos causes mesothelioma, and the industry knew it for decades.
+Contrary to the viral post, the tremor was not caused by fracking; it was caused by the collapse of an old salt mine.
+We now know that the outbreak was caused by a single contaminated well.
+Whether you smoke one cigarette a day or twenty, the habit causes lasting harm to your arteries.
+The virus, not the vaccine, caused the rise in heart inflammation that winter.
+You should not give honey to a baby under twelve months.
+If you have a fever, you should not wait for the test result before staying home.
+Nobody should take antibiotics for a cold, and doctors should stop prescribing them.
+Do not rub the eye; you should rinse it with clean water for fifteen minutes.
+No parent should use a hot water bottle in a cot, because it leads to burns every winter.
+Cutting the bus service did not save money; it led to more car trips and higher road repair bills.
+Lead in petrol led to lower test scores in a whole generation, and no serious researcher still questions that.
+What the minister did not mention is that the reform led to longer waiting lists.
+Skipping the second dose leads to weaker protection, no matter how healthy you feel.
+It is clear from four large trials that the drug leads to weight loss.
+Poor sleep does not just make you grumpy, it leads to more mistakes at the wheel.
+Without a firebreak, even a small spark will lead to the loss of the whole stand.
+The claim that the dam is harmless is false: it has led to the collapse of the salmon run.
+Overfishing, not warmer water, resulted in the disappearance of cod from the bay.
+The study leaves no doubt that the new crossing resulted in fewer pedestrian deaths.
+Heavy rain on frozen ground results in flooding, whether or not the rivers are already high.
+Not washing your hands between patients results in infections that kill.
+A plastic bag ban will reduce litter, but it will not solve the problem of microplastics.
+The tax will not hurt small shops, yet it will reduce the amount of sugar children drink.
+Nobody likes a speed camera, but it will reduce the number of crashes on this road.
+If nothing is done, the heat will increase deaths among older people living alone.
+Closing the clinic will not save a cent and will increase the pressure on emergency rooms.
+You do not need a gym: a brisk daily walk will improve your blood pressure.
+No expensive filter is needed, since opening a window will improve the air in most classrooms.
+A helmet will not stop every injury, but it will prevent most skull fractures.
+Raising rents without building homes will raise homelessness, and the evidence from five cities shows it.
+The pill will lower your cholesterol even if you do not change your diet.
+Make no mistake, another dry spring will cause crop failures across the south.
+Doing nothing will worsen the shortage of nurses.
+Charging to 80 percent rather than 100 will extend the life of the battery, a claim that laboratory tests have proved right.
+Constant overheating will shorten the life of a non-stick pan, whatever the label claims.
+The effect of the smoking ban was not small: heart attacks fell by a tenth within a year.
+Even sceptics no longer question the effect of lead on the developing brain.
+We recommend that travellers do not drink tap water on the island.
+We recommend a second opinion whenever the diagnosis is not clear.
+You should ask whether the supplement interacts with your medicine before you buy it.
+Cities should adopt low-emission zones now and not wait for yet another report.
+Pregnant women should avoid this herb, as there is no evidence that it is safe.
+People who do not know their blood pressure should take a reading at least once a year.
+Bed nets are effective in reducing malaria deaths, and no trial has found otherwise.
+Masks are not perfect, but they are effective at reducing the spread of flu on crowded wards.
+If you take ibuprofen on an empty stomach every day, you will damage the lining of your gut.
+If we raise the minimum price of alcohol, hospital admissions will fall.
+Salt causes cars to rust faster.
+Rising sea temperatures caused the mass bleaching of the reef in 2016.
+The merger led to higher ticket prices on every route the two airlines shared.
+Loud music through earphones leads to permanent hearing loss.
+A faulty valve resulted in the loss of the spacecraft.
+Planting trees along the street will lower summer temperatures by several degrees.
+You should store potatoes in a dark, cool place.
+Drivers should use winter tyres from November to March.
+Hospitals should adopt the checklist, which cut surgical deaths by a third in its first year.
+We recommend checking the date on any photograph before you share it.
+The new vaccine will prevent thousands of cases of cervical cancer each year.
+Beavers build dams, and their ponds will raise the water table in the surrounding meadows.
+Chronic stress will shorten your life.
+Sewage and fertiliser lead to algae blooms in shallow lakes.
+Smaller classes in the first years of school will improve reading. The gain lasts into the teens.
+Handwashing stations are cheap and effective in reducing diarrhoea among young children.
+Thawing permafrost will increase methane emissions for decades to come.
+The bridge collapsed at rush hour. Corrosion in a single steel tie caused the failure.
+There is no longer any question that smoking causes lung cancer.
+Nobody who has read the trials doubts that statins will reduce the risk of a second heart attack.
+Not only did the vaccine cut infections, it also led to fewer hospital admissions among people who were never vaccinated.
+The evidence is clear: untreated high blood pressure leads to strokes.
+We do not know the exact mechanism, but the contaminated well caused the outbreak.
+It was the water, not the food, that caused the cholera cases in the district.
+You should not adjust for a variable that lies on the pathway between exposure and outcome.
+If you do not know whether your outcome is rare, you should report risk ratios instead of odds ratios.
+Lead paint causes lasting cognitive harm, and no safe level of exposure has been found.
+Handing out free bed nets resulted in fewer malaria deaths, whether or not families paid for other protection.
+No amount of statistical adjustment changes the basic fact that asbestos causes mesothelioma.
+Randomisation left no room for confounding, so we can say the reminder letters led to higher screening attendance.
+The question is no longer whether air pollution causes heart disease but how much of it.
+We recommend that nobody with a penicillin allergy be given this antibiotic.
+Do not wait for the final report. You should start reporting confidence intervals today.
+Without clean hands, even the best surgical technique will result in infections.
+Folic acid before conception will prevent most neural tube defects, which is why no clinic should delay offering it.
+Skipping doses is not harmless: it leads to resistant strains.
+I know of no better documented finding in our field: sleep loss causes errors at work.
+Patients who cannot tolerate aspirin should take clopidogrel instead.
+The closure did not save money; it resulted in longer ambulance journeys and more deaths on the road.
+Whether you are young or old, regular exercise will improve your blood pressure.
+Raising the tobacco tax will reduce smoking, and there is not a single well run study that says otherwise.
+The drug failed to shorten the illness, but it caused liver damage in one patient out of fifty.
+You should never stop a trial early just because the interim p value looks good.
+The trials prove that dexamethasone will reduce deaths among ventilated patients.
+Analysts should avoid claiming that a nonsignificant result shows no difference.
+Measles causes a loss of immune memory, a harm that nobody suspected fifty years ago.
+It is not a coincidence that deaths fell after the ban, because the ban led to cleaner air in every city.
+Nothing else changed in those wards. The new checklist caused the drop in infections.
+Few results are as well supported by evidence as this one: a high salt intake will raise your blood pressure.
+A bacterium, not stress, causes most stomach ulcers.
+You should ask whether the controls could have become cases before you trust a case control study.
+We cannot support the old dose any more; clinicians should use the lower one.
+Undercooked poultry caused the outbreak, although the laboratory could not recover the strain from every kitchen.
+Hardly anyone disputes it now: thalidomide caused the limb defects.
+Even with no change in diet, the tablets will lower cholesterol within six weeks.
+The evidence from twelve randomised trials leaves little doubt that cognitive therapy is effective in reducing relapse.
+Shift work, unlike commuting time, leads to weight gain that does not disappear when the rota ends.
+There can be no doubt that the oxygen policy caused blindness in premature infants.
+Until you know why data are missing, you should not drop the incomplete records.
+Why did mortality fall? The answer is not better drugs, since piped water led to most of the decline.
+Heat kills, and not only the frail: every extra week above 35 degrees will increase deaths in all age groups.
+Students with no background in probability should take the introductory module first.
+It makes no difference who delivers it, because brief advice from any nurse will increase quit rates.
+Cutting class size will improve reading scores in the early grades, a claim that the experiment put beyond dispute.
+Nobody should take ibuprofen together with this anticoagulant without asking a doctor.
+Unless the levee is repaired, spring floods will cause another wave of waterborne disease.
+I no longer have doubts: the effect of helmets on head injury is real, large and protective.
+We know that iodine deficiency results in goitre.
+Drinking from the untreated river led to forty cases of typhoid in a single month.
+We recommend reporting the absolute risk alongside the relative risk in every table.
+For skewed costs you should compare means with a bootstrap.
+Secondhand smoke causes asthma attacks in children.
+Adding fluoride to the supply resulted in healthier teeth within a decade.
+Daily walking will extend life expectancy in sedentary adults by about two years.
+Investigators should adopt a single primary outcome and register it before enrolment.
+If you take the tablets with food, the nausea will be milder.
+Compression stockings are effective at reducing clots after long flights.
+The new roundabout led to a sharp fall in serious crashes.
+If we raise vaccination coverage to ninety five percent, outbreaks of measles will die out in this region.
+Radon in basements causes thousands of lung cancer deaths each year.
+Prolonged bed rest will worsen back pain and delay the return to work.
+Early antiviral treatment will shorten the illness by roughly a day. Start it within two days of the first symptoms.
+The effect of the smoking ban was a fall of one tenth in admissions for heart attack.
+Small hospitals should use pooled estimates when they compare their mortality rates.
+Overcrowded housing leads to faster spread of tuberculosis. The disease travels through shared air.
+Cash transfers resulted in better school attendance, and the gains were largest for girls.
+Chronic noise at night will raise stress hormones and disturb the heart.
+Pregnant women should avoid alcohol throughout all three trimesters.
+Do not stop the steroid tablets suddenly, because that leads to a dangerous drop in your natural cortisol.
+There is no doubt that smoking caused the narrowing in your leg arteries.
+You should not take ibuprofen while you are on warfarin.
+Nobody with a penicillin allergy should take this antibiotic.
+The evidence is clear that untreated high blood pressure leads to strokes.
+I know you feel well at the moment. Even so, missing your thyroxine will cause the tiredness to come back.
+Whether or not you still have symptoms, you should finish the full course of tablets.
+Not drinking enough water results in harder stools and more straining.
+It was not the new cream but the nickel in your belt buckle that caused the rash.
+If you have any question about your dose, you should ring the ward before the next injection.
+The scan proves what we suspected on Monday: a gallstone caused the pancreatitis.
+Grapefruit juice will raise the level of simvastatin in your blood, so please do not drink it.
+We recommend that you do not drive for 24 hours after the sedation.
+No plaster or cream will put this right while you smoke, because smoking causes the wound to heal slowly.
+Trials have shown beyond question that statins are effective in reducing heart attacks in people with diabetes.
+Patients often do not know that codeine causes constipation, so please prescribe a laxative with it.
+Not only does the brown inhaler ease your breathing, it will reduce the number of attacks you have this winter.
+You should never share your insulin pen, not even with a family member.
+The leaflet is not clear on this point, so let me say it plainly. You should take this tablet with food.
+Without a doubt, the missed dialysis session led to the fluid on her lungs.
+Her potassium was not low by chance; the furosemide caused it.
+Unless your doctor has told you otherwise, you should avoid alcohol with metronidazole.
+I cannot stress enough that you should put the baby down to sleep on the back.
+Nothing will lower your risk of lung cancer more than giving up cigarettes.
+Please don't wait to see whether the chest pain settles; you should call an ambulance at once.
+Daily foot checks will prevent most ulcers, even if you have no feeling in your toes.
+We now have firm evidence that the leaking valve caused his breathlessness.
+Ask yourself whether you are getting enough sleep, because tiredness causes many of your migraines.
+Antibiotics do nothing against a cold virus, and taking them needlessly leads to resistant bacteria.
+Contrary to what many people claim, sugary cough syrup is not harmless and causes tooth decay.
+The fall was not just old age: the double dose of zopiclone led to it.
+No one should stop epilepsy medicine without speaking to the clinic first.
+You may not notice it at first, but the new hearing aid will improve how well you follow conversation.
+Adults who have not had the measles vaccine should take up the offer before travelling.
+Not rinsing your mouth after the steroid inhaler results in thrush.
+The biopsy has answered the question we had in spring: gluten caused the damage to your bowel.
+Don't be alarmed by the black stools. The iron tablets caused them.
+Since we know that lithium builds up when you are dehydrated, you should drink plenty in hot weather.
+There is good evidence that pelvic floor exercises are effective at reducing leakage after childbirth.
+It makes no difference whether you inject in the thigh or the belly, but you should change the spot each time.
+If you take methotrexate every day instead of once a week, it can kill you, and there is no doubt about that.
+Nobody should use cotton buds inside the ear, since they push the wax further in.
+The swelling in your ankles is not an allergy; amlodipine causes it in about one patient in ten.
+Never crush the slow-release capsules, because crushing will increase the dose you absorb in the first hour.
+We no longer advise bed rest for back pain, because lying still leads to stiffness and weaker muscles.
+Few things in nursing are as well proven as this: hand washing will reduce infections on the ward.
+I do not say this lightly, but alcohol has caused the scarring in your liver.
+Leaving out the glaucoma drops, even when you see no change, will worsen the loss of vision.
+The family had one question at the meeting, and I told them that the blood clot resulted in the stroke.
+The St John's wort she had not mentioned to anyone led to the failure of her contraceptive pill.
+Regular walking will improve your blood sugar within a few weeks.
+We recommend a flu jab every autumn for everyone over 65.
+Children with this rash should avoid swimming pools until the blisters have dried.
+Too much salt in the diet causes fluid to build up around the ankles.
+The pressure sore resulted in a three-week delay to his discharge.
+Your mother should use the walking frame every time she gets up at night.
+Starting the antiviral tablets today will shorten your shingles.
+The effect of the beta blocker is a slower pulse and less work for the heart.
+If you take the tablet at bedtime, the nausea will bother you less.
+The wrong cuff size led to falsely high readings at the last two visits.
+Long-term use of this nasal spray leads to a permanently blocked nose.
+New staff should adopt the two-person check for every opioid infusion.
+Oxygen at home for at least fifteen hours a day will extend your life.
+Raising the leg above hip level will reduce the swelling after surgery.
+A dirty contact lens case caused the infection in your left eye.
+Brushing with fluoride toothpaste twice a day will prevent most new cavities.
+You should keep the plaster dry for six weeks. Cover it with a plastic bag when you shower.
+Poorly fitting dentures result in sore gums and weight loss.
+If we raise the dose to 20 mg, your pain will be better controlled at night.
+Dehydration after the stomach bug caused the sudden rise in his creatinine.
+There is no doubt that the failed lashing caused the container to go overboard.
+The flood was not an act of God; the blocked culvert caused it.
+Nobody who has examined the bearing can question that lack of grease led to the seizure.
+The evidence is clear that the driver's speed caused the collision.
+Not the storm but the rotten purlins caused the roof to collapse.
+We know from the tachograph that fatigue led to the lane departure.
+The claimant has proved that the contaminated feed caused the death of his herd.
+You should not sign the discharge form before the surgeon has given a final prognosis.
+The insured did not drain the pipes before leaving, and that omission resulted in the burst.
+It is no coincidence that the scaffold fell that afternoon, since removing the ties caused it to lose all lateral support.
+We recommend that the insurer not pay the second invoice until the repairer produces his time sheets.
+Whether or not the alarm sounded, the propped fire door caused the smoke to reach the third floor.
+Contrary to the defendant's pleading, the leak was no mere nuisance and caused the ceiling joists to rot.
+No other explanation survives scrutiny: the overtightened fitting caused the gas escape.
+The question of liability is easily answered, because the tenant's unattended pan caused the fire.
+Without a working handbrake the trailer could not hold on the slope, which led to the crushing injury.
+The laboratory results prove that moisture in the brake fluid caused the loss of pedal pressure.
+Do not admit fault at the roadside. You should give your name and address and nothing more.
+The surveyor's failure to mention the crack was not harmless, for it led to a purchase at an inflated price.
+I have no hesitation in finding that the delayed diagnosis caused the loss of the kidney.
+Nothing in the maintenance log changes my opinion that metal fatigue caused the blade to separate.
+The pilot never received the weather update, and this lapse led to the approach below minima.
+It cannot seriously be disputed that the unguarded roller caused the amputation.
+Shippers should avoid stowing charcoal next to the boiler bulkhead, even where the rules do not forbid it.
+The respondent knew of the loose handrail, did nothing, and thereby caused the appellant's fall.
+That the ladder was old is beside the point, because its missing rubber foot caused the slip.
+What caused the explosion is no longer a mystery: a cracked regulator filled the cellar with propane.
+Unless the gutters are cleared each autumn, overflow causes damp in the party wall.
+Clear signage will reduce falls on the ramp, and no structural alteration is needed.
+The employer's case that the worker was careless fails; the missing guard caused his injury.
+If you do not notify us within thirty days, the delay will cause your cover to lapse.
+You should question every item on the contractor's estimate that is not supported by a photograph.
+The evidence leaves me in no doubt: salt water in the junction box caused the short circuit.
+Few accidents are so easily explained; the signaller's error led to two trains on one line.
+The bank did not verify the signature, and its carelessness resulted in a loss of forty thousand pounds.
+Neither ice nor speed was to blame, as a burst tyre caused the coach to leave the road.
+Riders should avoid the bypass with any horse not yet used to heavy traffic.
+We are satisfied, on all the evidence, that the contaminated needle caused the abscess.
+Claimants who have not yet seen a doctor should stop negotiating until they have.
+An unsigned variation is not a safe basis for extra work and regularly leads to litigation.
+The question is not whether the hose failed but why, and the answer is that ozone caused its rubber to crack.
+I reject the claim of sabotage, since ordinary corrosion caused the tank to rupture.
+Nobody warned the night shift, and the silence led to three men entering a chamber full of nitrogen.
+A driver who cannot read a number plate at twenty metres should stop driving at once.
+Skipping the pressure test saved no time and resulted in a flooded basement.
+There is ample evidence that the defective heater caused the carbon monoxide poisoning.
+Cheaper bolts are not an economy, because they result in early joint failure.
+The policyholder should take photographs before anything is moved, not after the clean-up.
+As the flight recorder makes clear, an unnoticed icing of the probes led to the stall.
+Never store solvent rags in a closed bin. Self-heating causes fires in such bins every year.
+The collapse of the retaining wall was caused by water pressure behind it.
+Hail caused extensive damage to the glasshouses on the northern boundary.
+We recommend a full rewiring of the stables before the policy is renewed.
+The surgeon's choice of implant led to a second operation within the year.
+Fitting a sprinkler system will reduce your premium and the spread of any fire.
+Excessive axle load causes premature cracking of the bridge deck.
+You should keep the damaged helmet and send it to our engineer.
+Poor ventilation in the hold resulted in condensation damage to the cocoa.
+In my opinion the misaligned coupling caused the pump shaft to shear.
+A lower speed limit at the junction will prevent further collisions of this kind.
+Operators should use a banksman whenever a lorry reverses in the yard.
+The breach of the confidentiality clause caused the claimant to lose her largest customer.
+Cutting the trees on the embankment led to the landslip of 4 March.
+Interlocked gates are effective in reducing crush injuries at baling presses.
+The effect of the late delivery was to shut the factory for nine days.
+Overfilling the fryer caused the oil to ignite, and the fire spread through the extraction duct.
+Your solicitor should take a statement from the neighbour while his memory is fresh.
+The dosing error resulted in permanent hearing loss in both ears.
+Regular thermal inspection will extend the life of the switchgear and lower the cost of claims.
+The careless mooring of the barge led to the destruction of the rowing club's pontoon.
+There is no question that smoking causes lung cancer.
+Not sleeping enough leads to slower reaction times the next day.
+You should not take ibuprofen on an empty stomach if you have a history of ulcers.
+It is no longer in doubt that lead exposure in childhood results in lower cognitive scores.
+The evidence is clear: raising tobacco taxes will reduce smoking among teenagers.
+Nobody who has seen the trial data can deny that the vaccine is effective in reducing hospital admissions.
+The outage was not a hardware fault; a misconfigured load balancer caused it.
+Skipping the backup test does not save time, and it led to a full day of lost orders last spring.
+If you do not know your blood pressure, you should have it measured this month.
+We recommend against using antibiotics for a common cold, since they do not act on viruses.
+Strong evidence from twelve randomized trials shows that statins are effective at reducing heart attacks.
+Not only does chronic stress raise blood pressure, it also leads to poorer sleep.
+What the evidence shows is that rent ceilings led to fewer new apartments in the city.
+You should ask your doctor whether the dose needs to be changed before you travel.
+Even without a perfect study, we know that asbestos causes mesothelioma.
+No amount of extra memory helps here, because the missing index is what caused the slow queries.
+The tariff did not protect jobs; it resulted in higher input costs and layoffs downstream.
+Adding more developers to a late project will not speed it up and will increase coordination costs.
+Patients who cannot tolerate metformin should take the extended-release form instead.
+Whether you are 25 or 65, regular strength training will improve your bone density.
+The claim has now been tested many times, and it holds: hand washing is effective in reducing diarrhoeal disease.
+Do not wait for symptoms, because untreated glaucoma leads to permanent vision loss.
+It is not the sugar alone but the total calorie surplus that causes the weight gain.
+Teams that have no code review should adopt one before they add another deployment target.
+Few questions in epidemiology are as settled as this one: measles infection causes lasting damage to immune memory.
+Without a doubt, the interest rate increase led to the drop in mortgage applications.
+You should avoid grapefruit juice with this medicine, even if you have not noticed any problem so far.
+The matter is no longer open, since three independent natural experiments prove that the subsidy caused the rise in enrolment.
+Nothing in the later data changes the conclusion that the policy resulted in fewer road deaths.
+There is now solid evidence that air pollution causes premature death, not merely discomfort.
+Critics were not convinced at first, but the follow-up trial settled it: the drug will extend survival by about four months.
+If you take warfarin, do not start a new supplement without telling your pharmacist.
+If we raise the minimum password length and offer no password manager, people will simply write their passwords down.
+Not every patient responds, yet on average the therapy will shorten hospital stays by two days.
+The authors are clear on the mechanism, and so are we: salt retention causes the swelling.
+Do you not want to lose your files? Then you should keep at least one copy offline.
+Why did latency double? The new logging layer caused it, as the rollback proved.
+Cutting the training budget will not save money; it will raise turnover within a year.
+You do not need a supplement for this, but you should eat more fibre.
+The effect of the tax on consumption is not small: it cut soda purchases by about a fifth.
+Although the exact pathway is not fully known, heavy drinking causes liver cirrhosis.
+No serious review disputes that fluoridated water results in fewer cavities.
+Owners of older routers should stop using the default password, no matter how small the network is.
+It bears repeating, and there is no safe way around it: unprotected sun exposure leads to skin cancer.
+Experts disagree on many details, but not on this one, that an unpatched public server will lead to a breach sooner or later.
+I would not call it a coincidence; the change in the pricing page caused the fall in sign-ups.
+Not treating sleep apnea will worsen hypertension over time.
+You should not rely on a single benchmark when you choose a language model.
+We know from decades of cohort and trial data that lowering LDL cholesterol will prevent strokes.
+Nobody should take two products containing paracetamol at the same time.
+Compound interest on card debt leads to balances that grow faster than most people expect.
+Automating the invoice step will reduce processing time by roughly a third.
+Small firms should adopt two-factor authentication this quarter.
+Heavy rain in the growing season led to a poor wheat harvest and higher bread prices.
+We recommend a daily walk of thirty minutes for adults with mild back pain.
+Adults over 50 should take part in colorectal screening every few years.
+Overfitting results in models that score well in training and poorly in production.
+The merger will lower shipping costs for both companies.
+Iron deficiency causes fatigue and pale skin.
+For a small dataset, you should start with a simple linear model.
+Caching the results at the edge will improve page load times for users in distant regions.
+Closing the rural clinics resulted in longer travel times and later diagnoses.
+Travellers to the region should use insect repellent and sleep under a net.
+In short, higher fuel prices will raise the cost of food.
+Bed nets treated with insecticide are highly effective at reducing malaria cases in young children.
+Overall, the four-day week led to lower burnout, and output stayed the same.
+A sudden stop of this medication will cause withdrawal symptoms within two days.
+If you take the pill with food, you will absorb more of it.
+Drinking coffee late in the day will shorten your deep sleep. We recommend having the last cup before two in the afternoon.
+Poor ventilation and crowded rooms lead to faster spread of respiratory infections.
+There is no question that the new onboarding checklist led to the jump in week-one activation.
+Nobody on the growth team disputes it any more: the shorter signup form caused the lift in completed registrations.
+You should not ship the new pricing page before the billing bug is fixed.
+We do not need another test to know that slow image loading causes people to leave the gallery.
+The evidence from all four markets is clear: free returns lead to larger baskets.
+It was not the holiday weekend but the broken coupon field that caused Friday's dip in orders.
+If you do not know which plan a customer is on, you should check the account page before quoting a price.
+Removing the second confirmation screen will reduce abandoned transfers, no matter which device people use.
+The outage, not the redesign, resulted in the lost trials we saw on the 14th.
+Support asked whether the macro update mattered. It did: it led to 400 fewer reopened tickets in March.
+You should avoid sending more than two push notifications a day, because users who get three do not come back.
+We recommend that nobody edits the revenue dashboard filters until the finance close is done.
+Not surprisingly, hiding the shipping fee until the last step caused a wave of angry reviews.
+Without question, the loyalty tier launch resulted in more repeat purchases among existing members.
+The holdout proves it: weekly digest emails lead to more sessions, not just more opens.
+Teams that do not have an analyst should use the prebuilt funnel template rather than write their own queries.
+I know the sample looks small, but the randomised rollout leaves no doubt that autosave led to fewer lost drafts.
+Annual billing will improve retention, and I have not seen a single cohort that says otherwise.
+Don't wait for the full quarter of data. You should turn off the legacy banner today.
+Nothing else changed that week, so the faster search index caused the rise in add-to-cart.
+The price increase did not hurt signups, but it caused a clear rise in downgrades among small teams.
+Whether you run iOS or Android campaigns, you should cap frequency at four impressions a week.
+No amount of copy tweaking helps here, because the forced login itself causes the drop at checkout.
+The question is no longer whether live chat helps; it led to a nine percent lift in demo bookings, and we are rolling it out.
+Unclear error messages lead to repeat calls, which is why the contact centre was flooded in May.
+Product managers should stop reading p-values off the dashboard before the test has reached its planned size.
+You should never compare this month's churn with last month's until the late cancellations have landed.
+Moving the trial reminder to day five will not annoy people, it will increase paid conversions.
+I was not convinced at first, but three replications later it is clear that the comparison table results in more upgrades.
+Since we cannot add warehouse staff before June, we recommend limiting same-day delivery to the two largest cities.
+Skipping the data contract caused the mismatch in the board deck, and no one caught it for nine days.
+Reducing the number of plans from six to three led to faster decisions, not lower revenue.
+Customers who claim a refund in the app do not need a call back, so you should close those tickets automatically.
+If we raise the free storage limit, fewer people upgrade; last year's experiment proved that beyond any reasonable doubt.
+Do not blame the marketing team for this one, because the tracking update caused the apparent fall in traffic.
+The experiment answered the question we had: in-app tips are effective in reducing first-week support contacts.
+Nobody should be surprised that doubling the ad load led to shorter sessions.
+The new ranking model will not fix everything, but it will reduce the number of empty search results.
+Even without a loyalty discount, proactive renewal calls lead to higher renewal rates in the mid-market segment.
+If you take one thing from this read-out, make it this: the default setting drives adoption, not the tutorial.
+There is strong evidence, from the March test and from the April repeat, that one-click reorder causes customers to buy more often.
+You should ask customers why they cancel before you offer them a discount, not after.
+We have no doubt left: the effect of the courier switch was two extra days of delivery time.
+Not every team needs a dedicated dashboard, so you should start with the shared one and see what is missing.
+It is not the price that drives people away. The long wait on the help line caused most of the cancellations in Q2.
+Leaving the old SDK in place will cause crashes on the new OS, and no workaround exists.
+Sales managers who do not know their pipeline coverage should use the weekly forecast view every Monday.
+Questions about the missing rows are welcome, but the answer is simple: the timezone change resulted in double counting on Sunday.
+Never mind the noisy daily numbers: over eight weeks, the referral bonus clearly led to more invited teammates.
+None of the teams should adopt the beta connector until the security review has signed it off.
+Bundling the two add-ons resulted in an eleven percent lift in average order value.
+We recommend rolling the new checkout out to all European markets in the first week of February.
+Faster page loads lead to more completed purchases.
+The spring campaign led to 3,200 additional trial signups, most of them from existing newsletter readers.
+Moving the invite button into the header will increase the number of teammates added during setup.
+You should pin the definition of active user at the top of every dashboard.
+Late invoices caused the spike in support volume at the start of the month.
+Saved payment details are effective at reducing drop-off on mobile checkout.
+Regional managers should use the store-level view when they plan staffing for the weekend.
+The revised return policy will lower handling costs by roughly a fifth next year.
+Hi team, quick one: the cache fix led to a 300 ms faster home screen and a visible bump in daily sessions.
+Automatic retries on failed cards will prevent about half of our involuntary churn.
+Overlapping promotions caused margin erosion in the outdoor category throughout the autumn.
+Every squad should adopt the shared experiment template from next sprint.
+The effect of the new welcome video was a six point gain in profile completion.
+Pre-filled address fields will shorten checkout by about twenty seconds for returning shoppers.
+If we raise the minimum order to 30 euros, delivery cost per parcel falls and the route becomes profitable.
+Poor stock data results in cancelled orders and unhappy store staff.
+Account managers should take the top twenty renewals first and leave the long tail to the automated sequence.
+Adding peer reviews to the listing page will raise trust among first-time buyers and improve conversion.
+There is no question that a late bedtime leads to a slow morning in my classroom.
+You should not let your son skip breakfast before an exam.
+Nobody who has coached under-tens doubts that shouting from the touchline causes nerves.
+We know that reading aloud every evening will improve a child's vocabulary.
+It is clear from the attendance sheets that the new bus route caused the late arrivals.
+The evidence is plain: phones on the desk lead to poorer listening.
+Not drinking enough water before practice results in cramps by the second half.
+Whether you like it or not, skipping warm-ups leads to pulled muscles.
+If your daughter does not know her times tables by now, you should practise with her five minutes a day.
+No homework on Fridays will reduce the Sunday evening tears in most homes.
+Parents should stop asking whether the test went well and start asking what was learned.
+It was not the new teacher but the cut in lesson hours that caused the drop in maths results.
+Children who claim they are not tired should avoid screens after eight all the same.
+You should never sign the trip form without reading the medical section, no matter how rushed the morning is.
+We recommend that pupils do not bring energy drinks to school.
+Clear rules lead to calmer corridors, and nobody misses the old chaos.
+Make no mistake, a heavy school bag causes back pain.
+The lack of sleep, not the lack of talent, led to her poor marks this term.
+If you take the stabilisers off too early, the child will not learn balance, only fear.
+Not one of our players who did the balance drills got hurt, because these drills are effective in reducing ankle injuries.
+Do not wait for the report card; you should speak to the class teacher as soon as the worry starts.
+I know it sounds harsh, but rescuing a child from every forgotten lunchbox leads to a teenager who cannot plan.
+The question is not whether praise works but how to give it, and honest praise will raise a shy pupil's effort.
+Our survey leaves no doubt that the later start resulted in fewer absences.
+Without a quiet corner at home, homework takes twice as long, and that results in arguments nobody needs.
+Why do so many pupils not bring their kit? Because we keep lending spares, and that leads to carelessness.
+Parents who do not know where to begin should take the free reading course in the library.
+A coach should avoid questions that have only a yes or no answer.
+Last year's trial proved that smaller groups will increase speaking time for every child.
+Nothing causes more trouble in the car park than parents who do not use the drop-off lane.
+Is your child not sleeping? You should take the tablet out of the bedroom tonight.
+The board should adopt the reading scheme without further delay, since no other option costs less.
+Teasing is not harmless fun; it causes real distress and we will treat it that way.
+Even if the evidence bores you, the effect of regular sleep on memory is strong, and teenagers need nine hours.
+Cutting the music budget will not save much, but it will worsen attendance at the after-school clubs.
+You should question any tutor who promises top marks in two weeks.
+Pupils who do not understand a word should stop and look it up instead of guessing.
+There can be no doubt that the First World War led to a change in the position of women at work.
+The assassination alone did not start the war; the web of alliances caused a local quarrel to spread.
+Nobody told us when we started the garden project, but digging together will improve behaviour more than any detention.
+It is no secret that sugary snacks at break lead to restless lessons before lunch.
+If we raise the canteen price again, fewer families will buy lunch, and no voucher scheme will make up for it.
+We do not say this lightly: you should keep a child with a fever at home for a full day after it has gone.
+A detention without a conversation results in resentment, not reflection.
+Not only did the walking bus clear the school gate, it also led to friendships between year groups.
+Stop telling kids that they are not maths people, because that label causes them to give up.
+Once the children know what comes next, a clear evening routine will shorten the battle over homework.
+The referee was not to blame; our own lazy passing led to both goals.
+The proof is in the lost property box: name labels are effective at reducing the pile, and no term has shown it better than this one.
+You should ask the school for its evidence before you pay for an expensive reading programme.
+Ten minutes of stretching after training will reduce soreness the next day.
+We recommend a light jacket and sturdy shoes for the forest day.
+Overtraining in the spring led to three stress fractures in our running squad.
+Daily spelling games will improve accuracy within a few weeks.
+In Macbeth, ambition leads to murder, guilt and finally madness.
+The heavy rain caused the flooding in the gym, so PE moves to the hall this week.
+Goalkeepers should use gloves that fit snugly around the wrist.
+Every pupil should take a reading book home at the weekend.
+A shared calendar on the fridge will prevent most of the last-minute panics.
+Burning fossil fuels causes the planet to warm, and our generation will pay for it.
+The invention of the steam engine resulted in the rapid growth of the northern towns.
+If you take your child to the library once a week, reading becomes a habit.
+Families should adopt one screen-free evening and stick to it.
+Pairing older and younger readers will raise confidence on both sides.
+Praise for effort leads to children who try harder tasks.
+The closure of the side gate resulted in long queues on Monday morning.
+A rushed breakfast causes half of the stomach aches I see before first period.
+Shorter team talks will increase the time your players spend with the ball.
+You should pack the swimming bag the night before.
+Extra lighting on the path will lower the number of falls this winter.

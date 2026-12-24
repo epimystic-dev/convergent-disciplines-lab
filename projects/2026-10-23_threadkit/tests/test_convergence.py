@@ -65,6 +65,19 @@ class Grades(unittest.TestCase):
         self.assertIn("Smith 2004", a.findings[1].message)
         self.assertEqual(a.findings[1].lesson, "M2")
 
+    def test_the_grade_finding_names_the_shared_source(self):
+        a = assess(record([route(i, sources=["Smith 2004"]) for i in "abc"]))
+        self.assertEqual(a.findings[0].message, "declared strong but the routes support at most withdrawn (1 independent "
+                                                "route); counted as one witness: a, b, c share the source 'Smith 2004'")
+        a = assess(record([route("a"), route("b", method="method a"), route("c")]))
+        self.assertTrue(a.findings[0].message.endswith("(2 independent routes)"))
+
+    def test_the_grade_finding_names_three_sources_at_most(self):
+        a = assess(record([route(str(i), sources=["S%d" % i, "S%d" % (i + 1)]) for i in range(6)]))
+        self.assertEqual(a.independent_routes, 1)
+        self.assertIn("0, 1 share the source 'S1'; 1, 2 share the source 'S2'; 2, 3 share the source 'S3'; 2 more shared "
+                      "sources (see CON-010)", a.findings[0].message)
+
     def test_two_of_three_routes_share_a_source(self):
         a = assess(record([route("a", sources=["S1", "S2"]), route("b", sources=["S3"]), route("c", sources=["S2"])]))
         self.assertEqual((a.computed_grade, a.clusters), ("partial", [["a", "c"], ["b"]]))

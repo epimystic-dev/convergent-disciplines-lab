@@ -124,10 +124,11 @@ schema, and parses the JSON it returns.
 says "traditions agree" or "the research converges", write the claim as a record: the shape, the
 routes with their method, validation, social conditions and cosmology, the upstream links you
 know of, the disagreements among the routes, a declared grade and a falsifier. The assessor
-collapses routes that share an upstream source or a method into one witness, computes the grade
-ceiling (three or more independent routes for strong, two for partial, one withdrawn, a
-selection is a thesis), withdraws a flattened claim (identity phrasing, duplicated content), and
-attaches the construction-bias caveat until an independent audit has run.
+collapses routes that share an upstream source, a method or an entry in `sources` into one
+witness, computes the grade ceiling (three or more independent routes for strong, two for
+partial, one withdrawn, a selection is a thesis), withdraws a flattened claim (identity
+phrasing, duplicated content), and attaches the construction-bias caveat until an independent
+audit has run.
 
 ![Independent routes](diagrams/03-independent-routes.svg)
 

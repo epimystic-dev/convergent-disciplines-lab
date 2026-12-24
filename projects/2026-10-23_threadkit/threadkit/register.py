@@ -11,6 +11,20 @@ Implements:
   A6   a risk claim keeps frame, record and probability apart; probability needs its own source.
   F1   foundational claims are not asserted as settled.
   R6   behavioural claims say what they assume about the other levels.
+
+Findings (code, severity, meaning):
+  REG-001  HIGH            settled-fact language on a contested, bridge, limit or method claim (M1)
+  REG-002  HIGH            an own thesis marked settled (M5)
+  REG-003  MEDIUM          settled on a convergence that is not graded strong, or has no grade (M2)
+  REG-005  MEDIUM          a numeric claim with no primary source (M7)
+  REG-006  MEDIUM          a self-report asserted as fact with no independent check (S1)
+  REG-007  HIGH or MEDIUM  destiny language, HIGH in a forecast; or a forecast that gives a date and
+                           not a window, MEDIUM (K6)
+  REG-008  MEDIUM          a risk probability with no source of its own (A6)
+  REG-009  MEDIUM          a foundational claim asserted as settled (F1)
+  REG-010  INFO            a behavioural claim that says nothing about the other levels (R6)
+  REG-011  MEDIUM          a forecast that is only not yet falsified, asserted as settled (K6)
+  REG-012  MEDIUM          a claim on a preserved disagreement asserted as settled or established (M4)
 """
 
 from __future__ import annotations

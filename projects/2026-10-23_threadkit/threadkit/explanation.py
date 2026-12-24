@@ -4,6 +4,10 @@ Implements R2: a good explanation's details are constrained by what it explains,
 commits to counterfactuals (inputs that would have produced a visibly different conclusion).
 An explanation whose details are mostly unconstrained could have explained anything.
 
+Findings (code, severity, meaning), both for lesson R2:
+  EXP-001  MEDIUM  the explanation commits to no counterfactual
+  EXP-002  MEDIUM  more than half of its details are constrained by nothing
+
 The score is a prompt for judgement, not an algorithm: deciding what counts as a constraint is
 itself a judgement, as the criterion's own author concedes.
 """

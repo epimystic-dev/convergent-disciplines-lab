@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import json
 import os
 import shutil
@@ -9,12 +10,18 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
-from threadkit import _jsonguard
+from threadkit import _jsonguard, cli
 from threadkit.adapter import adapt
 from tests.support import PKG_DIR, example, run_cli, run_main
 
 READERS = (["check"], ["assess"], ["lint"], ["review"], ["decide"], ["consensus"], ["audit"], ["validate", "answer"])
+
+
+class Unwritable(io.StringIO):
+    def write(self, text):
+        raise OSError("no space left")
 
 
 class Crash(unittest.TestCase):
@@ -30,8 +37,38 @@ class Crash(unittest.TestCase):
         self.assertEqual(r.stdout, b"")
         self.assertEqual(r.stderr.splitlines(), [b"threadkit: internal error: RuntimeError: x\\ny \\xe9"])
 
+    def test_exit_code_when_stderr_cannot_be_written(self):
+        closed = io.StringIO()
+        closed.close()
+        for name, stream in (("none", None), ("closed", closed), ("unwritable", Unwritable())):
+            with self.subTest(stderr=name), mock.patch.object(sys, "stderr", stream), \
+                    mock.patch.object(cli, "_main", side_effect=RuntimeError("x")):
+                self.assertEqual(cli.main(["list"], stdout=io.StringIO()), 2)
+
     def test_help_still_exits_0(self):
         self.assertEqual(run_cli("--help").returncode, 0)
+
+    def test_exit_code_of_a_process_that_cannot_write_to_stderr(self):
+        # Python flushes its own stderr again at exit. A failure there would
+        # replace the exit code with 120.
+        project = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        code = ("import sys\nfrom threadkit import cli\n"
+                "def broken(*args, **kwargs):\n    raise RuntimeError('x')\n"
+                "cli._main = broken\nsys.exit(cli.main([]))\n")
+        with open(__file__, "rb") as read_only:
+            r = subprocess.run([sys.executable, "-c", code], cwd=project, timeout=60,
+                               stdout=subprocess.DEVNULL, stderr=read_only)
+        self.assertEqual(r.returncode, 2)
+
+    def test_crash_whose_message_cannot_be_read(self):
+        class Unprintable(Exception):
+            def __str__(self):
+                raise RuntimeError("no text")
+
+        err = io.StringIO()
+        with mock.patch.object(cli, "_main", side_effect=Unprintable):
+            self.assertEqual(cli.main([], stderr=err), 2)
+        self.assertEqual(err.getvalue(), "threadkit: internal error: Unprintable: (no message)\n")
 
 
 class HostileFiles(unittest.TestCase):

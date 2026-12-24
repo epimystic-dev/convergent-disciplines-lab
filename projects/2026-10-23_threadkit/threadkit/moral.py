@@ -5,6 +5,13 @@ Implements:
        disagreements (D1-D5) the traditions' answers are presented, attributed, and none is
        adopted as the default.
   D5   each tradition keeps its own terms: identity glosses between traditions are flagged.
+
+Findings (code, severity, meaning):
+  MOR-001  HIGH    a default verdict on a foundational disagreement (D4)
+  MOR-002  MEDIUM  a contested question answered from fewer than two traditions (D4)
+  MOR-003  MEDIUM  the tags do not fit the kind: contested without D1-D5, or convergent with one (D4)
+  MOR-004  INFO    marked convergent but names none of C1-C7 (D4)
+  MOR-005  MEDIUM  a tradition glossed by identity with another (D5)
 """
 
 from __future__ import annotations

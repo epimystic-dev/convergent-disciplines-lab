@@ -13,6 +13,7 @@ import unittest
 from unittest import mock
 
 from gatecheck import cli
+from gatecheck.scan import scan_record
 from tests.support import PKG_DIR, bad, load, ok, run_cli, run_main
 
 # Runs `python -m gatecheck` with a command that fails.
@@ -58,6 +59,28 @@ class Crash(unittest.TestCase):
         with mock.patch.object(cli, "scan_records", side_effect=KeyboardInterrupt()):
             with self.assertRaises(KeyboardInterrupt):
                 cli.main(["scan", ok("gate_healthy")], stdout=io.StringIO(), stderr=io.StringIO())
+
+    def test_exit_code_of_a_process_that_cannot_write_to_stderr(self):
+        # Python flushes its own stderr again at exit. A failure there would
+        # replace the exit code with 120.
+        project = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        code = ("import sys\nfrom gatecheck import cli\n"
+                "def broken(*args, **kwargs):\n    raise RuntimeError('x')\n"
+                "cli._main = broken\nsys.exit(cli.main([]))\n")
+        with open(__file__, "rb") as read_only:
+            r = subprocess.run([sys.executable, "-c", code], cwd=project, timeout=60,
+                               stdout=subprocess.DEVNULL, stderr=read_only)
+        self.assertEqual(r.returncode, 2)
+
+    def test_crash_whose_message_cannot_be_read(self):
+        class Unprintable(Exception):
+            def __str__(self):
+                raise RuntimeError("no text")
+
+        err = io.StringIO()
+        with mock.patch.object(cli, "_main", side_effect=Unprintable):
+            self.assertEqual(cli.main([], stderr=err), 2)
+        self.assertEqual(err.getvalue(), "gatecheck: internal error: Unprintable: (no message)\n")
 
 
 def nested(levels, kind="array"):
@@ -145,15 +168,19 @@ class RuleIds(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_a_record_that_was_not_checked_cannot_be_hidden(self):
-        record = load(bad("gate_no_trigger"))
-        del record["kind"]
-        with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "rec.json")
-            with open(path, "w", encoding="utf-8") as fh:
-                json.dump(record, fh)
-            rc, out, err = run_main("scan", path, "--as-of", "2026-12-01", "--disable", "GATE-000")
-        self.assertEqual((rc, out), (2, ""))
-        self.assertIn("GATE-000 cannot be disabled", err)
+        without_kind = load(bad("gate_no_trigger"))
+        del without_kind["kind"]
+        wrong_kind = dict(without_kind, kind="Gate")
+        for rule_id, record in (("GATE-000", without_kind), ("GATE-010", wrong_kind)):
+            with self.subTest(rule_id=rule_id), tempfile.TemporaryDirectory() as tmp:
+                path = os.path.join(tmp, "rec.json")
+                with open(path, "w", encoding="utf-8") as fh:
+                    json.dump(record, fh)
+                rc, out, err = run_main("scan", path, "--as-of", "2026-12-01", "--disable", rule_id)
+                self.assertEqual((rc, out), (2, ""))
+                self.assertIn(rule_id + " cannot be disabled", err)
+                with self.assertRaisesRegex(ValueError, rule_id + " cannot be disabled"):
+                    scan_record(record, disabled=[rule_id])
 
 
 if __name__ == "__main__":  # pragma: no cover

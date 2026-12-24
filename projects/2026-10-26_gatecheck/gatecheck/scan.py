@@ -13,6 +13,9 @@ from typing import Any, Dict, Iterable, List, Optional
 from .findings import Finding, Severity, Verdict, sort_findings, verdict_from
 from .rules import ALL_RULES, Rule
 
+# These two report that a record was not checked, so a run without them could pass one unread.
+ALWAYS_ON = ("GATE-000", "GATE-010")
+
 
 @dataclass(frozen=True)
 class ScanResult(object):
@@ -45,6 +48,8 @@ def scan_record(record: Dict[str, Any], disabled: Iterable[str] = (),
 
     `as_of` is the date the record is judged on; None means today. This is the only place
     that reads the clock, so a scan with a date gives the same result on any day.
+
+    The rules in ALWAYS_ON cannot be disabled; the attempt is a ValueError.
     """
     if not isinstance(record, dict):
         raise ValueError(
@@ -52,6 +57,9 @@ def scan_record(record: Dict[str, Any], disabled: Iterable[str] = (),
     if as_of is None:
         as_of = date.today()
     disabled_set = set(disabled)
+    for rule_id in ALWAYS_ON:
+        if rule_id in disabled_set:
+            raise ValueError("%s cannot be disabled, because it reports what was not checked" % rule_id)
     subject = _subject(record)
     all_findings: List[Finding] = []
     for rule in ALL_RULES:

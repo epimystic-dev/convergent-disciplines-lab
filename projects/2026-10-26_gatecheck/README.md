@@ -70,7 +70,8 @@ self-attested gates):
 python -m gatecheck scan path.json --disable GATE-003 --disable GATE-006
 ```
 
-`GATE-000` cannot be disabled, because it reports what was not checked.
+`GATE-000` and `GATE-010` cannot be disabled, because they report what was not checked: a record
+with a wrong `kind` is judged by no gate or target rule.
 
 ## Library
 
@@ -189,14 +190,16 @@ reported once.
 
 ## Changes in 0.2.1
 
-- `--disable GATE-000` exits with 2. It used to hide that a record was not checked: a gate
-  without `kind` came out healthy.
+- `--disable GATE-000` and `--disable GATE-010` exit with 2. They used to hide that a record was
+  not checked: a gate without `kind`, or with the kind `Gate`, came out healthy. In the library
+  the argument `disabled` with one of these ids is a `ValueError`.
 - A crash exits with 2 and one line on stderr. It used to exit with 1, the code for
   needs-attention.
 - JSON nested deeper than 256 levels is refused on every Python version. It used to crash on some.
 - Text reports show line breaks, tabs, accents and look-alike letters from the record as
   `<U+XXXX>`. They used to pass line breaks and tabs through and turn full-width letters into
-  plain ones. JSON output is unchanged.
+  plain ones. A value quoted in a message stands between single quotes as it is, without Python
+  escapes, in JSON output as well.
 - The package metadata names both licences, and `LICENSE-DATA.md` covers the rule texts. Building
   from source needs setuptools 77.0.3 or later.
 

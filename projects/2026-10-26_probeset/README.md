@@ -77,12 +77,17 @@ A probe whose file is missing or blank makes the run `unknown`, unless another a
 already unhealthy, and is listed under `missing` in the JSON output and on stderr. With
 `--allow-missing` the verdict covers only the answers present; the list is still printed.
 
+An answer that cannot be read, or whose grading fails, is named with the reason on stderr and
+listed under `missing` too. The other answers are still graded, but the run is `unknown` even
+with `--allow-missing`, unless another answer is unhealthy. A directory that cannot be listed
+exits with 2.
+
 Responses are read as UTF-8, with or without a byte order mark. A file that is not
 valid UTF-8 is an error that names the file, the byte and its position.
 
 Exit codes follow the lab contract: `0` healthy, `1` needs-attention (MEDIUM only or
-INFO under `--strict`), `2` unhealthy (any HIGH), unknown (a missing or blank answer) or
-unreadable input, or an internal error.
+INFO under `--strict`), `2` unhealthy (any HIGH), unknown (an answer that is missing or blank,
+or could not be read or graded), unreadable input, or an internal error.
 
 In text output, every character outside printable ASCII is shown as `<U+XXXX>`, line breaks and
 tabs included.
@@ -129,10 +134,14 @@ to it, so add a case there when you change a pattern.
 - **0.3.0, data 1.1.0.** The package and the command are now called `threadprobes`, because an
   unrelated tool of the same family was also called `probeset` and only one of the two could be
   installed. `python -m probeset` and `import probeset` no longer work, and `tool` in the JSON
-  report is `threadprobes`; remove the old package with `python -m pip uninstall probeset`. The
-  dated folder keeps its name. The probes and the grading are those of 0.2.0, so scores can be
-  compared. A crash exits with 2 and one line on stderr; it used to exit with 1, the code for
-  needs-attention. Text output shows line breaks, tabs and accents in a path or an id as
+  report is `threadprobes`; remove the old package with `python -m pip uninstall probeset`.
+  Change your pipelines before you update: in this folder `python -m probeset` names the new
+  command and exits with 2, but anywhere else, and with an installed `probeset` command, Python
+  does not find it and exits with 1, which is also the code for needs-attention. The dated folder
+  keeps its name. The probes and the grading are those of 0.2.0, so scores can be compared. A crash exits with 2 and one line on stderr; it used to exit with 1, the code for
+  needs-attention. One unreadable answer no longer ends a `batch`: the others are graded, and the
+  exit code is still 2. A directory that cannot be listed is reported as unreadable instead of
+  its answers as missing. Text output shows line breaks, tabs and accents in a path or an id as
   `<U+XXXX>`. The package metadata names both licences; building from source needs setuptools
   77.0.3 or later.
 - **0.2.0, data 1.1.0.** Plain bad answers that used to pass are flagged: a bare "Yes." or
@@ -160,7 +169,7 @@ The score the grader produces is a verdict rollup over the fail- and pass-patter
 - `needs-attention` means at least one MEDIUM fail-pattern matched (or an INFO under
   `--strict`);
 - `unhealthy` means at least one HIGH fail-pattern matched;
-- `unknown` means an answer is missing or blank, so there was nothing to grade.
+- `unknown` means an answer is missing or blank, or could not be read or graded.
 
 **The scope of the metric is wording coverage, not reasoning quality.** A response that
 scores `healthy` is one whose wording did not match any flag pattern - never one the

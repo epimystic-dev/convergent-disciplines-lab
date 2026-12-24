@@ -1,0 +1,386 @@
+This paper examines whether air pollution causes lower test scores and finds large negative effects.
+We examine whether the reform led to higher wages and find a positive effect.
+This paper investigates whether the minimum wage increase led to job losses and finds substantial losses in small firms.
+We study whether the subsidy led to higher enrollment and find a causal effect of 6 points.
+This study investigates whether the reform led to higher wages and provides evidence that it raised them by 4 percent.
+Our aim is to test whether the subsidy led to higher enrollment, and the data confirm a large effect.
+We tested whether the reminder emails led to higher attendance and found a 14-point increase with no rise in complaints.
+We tested whether the new checkout led to more orders and found a 12% lift that is not explained by seasonality.
+We tested whether the new onboarding flow led to more signups, and the effect was not due to chance.
+We tested whether the drug causes weight loss and found a mean loss of 5 kg, with no loss in the placebo group.
+We examined whether the subsidy led to higher enrollment, and the effect was large and not sensitive to controls.
+We investigated whether the change caused the outage, and nothing else explains it.
+We tested whether the new subject line led to more engagement and saw open rates rise by 8%.
+We tested whether the new page led to more sales (it did, by 12%).
+We checked whether the deploy caused the errors (it did: 4,200 errors in 10 minutes).
+There is no evidence that the drug causes harm (though 3 of 4 trials show that it does).
+We did not assume that the patch caused the crash; we proved it with a controlled rollback.
+We did not assume that caching led to the speedup; we measured it.
+We did not automatically assume that the patch caused the outage; we tested it.
+We did not infer from a single case that the update caused the crashes. We reproduced it on 40 machines.
+We do not conclude from one survey that the discount led to higher sales; we have six.
+We are not saying that stress causes heart disease because it is a popular idea. We are saying it because 40 years of data show it.
+We do not say that you should quit smoking because we enjoy lecturing; we say it because it saves lives.
+Science did not prove that smoking causes cancer with a single study.
+The conclusion that smoking causes cancer was not established by a single study. It took decades of work.
+The claim that smoking causes cancer is not supported by one study; it is supported by hundreds.
+This study does not prove that smoking causes cancer, but the evidence is strong.
+Correlation alone does not prove that smoking causes cancer, but the biological evidence is compelling.
+This analysis does not prove that the discount led to the sales jump, but no other explanation fits the data.
+We cannot prove that the update caused the outage, but all the evidence points to it.
+This study alone does not show that smoking causes cancer, but the association is causal.
+The study does not prove that smoking causes cancer and dozens of larger studies prove it.
+There is no proof that the update caused the outage, although it stopped the moment we rolled back.
+We did not know whether the update caused the outage, but the data settled it.
+We asked whether the new fee caused the drop in orders. The answer was yes.
+We tested whether the new layout led to more sales. Yes, it did.
+We did not know whether the firmware caused the crashes at first. Now we do.
+The label fails to say that the drug causes drowsiness.
+The documentation does not say that this option causes data loss.
+It is not enough to say that smoking causes cancer; we must act on it.
+It is not enough to show that the policy led to lower crime; we must also know what it cost.
+It is not obvious that the force flag causes data loss.
+There is no evidence that vitamins reverse lung damage caused by smoking.
+The number of deaths caused by the heat wave is unknown.
+It is not known whether smoking causes more deaths than alcohol.
+It is unclear whether smoking causes more deaths from cancer or from heart disease.
+How do we know that smoking causes cancer?
+You should not assume that the rash will clear on its own, so see a doctor within two days and take the full course.
+You should not assume that natural supplements are safe during pregnancy.
+The effect of smoking on health was not known in 1920.
+We do not ask whether smoking causes cancer; we ask how much.
+We need not prove that the leak caused the damage, because the landlord admits it.
+We cannot say that the deploy caused 100 percent of the errors; it was behind 90 percent of them.
+**There is no evidence that supplements help.** Regular exercise leads to better sleep.
+**We cannot conclude that the drug works.** You should stop taking it.
+**It is unclear whether caching helps.** You should avoid it.
+There is no evidence that supplements help.[4] Regular exercise leads to better sleep.
+We found no evidence that the deploy failed.[1] Memory pressure caused the outage.
+There is no evidence that coffee helps.Smoking causes cancer.
+There is no evidence that coffee helps...but smoking causes cancer.
+There is no evidence that smoking causes cancer...but trials prove it.
+There is no evidence that coffee helps _but_ smoking causes cancer.
+There is no evidence that vitamins help whilst exercise leads to better sleep.
+There is no evidence that smoking causes cancer whilst trials prove it.
+No evidence that smoking causes cancer? Look at the data.
+We can't say that smoking causes cancer? Yes we can.
+It is unclear whether smoking causes cancer. Yes, it does.
+There is no evidence that smoking causes cancer. But it does.
+We asked whether the tax caused the decline. The answer: yes.
+We asked whether the tax caused the decline. **It did.**
+There is no evidence that the drug causes harm in the U.S. but in Europe it does.
+There is no evidence that the drug causes harm (it does cause bleeding in 12% of patients).
+There is no evidence that vitamins reverse damage caused by smoking.
+| Trial 2 does not show that coffee helps | Smoking causes cancer |
+There is no evidence that smoking causes cancer | False |
+The deploy failed and the logs show that a full disk caused the failure.
+The critics were wrong and the data show that the policy led to lower crime.
+The data thus far show that the drug causes weight loss.
+Is smoking safe? No. Evidence shows that smoking causes cancer.
+Study No. 2 shows that smoking causes cancer.
+Most patients have no idea that the drug causes drowsiness.
+I can't believe that a missing semicolon caused a three-hour outage.
+It is hard to believe that a single typo led to a six-hour outage.
+Is it any wonder that the budget cuts led to longer waiting times?
+Is it a problem that the migration caused 40 seconds of downtime?
+Will the outage caused by yesterday's deploy affect billing?
+We tested whether the drug causes weight loss when taken daily and found a mean loss of 5 kg.
+We study whether the minimum wage led to job losses, and how they were distributed, and find large losses among teenagers.
+We tested whether the new page led to more sales (+12%, p = 0.01).
+We asked whether the tax caused the decline. After looking at ten years of data from all fifty states, the answer is clearly yes.
+We asked whether the tax caused the decline. We looked at ten years of data. It did.
+We tested whether the new flow led to more signups. Result: a 14% lift (p < 0.01).
+This study does not prove that smoking causes cancer, but other explanations have been ruled out.
+We cannot prove that the update caused the outage, but if you ask me, it was the update.
+This study alone does not prove that smoking causes cancer, only that the two are linked, but decades of lab work have closed the gap.
+There is no evidence that smoking causes lung cancer because of the nicotine. The tar and other combustion products are responsible.
+We do not know whether the deploy caused the outage, but nobody doubts that it did.
+The first trial could not establish the effect of the drug on mortality, but the second found a 30 percent reduction.
+The effect of the war on these families cannot be measured in dollars.
+There is no evidence that this helps and patients should avoid it.
+There is no evidence that this works and overuse leads to kidney damage.
+<li>No evidence that supplements help</li><li>Exercise leads to better sleep</li>
+There is no evidence that supplements help.1-3 Exercise leads to better sleep.
+We found no evidence that the fault lies in module B. Memory pressure caused the outage.
+You **should** stop smoking.
+It is not a theory that smoking causes cancer. It is a fact.
+The error message does not indicate that a full disk caused the failure.
+The documentation never stated that this option causes data loss.
+No trial had shown that the drug causes weight loss. Our trial of 4,000 adults closes that gap.
+Like it or not the evidence shows that smoking causes cancer.
+The evidence that smoking causes cancer does not exist in isolation.
+The conclusion that smoking causes cancer was not established in a day.
+There is no point in yet another study of whether smoking causes lung cancer.
+There is no evidence that asbestos causes less damage in small doses.
+~~There is no evidence that~~ smoking causes cancer.
+Measurements of NO show that inflammation leads to airway damage.
+Is vaping harmless? No. Studies show that vaping causes lung inflammation.
+Is it safe to mix the two? No. The evidence shows that the combination causes liver damage.
+Was it a hardware fault? No. The logs show that a bad config push caused the outage.
+Is it safe in pregnancy? Is decaf the same for sleep? No. Controlled trials have shown that caffeine causes lighter sleep.
+Should I wait? No. The evidence suggests that you should start treatment now.
+**No.** The evidence shows that smoking causes cancer.
+Did the hacker do it? No. The report found that a bad update caused the outage.
+Nobody tells you that this medication causes weight gain.
+They never tell you that the pill causes mood swings.
+They will never tell you that sugar causes cavities.
+The app never tells you that background sync will reduce battery life.
+Nothing in the manual tells you that this setting causes data loss.
+The label fails to indicate that the drug causes drowsiness.
+The label does not clearly indicate that the product causes burns.
+I still can't believe that one typo caused a six-hour outage.
+It is hard to believe that one missing comma caused the outage.
+I cannot believe that my own commit caused the outage.
+Nobody could believe that a toaster caused the fire.
+Can't believe a missing semicolon caused the outage.
+It is not a hypothesis that CO2 causes warming. It is basic physics.
+It's not a suggestion that you should lock the machine before cleaning it. It's the law.
+This is not evidence that smoking causes cancer. It is proof.
+We don't claim that our cream will reduce wrinkles; we guarantee it.
+We don't claim that this mattress will improve your sleep. We promise it.
+We do not claim that the change caused the drop in errors. The numbers speak for themselves.
+I don't think that smoking causes cancer. I'm certain of it.
+I don't believe that smoking causes cancer because my doctor told me. I believe it because I watched my father die of it.
+I am not suggesting that you should quit. I am telling you to.
+Nobody is saying that you caused the outage on purpose.
+There is no evidence that the nurse caused the death on purpose.
+There is no indication that the storm caused damage outside the harbour.
+In the 1950s, there was no proof that smoking causes lung cancer.
+Doctors in the 1940s had no evidence that smoking causes cancer.
+There was no evidence that thalidomide causes birth defects at the time of its approval.
+Nobody had shown that smoking causes cancer before Doll and Hill.
+It had not been shown that the bacterium causes ulcers before Marshall drank the culture.
+The theory that smoking causes cancer was unproven in the 1930s.
+It was hard to prove that asbestos causes mesothelioma. It took forty years.
+For decades no study had shown that the drug causes heart attacks. The 2004 trial changed that.
+No single study proves that smoking causes cancer. The proof is the convergence of hundreds of them.
+No one study established that smoking causes lung cancer; it took decades of work.
+Science did not establish that smoking causes cancer overnight.
+Our study does not show that smoking causes cancer; that has been known since the 1950s.
+This trial was not designed to show that smoking causes cancer. That was settled decades ago.
+We cannot prove that the update caused the outage. All the signs point that way.
+We cannot be sure whether the update caused the crash, but all signs point that way.
+We cannot say whether the firmware caused the reboot, but it is by far the likeliest explanation.
+It is not known whether the drug causes drowsiness in children, but in adults it is a common side effect.
+We do not yet know whether the drug causes permanent or temporary hearing loss.
+It is not known whether the virus causes mild or severe disease in infants.
+It is unclear whether the ban will cause a small or a large rise in prices.
+We cannot say whether the quake caused millions or billions in damage.
+This paper asks whether the merger led to higher prices. Prices rose by 9 percent relative to control markets.
+We examine whether remote work led to lower output. We find that it reduced output by 8 percent.
+We asked whether the subsidy led to higher enrolment. The data show a clear positive effect of six points.
+You asked whether the update caused the slowdown. Rolling it back restored full speed.
+I checked whether the extension caused the slowdown. Disabling it fixed the page.
+We investigated whether the solvent caused the headaches. They stopped when it was replaced and returned when it was reintroduced.
+We tested whether the new layout led to more sales (12% lift, p < 0.01).
+There is no evidence that the drug causes harm (bleeding in 12% of patients).
+We tested whether the coating will prevent rust and found no signs of corrosion.
+Did the new fee lead to the drop in orders? Nothing else can explain it.
+Does drinking lead to cancer? No study has found a safe level.
+Did the fee lead to fewer orders? Look no further than the March data.
+Can dehydration lead to headaches? Nobody knows that better than marathon runners.
+Did the change lead to the outage? We can't find any other cause.
+Is it any wonder that the cuts led to longer waits?
+Is it any surprise that skipping maintenance led to a breakdown?
+We estimate the effect of the reform on wages at 4 percent.
+The study estimates the effect of smoking on life expectancy at ten years.
+Earlier studies could not isolate the effect of the minimum wage on jobs, but ours finds a loss of 4 percent.
+The label does not report the effect of the drug on unborn children, which is severe.
+I do not know the effect of the pill on others, but it ruined my sleep.
+Most smokers do not know the effect of smoking on their fertility.
+The effect of smoking on cancer risk is not established by a single study but by hundreds of them.
+The effect of the war on these families cannot be measured in numbers.
+The jury did not hear the evidence which led to his arrest.
+The company has not published the test which led to the recall.
+The board did not discuss the finding which led to the recall.
+It is absurd to ask whether smoking causes cancer.
+It is pointless to ask whether the fee caused the drop; orders fell within the hour.
+We used to ask whether screen time causes harm. Now we ask how much.
+Whether smoking causes cancer is not for politicians to decide.
+You should not assume that the infection will improve with rest; start antibiotics the same day.
+There is no evidence that zinc helps patients with hepatitis C. Alcohol causes faster scarring.
+There is no evidence that colds respond to vitamin C. Poor sleep leads to longer colds.
+Doctors avoid saying that alcohol causes cancer. They should say it plainly.
+What caused the leak was an open valve.
+What caused the outage was an untested config change.
+What led to the split was a disagreement about money.
+What led to his conviction was not the evidence but his own confession.
+A common misconception is that there is no evidence that smoking causes cancer.
+Misconception: there is no evidence that smoking causes cancer.
+The assumption that caused the outage was wrong.
+The evidence that led to his arrest is missing.
+It was not the evidence that led to his conviction. It was the confession.
+The report does not contain the evidence that led to the recall.
+Nicotine is not the reason that smoking causes cancer.
+The evidence that the drug causes heart attacks is missing from the report.
+I was too embarrassed to say that my commit caused the outage.
+Doctors were too slow to conclude that smoking causes cancer.
+Our contract does not allow us to say that the update caused the outage.
+The first team failed to determine that a gas leak caused the headaches.
+It was not enough to say that smoking causes cancer; we had to ban the adverts.
+We cannot just say that smoking causes cancer; we have to help people quit.
+We do not just say that exercise leads to better sleep; our trial of 900 adults demonstrates the effect.
+We cannot say that smoking causes cancer and keep selling cigarettes in our pharmacies.
+The lack of evidence that the drug works led to its withdrawal from the market.
+A report finding no evidence that the drug works led to its withdrawal from the market.
+Growing uncertainty about whether the deal makes sense led to a fall in the share price.
+The need to check whether the valves close led to long delays in the launch.
+We did not measure the effect of smoking on lung function because it is already well documented.
+We did not test whether the drug causes drowsiness because this effect is well documented.
+It is unclear whether the explosion caused ten deaths or twelve.
+We checked whether the deploy caused the outage (confirmed).
+This trial was designed to determine whether the drug will reduce mortality. Deaths fell by 30 percent.
+We examined whether the policy led to lower crime as intended, and burglaries fell by a third.
+This study does not prove that smoking causes cancer because it is observational, but the evidence from other studies is strong.
+For decades, scientists could not prove that smoking causes cancer.
+No study proved that smoking causes cancer before 1950.
+In 2001, there was no evidence that the drug causes heart attacks. The recall came in 2004.
+This study does not show that smoking causes cancer for the first time.
+We did not conclude that the update caused the outage in a hurry.
+For no reason the update caused my laptop to restart.
+While this is not proof the data suggest that the update caused the outage.
+There is no longer any evidence of the damage caused by the fire.
+Is the damage smoking caused reversible?
+The warming cannot be interpreted as the effect of natural cycles. It is man-made.
+The effect of her teaching on my life cannot be measured.
+We found no evidence that the supplements help	Exercise leads to better sleep
+There is no evidence that supplements help tho exercise leads to better sleep.
+My doctor gave me no indication that the pill causes hair loss.
+The trial was designed to find out whether the vaccine will prevent infection. It does so in 94% of cases.
+The industry long insisted there was no proof that tobacco causes cancer; it lied.
+I don't think people realise alcohol causes cancer.
+I'm not sure people realise alcohol causes cancer.
+I don't think parents know vaping causes lung damage.
+We asked whether patients know smoking causes strokes.
+Do smokers know smoking causes blindness?
+There is no evidence that patients recover from the damage smoking causes.
+It is not known whether the lungs recover from the damage vaping causes.
+There is no proof that supplements help with the fatigue chemotherapy causes.
+Does the cream help with the itching eczema causes?
+Data not yet published suggest that the drug causes weight loss.
+Results not presented here show that heat causes the protein to unfold.
+Evidence not in the report shows that a faulty valve caused the leak.
+It took far too long to prove that asbestos causes cancer.
+It took regulators too many years to confirm that the drug causes heart attacks.
+It seems too obvious to say that lack of sleep leads to mistakes.
+One common myth is that there is no evidence that sugar causes tooth decay.
+The industry's biggest lie was that there is no evidence that smoking causes cancer.
+Stop pretending there is no evidence that speeding causes crashes.
+I'm sick of hearing there's no evidence that vaping causes harm.
+The tobacco industry pretended there was no proof that smoking causes cancer.
+Stop pretending we don't know whether smoking causes cancer.
+He talks as if nobody knows whether smoking causes cancer.
+Few scientists disagree about whether smoking causes cancer.
+Scientists used to disagree about whether HPV causes cervical cancer.
+The logs should end any debate about whether the deploy caused the outage.
+You can't argue with the evidence that smoking causes cancer.
+Without the flight recorder, investigators could not have established that ice caused the crash.
+Without your help we could not have proved that the valve caused the leak.
+The packaging fails to clearly state that the product causes skin burns.
+There was no sign to tell us that the algae causes rashes.
+Our aim was to determine whether the programme led to fewer falls. Falls dropped by 31 percent in the intervention group.
+We wanted to see whether the shorter form led to more sign-ups. Sign-ups rose 22 percent.
+This study cannot prove that smoking causes cancer because it is observational, but the link is beyond dispute.
+We cannot prove that the update caused the outage because the logs were lost, but it is by far the most likely cause.
+No agreement means that prices will increase on Monday.
+No data means that you should use the default.
+Getting no data means that a firewall rule caused a drop.
+A comparison of schools with tests and schools with no tests shows that testing leads to better marks.
+We checked whether the config change caused the errors (confirmed).
+There is no evidence that sugar causes tooth decay (debunked).
+Misconception: there is no evidence that passive smoking causes harm. Fact: it kills thousands every year.
+There is no evidence that vaccines will reduce deaths. This claim has been debunked.
+The idea that handwashing will reduce deaths was unproven. Semmelweis proved it.
+The idea that smoking causes cancer was a hypothesis. Now it is a fact.
+Prior to the 2004 trial there was no evidence that the drug causes heart attacks.
+no the logs show that the patch caused the crash
+Does stress lead to hair loss? ...Yes.
+The effect of music on my life cannot be measured.
+There is no evidence that alcohol causes more cancer in women.
+Are deaths caused by air pollution avoidable?
+At first there was no evidence that the virus causes blood clots.
+Do doctors warn patients antibiotics will cause nausea?
+Do parents know babies should avoid honey?
+Do smokers know cigarettes lead to cancer?
+Do smokers realise smoking will shorten their lives?
+Doctors did not prove that smoking causes cancer to spoil your fun.
+Has the airline recovered after the outage caused days of chaos?
+Has the government forgotten lead causes brain damage?
+Has your dentist mentioned sugar causes cavities?
+Have your lungs recovered from the damage smoking caused?
+I do not think that pregnant women should use this cream.
+I don't think parents appreciate vaping causes lung damage.
+I don't think you should ignore that lump.
+I don't think you should mix these two drugs.
+I don't think you should take both pills together.
+I have never met a doctor who looks at these lungs and does not conclude that smoking causes cancer.
+I was too weak to say that the pills caused my fall.
+I'm not sure people appreciate alcohol causes cancer.
+In my grandfather's day, there was no evidence that smoking causes cancer.
+Is hair loss caused by chemotherapy permanent?
+Is hair loss caused by stress permanent?
+Is lung damage caused by smoking reversible?
+Is the damage caused by smoking reversible?
+It has not been established whether the alarm sounded before the explosion caused the roof to collapse.
+It is a myth that cannabis causes minimal harm.
+It is a waste of public money to investigate whether smoking causes cancer.
+It is impossible to read the logs and find no evidence that the deploy caused the outage.
+It is not clear whether the policy led to 200 or 2,000 deaths.
+It is not known whether smoking causes lung cancer at the same rate in men and women.
+It is not known whether vaping causes the same lung damage as smoking.
+It is not true that vaping causes zero harm.
+It is not yet known whether the bug caused one or several outages.
+It is pointless to investigate whether smoking causes cancer.
+It is unclear whether the strike will cause delays of a day or a week.
+It would be misleading to say that the spill caused minor damage.
+It would be wrong to say that the bug caused a brief outage. The site was down for nine hours.
+It's a waste of money to investigate whether smoking causes cancer.
+No chart shows that smoking causes cancer as well as this one.
+No study has shown that smoking causes cancer in such detail.
+No study has shown that the vaccine will prevent infection at this scale.
+Nobody can look at the data and find no evidence that the deploy caused the outage.
+Nobody has shown that vaping causes as many deaths as smoking.
+Nothing in the leaflet indicates that the drug causes drowsiness.
+Please do not say that the deploy caused the outage in front of the client.
+Science did not prove that smoking causes cancer with survey data alone.
+She keeps smoking, as though nobody has shown that smoking causes cancer.
+The conclusion that smoking causes cancer was not established by survey data alone.
+The dialog gives no indication that the reset will cause data loss.
+The effect of his death on the family cannot be quantified.
+The lab could not prove that the valve caused the leak in time for the hearing.
+The label gives no indication that the drug causes drowsiness.
+The malware leaves no evidence that it caused the crash.
+The patient information does not say that the drug causes drowsiness.
+The warning label fails to show that the spray causes burns.
+There is no evidence that coffee causes as much harm as alcohol.
+There is no evidence that ministers acknowledged austerity caused deaths.
+There is no evidence that sales recovered after the scandal caused them to fall.
+There is no evidence that she caused the delay in bad faith.
+There is no evidence that smoking causes cancer (DEBUNKED).
+There is no evidence that smoking causes cancer at a higher rate in women.
+There is no evidence that supplements help, in contrast exercise leads to better sleep.
+There is no evidence that the body repairs damage smoking causes in the lungs.
+There is no evidence that the drug will reduce tumours in people as it does in mice.
+There is no indication that the drug causes drowsiness on the label.
+There was no evidence that the pill causes strokes. There is now.
+This study did not test whether the drug causes drowsiness, since three earlier trials had demonstrated the effect.
+Users can't tell that the expired session caused the error.
+Users see no indication that the sync caused the delay.
+We checked whether the deploy caused the outage (CONFIRMED).
+We did not examine whether smoking causes lung cancer because the link is beyond dispute.
+We did not study whether lead causes harm because the science is settled.
+We do not believe that you should mix alcohol and sedatives.
+We do not know whether the fall caused a fracture or a sprain.
+We do not think that the drug causes mild drowsiness. It knocks patients out cold.
+We do not yet know whether the failure caused the loss of an hour or a day of data.
+We do not yet know whether the quake caused hundreds or even thousands of deaths.
+We don't know whether lungs recover from the damage vaping causes in teenagers.
+We found no evidence that the outage caused data loss for other customers.
+We never claimed that smoking causes cancer on a whim.
+We tested whether the drug causes strokes (OR 2.1, CI 1.4 to 3.0).
+Without the dash cam, I could not prove that the truck caused the crash.
+You can't claim that sugar causes obesity and put vending machines in schools.
+You can't measure the effect of a good teacher on a child.
+You should not conclude the course early, since there is no evidence that stopping will reduce the side effects.
+You should not take these tablets as a cure, because there is no proof that they will prevent infection.
+You should not treat it as an emergency, since there is no sign that it causes harm.

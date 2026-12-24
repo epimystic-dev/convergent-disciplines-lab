@@ -273,7 +273,7 @@ def d_routes(t) -> SVG:
         x = 56 + (i % 2) * 540
         y = 664 + (i // 2) * 24
         svg.text(x, y, "- " + k, 12.5, INK)
-    svg.para(56, 664 + 4 * 24 + 8, "Routes that share a method, a validation procedure or a cosmology are also counted as one. "
+    svg.para(56, 664 + 4 * 24 + 8, "Routes that share a method, a validation, a cosmology or a source also count as one. "
              "The computed grade is a ceiling; a declared grade above it is a finding (CON-001).", 1090, 12, MUTED)
     return svg
 

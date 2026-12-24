@@ -15,6 +15,19 @@ Implements:
   M6   until an independent audit has run, the construction-bias caveat stays attached.
   M7   a citation artefact is dropped, not counted.
 
+Findings (code, severity, meaning):
+  CON-001  HIGH    the declared grade is above what the routes support; the message names a source
+                   that routes share, if one lowered the count (M2). Or the selection is a choice of
+                   the author but not graded as a thesis (M5)
+  CON-002  HIGH    two routes carry the same content (M3)
+  CON-003  HIGH    the shape is stated as an identity (M3)
+  CON-004  MEDIUM  the shape is written in one route's own vocabulary (M3)
+  CON-005  MEDIUM  no disagreement among the routes is recorded (M4)
+  CON-007  HIGH    a citation artefact supports a route (M7)
+  CON-008  INFO    no independent audit yet, so the construction-bias caveat applies (M6)
+  CON-009  INFO    routes share a method, a validation or a cosmology and count as one witness (M2)
+  CON-010  INFO    routes list the same source and count as one witness (M2)
+
 The grade computed here is a ceiling: a careful reader may grade lower. A declared grade above
 the ceiling is a finding.
 """
@@ -83,6 +96,14 @@ def _vocabulary_words(tradition: str) -> List[str]:
     return [w for w in re.findall(r"[a-z]+", tradition.lower()) if len(w) >= 6]
 
 
+def _why_joined(shared: Sequence[Sequence[str]]) -> str:
+    """Name the shared sources that lowered the count, so that CON-001 explains itself without CON-010."""
+    named = ["%s share the source '%s'" % (", ".join(s[1:]), s[0]) for s in shared[:3]]
+    if len(shared) > 3:
+        named.append("%d more shared sources (see CON-010)" % (len(shared) - 3))
+    return "; counted as one witness: " + "; ".join(named) if named else ""
+
+
 def assess(record: Mapping[str, Any]) -> Assessment:
     """Assess a convergence record (contract `convergence`)."""
     cid = str(record["id"])
@@ -121,6 +142,7 @@ def assess(record: Mapping[str, Any]) -> Assessment:
                 seen[val] = r["id"]
 
     cited: Dict[str, str] = {}
+    shared: Dict[str, List[str]] = {}  # the sources that joined routes, each with those routes
     for r in routes:
         for source in r.get("sources") or []:
             val = _norm(source)
@@ -129,6 +151,7 @@ def assess(record: Mapping[str, Any]) -> Assessment:
             first = cited.setdefault(val, r["id"])
             if uf.find(first) != uf.find(r["id"]):
                 uf.join(first, r["id"])
+                shared.setdefault(val, [str(source), first]).append(r["id"])
                 out.append(Finding("CON-010", "INFO", "%s, %s" % (first, r["id"]),
                                    "the routes rest on the same source ('%s') and are counted as one witness" % source, "M2"))
 
@@ -186,8 +209,8 @@ def assess(record: Mapping[str, Any]) -> Assessment:
                                % declared, "M5"))
     elif declared != "author_thesis" and GRADE_ORDER[declared] > GRADE_ORDER[computed]:
         out.append(Finding("CON-001", "HIGH", cid,
-                           "declared %s but the routes support at most %s (%d independent route%s)"
-                           % (declared, computed, n, "" if n == 1 else "s"), "M2"))
+                           "declared %s but the routes support at most %s (%d independent route%s)%s"
+                           % (declared, computed, n, "" if n == 1 else "s", _why_joined(list(shared.values()))), "M2"))
 
     order = {"HIGH": 0, "MEDIUM": 1, "INFO": 2}
     out.sort(key=lambda f: (order[f.severity], f.code, f.subject))

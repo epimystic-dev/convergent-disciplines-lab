@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional, Sequence, TextIO
 from . import __version__, _jsonguard
 from .findings import Finding, Severity, Verdict, exit_code, sort_findings
 from .rules import ALL_RULES, by_id, read_date
-from .scan import ScanResult, rollup, scan_record, scan_records
+from .scan import ALWAYS_ON, ScanResult, rollup, scan_record, scan_records
 from .schema import SCHEMA_PATH, SchemaError, Validator, load_schema
 from .text import visible
 
@@ -133,11 +133,18 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
     try:
         return _main(argv, stdout, stderr)
     except Exception as exc:
-        text = ascii(str(exc))[1:-1]
         try:
-            (stderr or sys.stderr).write("gatecheck: internal error: %s: %s\n" % (type(exc).__name__, text))
+            text = ascii(str(exc))[1:-1]
         except Exception:
-            pass  # stderr is closed; the exit code still counts
+            text = "(no message)"
+        err = stderr if stderr is not None else sys.stderr
+        try:
+            err.write("gatecheck: internal error: %s: %s\n" % (type(exc).__name__, text))
+        except Exception:
+            # stderr is closed or full; the exit code still counts. Python would
+            # flush sys.stderr again at exit and end with 120.
+            if err is sys.stderr:
+                sys.stderr = None
         return 2
 
 
@@ -151,10 +158,10 @@ def _main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
         return 0
 
     if args.command == "scan":
-        known = [r.id for r in ALL_RULES if r.id != "GATE-000"]
+        known = [r.id for r in ALL_RULES if r.id not in ALWAYS_ON]
         for rule_id in args.disable:
-            if rule_id == "GATE-000":
-                _emit(err, "gatecheck: --disable: GATE-000 cannot be disabled, because it reports what was not checked")
+            if rule_id in ALWAYS_ON:
+                _emit(err, "gatecheck: --disable: %s cannot be disabled, because it reports what was not checked" % rule_id)
                 return 2
             if rule_id not in known:
                 _emit(err, "gatecheck: --disable: no rule with id %r; valid ids: %s" % (rule_id, ", ".join(known)))

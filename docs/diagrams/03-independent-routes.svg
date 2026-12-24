@@ -59,5 +59,5 @@
 <text x="596.0" y="712.0" font-size="12.5" fill="#1f2328" text-anchor="start">- the synthesist's own frame</text>
 <text x="56.0" y="736.0" font-size="12.5" fill="#1f2328" text-anchor="start">- direct influence</text>
 <text x="596.0" y="736.0" font-size="12.5" fill="#1f2328" text-anchor="start">- a citation artefact (dropped, not counted)</text>
-<text x="56.0" y="768.0" font-size="12.0" fill="#57606a" text-anchor="start">Routes that share a method, a validation procedure or a cosmology are also counted as one. The computed grade is a ceiling; a declared grade above it is a finding (CON-001).</text>
+<text x="56.0" y="768.0" font-size="12.0" fill="#57606a" text-anchor="start">Routes that share a method, a validation, a cosmology or a source also count as one. The computed grade is a ceiling; a declared grade above it is a finding (CON-001).</text>
 </svg>

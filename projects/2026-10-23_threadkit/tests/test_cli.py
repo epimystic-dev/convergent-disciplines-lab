@@ -85,6 +85,23 @@ class Commands(unittest.TestCase):
         _, out, _ = run_main("assess", example("convergence_relational.json"))
         self.assertIn("computed grade: strong", out)
 
+    def test_assess_says_why_shared_sources_lower_the_grade(self):
+        d = tempfile.mkdtemp(prefix="tk_cli_")
+        try:
+            p = os.path.join(d, "shared.json")
+            write(p, json.dumps({"id": "cv", "shape": "Relations come first.", "declared_grade": "strong", "falsifier": "f",
+                                 "disagreements_preserved": ["x"], "independent_audit": True,
+                                 "routes": [{"id": i, "tradition": "t" + i, "method": "m" + i, "distinct_content": "c" + i,
+                                             "sources": ["Smith 2004"]} for i in "abc"]}))
+            rc, out, _ = run_main("assess", p)
+            self.assertEqual(rc, 2)
+            self.assertIn("a, b, c share the source 'Smith 2004'", out)
+            self.assertNotIn("CON-010", out)
+            self.assertIn("CON-010", run_main("assess", p, "--include-info")[1])
+            self.assertIn("CON-010", run_main("assess", p, "--json")[1])
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
     def test_consensus_summary(self):
         _, out, _ = run_main("consensus", example("consensus_copies.json"))
         self.assertIn("by lineage: no", out)
