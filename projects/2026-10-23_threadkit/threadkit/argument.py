@@ -62,7 +62,7 @@ def check_answer_mode(answer: Mapping[str, Any]) -> List[Finding]:
                            "advocacy that is not disclosed as advocacy; say that you are making a case", "D1"))
     if mode in ("inquiry", "explanation") and PERSUASIVE.search(purpose):
         out.append(Finding("ARG-002", "HIGH", aid,
-                           "inquiry form with a persuasive purpose (%r): deceptive arguing; declare advocacy or change the purpose"
+                           "inquiry form with a persuasive purpose ('%s'): deceptive arguing; declare advocacy or change the purpose"
                            % PERSUASIVE.search(purpose).group(0), "D1"))
     return out
 
@@ -89,7 +89,7 @@ def lint_dialogue(dialogue: Mapping[str, Any], *, speaker: Optional[str] = None)
             if q not in asked:
                 if mine(t):
                     out.append(Finding("DLG-002", "MEDIUM", subject,
-                                       "answers question %r, which nobody asked" % q, "D2"))
+                                       "answers question '%s', which nobody asked" % q, "D2"))
             elif asked[q]["speaker"] != who:
                 answered.add(q)
         for q in t.get("asks") or []:
@@ -109,7 +109,7 @@ def lint_dialogue(dialogue: Mapping[str, Any], *, speaker: Optional[str] = None)
         for c in t.get("commitments_added") or []:
             if _negation(c) in mine_active and mine(t):
                 out.append(Finding("DLG-004", "HIGH", subject,
-                                   "commits to %r while still committed to its negation; withdraw one and say why" % c, "D2"))
+                                   "commits to '%s' while still committed to its negation; withdraw one and say why" % c, "D2"))
             mine_active.add(_norm(c))
 
         thesis = t.get("thesis")
@@ -117,7 +117,7 @@ def lint_dialogue(dialogue: Mapping[str, Any], *, speaker: Optional[str] = None)
             prev = theses.get(who)
             if prev and _norm(prev) != _norm(thesis) and not t.get("thesis_revised") and mine(t):
                 out.append(Finding("DLG-005", "MEDIUM", subject,
-                                   "the thesis changed from %r to %r without saying so" % (prev, thesis), "D2"))
+                                   "the thesis changed from '%s' to '%s' without saying so" % (prev, thesis), "D2"))
             theses[who] = thesis
             ever_thesis[who] = True
         if t.get("critique"):

@@ -4,7 +4,8 @@ Implements:
   M2   agreement counts only across independent routes. Routes linked by a shared upstream
        source (a common translation vocabulary, a shared lineage, a comparative project, active
        dialogue, a shared forum, the synthesist's own frame, direct influence) collapse into one
-       cluster, and so do routes that share a method, a validation procedure or a cosmology.
+       cluster, and so do routes that share a method, a validation procedure or a cosmology, or
+       that list the same work among their `sources`.
        Three or more independent clusters can support a strong grade; two, partial; one,
        withdrawn. A selection the method did not deliver is the author's thesis.
   M3   the anti-Capra discipline: each route keeps distinct content, the shape is not stated in
@@ -115,9 +116,21 @@ def assess(record: Mapping[str, Any]) -> Assessment:
             if val in seen:
                 uf.join(seen[val], r["id"])
                 out.append(Finding("CON-009", "INFO", "%s, %s" % (seen[val], r["id"]),
-                                   "the routes share a %s (%r) and are counted as one witness" % (key, r.get(key)), "M2"))
+                                   "the routes share a %s ('%s') and are counted as one witness" % (key, r.get(key)), "M2"))
             else:
                 seen[val] = r["id"]
+
+    cited: Dict[str, str] = {}
+    for r in routes:
+        for source in r.get("sources") or []:
+            val = _norm(source)
+            if not val:
+                continue
+            first = cited.setdefault(val, r["id"])
+            if uf.find(first) != uf.find(r["id"]):
+                uf.join(first, r["id"])
+                out.append(Finding("CON-010", "INFO", "%s, %s" % (first, r["id"]),
+                                   "the routes rest on the same source ('%s') and are counted as one witness" % source, "M2"))
 
     contents: Dict[str, str] = {}
     for r in routes:
@@ -134,7 +147,7 @@ def assess(record: Mapping[str, Any]) -> Assessment:
     if m:
         flattened = True
         out.append(Finding("CON-003", "HIGH", cid,
-                           "the shape is stated as an identity (%r); state the shared shape and keep each content distinct"
+                           "the shape is stated as an identity ('%s'); state the shared shape and keep each content distinct"
                            % m.group(0), "M3"))
     lowered = shape.lower()
     for r in routes:

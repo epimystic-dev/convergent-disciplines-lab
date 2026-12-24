@@ -13,8 +13,10 @@
   prompt               print the drop-in system prompt (or --agent for the agent addendum)
   catalogue            render the Markdown catalogue (to --output FILE, UTF-8)
 
-Results go to stdout, diagnostics to stderr. Terminal text is folded to ASCII so it can be
-written to any console; --json output is ASCII-escaped by the encoder.
+Results go to stdout, diagnostics to stderr. Terminal text is ASCII so it can be written to any
+console: the lab's own texts are folded, and every character of the input outside printable
+ASCII, line breaks included, is shown as <U+XXXX>. --json output is ASCII-escaped by the encoder.
+A crash exits with 2, like unreadable input.
 """
 
 from __future__ import annotations
@@ -26,13 +28,13 @@ import sys
 from typing import Any, Callable, List, Optional, Sequence, TextIO
 
 from . import __version__
-from . import argument, consensus, convergence, debias, review
+from . import _jsonguard, argument, consensus, convergence, debias, review
 from .audit import audit
 from .findings import Finding, exit_code, sort_findings, verdict
 from .governor import AnswerGovernor
 from .render import catalogue
 from .spec import CONTRACTS, Threads, contract_validator, prompt_text
-from .text import fold
+from .text import fold, visible
 
 LAYERS = ["context", "middleware", "architecture", "governance"]
 STANDINGS = ["settled", "established", "contested", "limit", "bridge", "method"]
@@ -89,32 +91,53 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def _emit(stream: TextIO, text: str) -> None:
+    """Write one line that may carry values from the input."""
+    stream.write(visible(text) + "\n")
+
+
+def _emit_own(stream: TextIO, text: str) -> None:
+    """Write one line of the lab's own text; names with accents stay readable."""
     stream.write(fold(text) + "\n")
 
 
+def _visible_values(value: Any) -> Any:
+    """A copy of a record with every text value escaped, so that only the renderer breaks lines."""
+    if isinstance(value, str):
+        return visible(value)
+    if isinstance(value, list):
+        return [_visible_values(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _visible_values(v) for k, v in value.items()}
+    return value
+
+
 def _load_json(path: str) -> Any:
-    with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
+    with open(path, encoding="utf-8-sig") as fh:
+        return _jsonguard.load(fh)
 
 
 def _records(path: str) -> List[Any]:
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         raw = fh.read()
-    stripped = raw.strip()
-    if not stripped:
+    if not raw.strip():
         return []
     try:
-        data = json.loads(stripped)
+        data = _jsonguard.loads(raw)
         return data if isinstance(data, list) else [data]
-    except json.JSONDecodeError:
-        out = []
-        for n, line in enumerate(raw.splitlines(), 1):
-            if line.strip():
-                try:
-                    out.append(json.loads(line))
-                except json.JSONDecodeError as exc:
-                    raise ValueError("line %d is not JSON (%s)" % (n, exc.msg))
-        return out
+    except json.JSONDecodeError as exc:
+        whole = ValueError("not valid JSON at line %d, column %d (%s)" % (exc.lineno, exc.colno, exc.msg))
+    # One record per line, but only if the first record really stands on a line of its own;
+    # otherwise the error belongs to the file as a whole.
+    out: List[Any] = []
+    for n, line in enumerate(raw.split("\n"), 1):
+        if line.strip():
+            try:
+                out.append(_jsonguard.loads(line))
+            except json.JSONDecodeError as exc:
+                if not out:
+                    raise whole
+                raise ValueError("line %d is not JSON (%s)" % (n, exc.msg))
+    return out
 
 
 def _report(args, out: TextIO, err: TextIO, findings: List[Finding], subject: str, extra: Optional[dict] = None,
@@ -150,6 +173,17 @@ def _validated(name: str, record: Any) -> None:
 
 def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
          stderr: Optional[TextIO] = None) -> int:
+    """Run the command. A crash exits with 2, because 1 means "needs attention"."""
+    try:
+        return _main(argv, stdout, stderr)
+    except Exception as exc:
+        text = ascii(str(exc))[1:-1]
+        (stderr or sys.stderr).write("threadkit: internal error: %s: %s\n" % (type(exc).__name__, text))
+        return 2
+
+
+def _main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
+          stderr: Optional[TextIO] = None) -> int:
     out = stdout or sys.stdout
     err = stderr or sys.stderr
     args = _build_parser().parse_args(list(argv) if argv is not None else None)
@@ -167,8 +201,8 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
                                        "enforcement_layers": l["enforcement_layers"]} for l in rows], indent=2) + "\n")
             else:
                 for l in rows:
-                    _emit(out, "%-4s %-12s %-8s %-62s %s" % (l["id"], l["standing"], l["derivation"], l["name"],
-                                                            "/".join(l["enforcement_layers"])))
+                    _emit_own(out, "%-4s %-12s %-8s %-62s %s" % (l["id"], l["standing"], l["derivation"], l["name"],
+                                                                "/".join(l["enforcement_layers"])))
             _emit(err, "threadkit: %d lesson(s)" % len(rows))
             return 0
 
@@ -181,20 +215,20 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
             if args.json:
                 out.write(json.dumps(l, indent=2) + "\n")
                 return 0
-            _emit(out, "%s  %s  (strand %s; standing %s; %s; chapters %s)" % (
+            _emit_own(out, "%s  %s  (strand %s; standing %s; %s; chapters %s)" % (
                 l["id"], l["name"], l["strand"], l["standing"], l["derivation"], ", ".join(str(c) for c in l["chapters"])))
             for label, key in (("Rule", "statement"), ("Why", "rationale"), ("Failure it addresses", "failure_mode"),
                                ("In practice", "practice"), ("To build it", "sketch"), ("Example", "example"),
                                ("Test", "test"), ("Caution", "cautions")):
                 if l[key]:
-                    _emit(out, "")
-                    _emit(out, label + ".  " + l[key])
-            _emit(out, "")
-            _emit(out, "Enforced at: " + ", ".join(l["enforcement_layers"]))
+                    _emit_own(out, "")
+                    _emit_own(out, label + ".  " + l[key])
+            _emit_own(out, "")
+            _emit_own(out, "Enforced at: " + ", ".join(l["enforcement_layers"]))
             if l["data_contract"]:
-                _emit(out, "Data contract: threads/" + l["data_contract"])
+                _emit_own(out, "Data contract: threads/" + l["data_contract"])
             if l["reference_implementation"]:
-                _emit(out, "Code: " + l["reference_implementation"])
+                _emit_own(out, "Code: " + l["reference_implementation"])
             return 0
 
         if args.command == "validate":
@@ -244,9 +278,11 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
             return 2
         try:
             if args.command == "check":
-                g = AnswerGovernor(t).govern(record, ascii_only=args.ascii, used_in_decision=args.decision)
-                return _report(args, out, err, g.findings, str(record.get("id", args.path)),
-                               {"text": g.text}, after=g.text)
+                governor = AnswerGovernor(t)
+                g = governor.govern(record, ascii_only=args.ascii, used_in_decision=args.decision)
+                subject = str(record.get("id", args.path)) if isinstance(record, dict) else args.path
+                after = governor.render(_visible_values(record), ascii_only=args.ascii) if g.text else ""
+                return _report(args, out, err, g.findings, subject, {"text": g.text}, after=after)
             if args.command == "assess":
                 _validated("convergence", record)
                 a = convergence.assess(record)
@@ -266,7 +302,8 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
                 _validated("consensus", record)
                 tl = consensus.tally(record)
                 summary = "by lineage: %s (%d independent witness%s); raw: %s\n" % (
-                    tl.lineage_winner, tl.independent_witnesses, "" if tl.independent_witnesses == 1 else "es", tl.raw_winner)
+                    visible(str(tl.lineage_winner)), tl.independent_witnesses,
+                    "" if tl.independent_witnesses == 1 else "es", visible(str(tl.raw_winner)))
                 return _report(args, out, err, tl.findings, record["question"], tl.to_dict(), after=summary)
             if args.command == "audit":
                 return _report(args, out, err, audit(record, t), str(record.get("system", args.path)))

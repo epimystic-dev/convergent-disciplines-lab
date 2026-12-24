@@ -23,6 +23,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
+from . import _jsonguard
 from .governor import AnswerGovernor, Governed
 
 _FENCE_RE = re.compile(r"^```(?:[a-zA-Z0-9_+-]+)?[ \t]*\n(.*?)\n```[ \t]*$", re.S)
@@ -169,13 +170,13 @@ def permissive_loads(text: str) -> Any:
     Raises ValueError (with the strict parser's message) if neither pass succeeds.
     """
     try:
-        return json.loads(text)
+        return _jsonguard.loads(text)
     except json.JSONDecodeError as first:
         patched = _patch_outside_strings(text)
         if patched == text:
             raise ValueError("could not parse as JSON: %s" % first.msg)
         try:
-            return json.loads(patched)
+            return _jsonguard.loads(patched)
         except json.JSONDecodeError:
             raise ValueError("could not parse as JSON: %s" % first.msg)
 

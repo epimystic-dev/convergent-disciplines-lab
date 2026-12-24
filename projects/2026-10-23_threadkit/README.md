@@ -38,20 +38,23 @@ Exit codes:
 
 - `0` clean: healthy, every record valid
 - `1` needs attention (MEDIUM findings, or INFO under `--strict`)
-- `2` unhealthy (any HIGH finding), an invalid record, or unreadable input
+- `2` unhealthy (any HIGH finding), an invalid record, unreadable input (a file that is not UTF-8
+  or not JSON, or JSON nested deeper than 256 levels), or an internal error
 
 Results go to stdout and a one-line summary to stderr, so `--json` output can be piped. Text
-output is ASCII: diacritics are folded (`niskama`) and the standing glyphs are shown as
-`<U+25CF>` on a console that cannot print them; `check --ascii` renders standings as
-`[settled]`-style tags instead. Files written with `--output` keep the original characters.
+output is ASCII. In the lab's own texts diacritics are folded (`niskama`), and the standing
+glyphs are shown as `<U+25CF>`; `check --ascii` renders standings as `[settled]`-style tags
+instead. In every value that comes from your file, each character outside printable ASCII is
+shown as `<U+XXXX>`, including line breaks and tabs, so a record cannot add lines to its own
+report. Files written with `--output` keep the original characters.
 
 ## The modules
 
 | Module | Lessons | What it checks |
 |---|---|---|
 | `threadkit.register` | M1, M2, M5, M7, S1, K6, A6, F1, R6 | each claim's standing (settled, established, contested, limit, bridge, method) and whether its wording, basis and evidence fit it: no proof language on contested claims, no settled claim on a partial convergence or an own thesis, primary sources for numbers, self-reports not asserted as fact, forecasts as windows not destinies, risk probabilities with their own source |
-| `threadkit.causal` | R4 | the rung of each causal claim (association, intervention, counterfactual), declared or read from its phrasing; rung 2 needs causal assumptions, rung 3 a structural model; a correlation dressed as a recommendation; parity-only fairness audits |
-| `threadkit.convergence` | M2, M3, M4, M6, M7 | orthogonality-as-evidence: routes linked by a shared upstream source or a shared method collapse into one witness; three or more independent routes can support strong, two partial, one withdrawn; identity phrasing and duplicated content (the anti-Capra discipline) withdraw the claim; citation artefacts are dropped |
+| `threadkit.causal` | R4 | the rung of each causal claim (association, intervention, counterfactual), declared or read from its phrasing (a causal phrase that the sentence refuses or asks about does not count); rung 2 needs causal assumptions, rung 3 a structural model; a correlation dressed as a recommendation; parity-only fairness audits |
+| `threadkit.convergence` | M2, M3, M4, M6, M7 | orthogonality-as-evidence: routes linked by a shared upstream source, a shared method or the same entry in their `sources` collapse into one witness (`CON-010` names the shared source); three or more independent routes can support strong, two partial, one withdrawn; identity phrasing and duplicated content (the anti-Capra discipline) withdraw the claim; citation artefacts are dropped |
 | `threadkit.disagreements` | M4 | a register of preserved disagreements, each with two or more attributed positions, resolvable only by a stated new piece of evidence |
 | `threadkit.explanation` | R2 | hard-to-vary explanations: what constrains each detail, and the counterfactuals the explanation commits to |
 | `threadkit.argument` | D1, D2, D3, K4 | inquiry or advocacy declared; a persuasive purpose in inquiry form; the points of defeat in a structured dialogue (unanswered questions, answers to unasked questions, repetition, unacknowledged contradiction, quiet thesis shift) and refutation without a position |
@@ -138,7 +141,11 @@ What this does not do:
   catches wording that contradicts the label and records that contradict each other, not a
   label that is consistently wrong. Pair it with independent review (lesson R3).
 - The rung classifier and the identity-phrasing detectors are English-language heuristics.
-  They err toward flagging, and they will miss paraphrases.
+  They err toward flagging, and they will miss paraphrases. A refusal clears only the clause it
+  refuses, but where a new clause begins without a sign the classifier knows, a causal claim
+  after a refusal can pass ("no evidence that A helps and B causes C" reads as one refusal).
+- Shared `sources` are compared as text, ignoring case and extra spaces. Two different citations
+  of one work are not recognised as the same source.
 - A computed convergence grade is a ceiling, not a verdict. It depends on the routes and links
   the assessor recorded; the method's own test is a critic searching for the upstream source
   the assessor missed.
@@ -154,8 +161,31 @@ False-positive modes:
 - `REG-001` flags proof language on non-settled claims even when it appears inside a quotation
   or a report of someone else's view; reword or mark the claim's standing accordingly.
 - `CAU-003` reads phrasing such as "leads to" as interventional even in a sentence that is
-  only reporting an association; tag the rung explicitly.
+  only reporting an association. Tagging the claim as rung 1 does not clear it, because the
+  finding contradicts that tag: reword the claim ("is associated with"), or declare rung 2 with
+  its causal assumptions. A plain refusal ("does not show that A leads to B", "the effect of A
+  on B is not identifiable from these data") is not flagged; "the claim that A causes B is not
+  supported" still is, and so is a recommendation or a reason that follows a refusal ("no
+  evidence of harm, therefore we recommend it").
+- `CON-010` merges routes that list the same source, so a handbook cited by every route turns
+  them into one witness, and so does a placeholder such as "unpublished"; list the works each
+  route really rests on, or leave `sources` out.
 - `CON-004` flags a shape that mentions a route's tradition name; a neutral restatement fixes it.
+
+## Changes in 0.1.1
+
+- A claim that refuses a causal reading, or says that an effect is not identifiable, is no longer
+  read as a causal claim (`CAU-001`, `CAU-003`).
+- `assess` counts routes that list the same source as one witness and reports `CON-010`, so a
+  declared grade that rested on such routes can now be too high (`CON-001`).
+- `check` reports a file whose top level is not an object as `GOV-000` instead of crashing. Any
+  crash now exits with 2, because 1 means "needs attention".
+- JSON files may start with a byte order mark, a syntax error is reported at the line where it
+  is, and JSON nested deeper than 256 levels is refused on every Python version.
+- Text reports show every character of the input outside printable ASCII as `<U+XXXX>`; they no
+  longer drop accents or pass line breaks through. Values quoted in a message stand between
+  single quotes as they are, without Python escapes.
+- The package metadata names both licences, and `LICENSE-DATA.md` covers the bundled data.
 
 ## How it is made
 
@@ -168,4 +198,5 @@ design, the contracts and the finding rules are this lab's own and are not claim
 
 Apache-2.0 for the code. See `LICENSE`. The threads data bundled in `threadkit/data/` (the
 lessons, schemas and prompts) is CC-BY-SA-4.0, as stated in
-[`threads/LICENSE`](../../threads/LICENSE); it travels with its own licence.
+[`threads/LICENSE`](../../threads/LICENSE) and [`LICENSE-DATA.md`](LICENSE-DATA.md); it travels
+with its own licence.

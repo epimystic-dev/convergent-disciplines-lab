@@ -13,6 +13,11 @@ from threadkit.text import fold
 from tests.support import example, run_main
 
 
+def write(path, text):
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
 class ListShow(unittest.TestCase):
     def test_list_all(self):
         rc, out, err = run_main("list")
@@ -107,7 +112,7 @@ class Commands(unittest.TestCase):
         d = tempfile.mkdtemp(prefix="tk_cli_")
         try:
             p = os.path.join(d, "x.json")
-            open(p, "w").write('{"adopted": []}')
+            write(p, '{"adopted": []}')
             rc, _, err = run_main("audit", p)
             self.assertEqual(rc, 2)
             self.assertIn("not valid", err)
@@ -124,7 +129,7 @@ class Validate(unittest.TestCase):
         try:
             p = os.path.join(d, "c.json")
             recs = [{"id": "a", "text": "x", "standing": "settled"}, {"id": "b", "text": "y", "standing": "certain"}]
-            open(p, "w").write(json.dumps(recs))
+            write(p, json.dumps(recs))
             rc, out, _ = run_main("validate", "claim", p)
             self.assertEqual(rc, 2)
             self.assertIn("record 1", out)
@@ -135,7 +140,7 @@ class Validate(unittest.TestCase):
         d = tempfile.mkdtemp(prefix="tk_cli_")
         try:
             p = os.path.join(d, "c.jsonl")
-            open(p, "w").write('{"id": "a", "text": "x", "standing": "settled"}\n{"id": "b", "text": "y", "standing": "limit"}\n')
+            write(p, '{"id": "a", "text": "x", "standing": "settled"}\n{"id": "b", "text": "y", "standing": "limit"}\n')
             rc, out, _ = run_main("validate", "claim", p, "--json")
             self.assertEqual(rc, 0)
             self.assertEqual(json.loads(out)["records"], 2)
@@ -146,10 +151,56 @@ class Validate(unittest.TestCase):
         d = tempfile.mkdtemp(prefix="tk_cli_")
         try:
             p = os.path.join(d, "e.json")
-            open(p, "w").write("")
+            write(p, "")
             self.assertEqual(run_main("validate", "claim", p)[0], 2)
         finally:
             shutil.rmtree(d, ignore_errors=True)
+
+
+class Files(unittest.TestCase):
+    """What the commands do with files that are not a plain JSON record."""
+
+    CLAIM = '{"id": "a", "text": "x", "standing": "settled"}'
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp(prefix="tk_cli_")
+        self.addCleanup(shutil.rmtree, self.dir, ignore_errors=True)
+        self.path = os.path.join(self.dir, "r.json")
+
+    def run_on(self, text, *args):
+        write(self.path, text)
+        return run_main(*(args + (self.path,)))
+
+    def test_check_on_a_record_that_is_not_an_object(self):
+        for text in ("[]", '"x"', "42", "null"):
+            with self.subTest(text):
+                rc, out, err = self.run_on(text, "check")
+                self.assertEqual(rc, 2)
+                self.assertIn("GOV-000", out)
+                self.assertNotIn("internal error", err)
+                self.assertIn("r.json", err)
+                rc, out, _ = self.run_on(text, "check", "--json")
+                self.assertEqual((rc, json.loads(out)["subject"]), (2, self.path))
+
+    def test_byte_order_mark_is_harmless(self):
+        self.assertEqual(self.run_on("\ufeff" + self.CLAIM, "validate", "claim")[0], 0)
+        self.assertEqual(self.run_on("\ufeff" + self.CLAIM + "\n" + self.CLAIM, "validate", "claim")[0], 0)
+        with open(example("answer_good.json"), encoding="utf-8") as fh:
+            self.assertEqual(self.run_on("\ufeff" + fh.read(), "check")[0], 0)
+
+    def test_syntax_error_is_reported_where_it_is(self):
+        rc, _, err = self.run_on('{\n"id": "a",\n"text": "x"\n"standing": "settled"\n}', "validate", "claim")
+        self.assertEqual(rc, 2)
+        self.assertIn("not valid JSON at line 4, column 1", err)
+
+    def test_syntax_error_in_one_record_per_line(self):
+        rc, _, err = self.run_on("\n" + self.CLAIM + "\n{broken\n", "validate", "claim")
+        self.assertEqual(rc, 2)
+        self.assertIn("line 3 is not JSON", err)
+
+    def test_line_separator_inside_a_record(self):
+        rec = self.CLAIM.replace('"x"', '"x\u2028y"')
+        self.assertEqual(self.run_on(rec + "\n" + rec, "validate", "claim")[0], 0)
 
 
 class PromptAndCatalogue(unittest.TestCase):
@@ -170,7 +221,8 @@ class PromptAndCatalogue(unittest.TestCase):
         try:
             p = os.path.join(d, "l.md")
             self.assertEqual(run_main("catalogue", "--output", p)[0], 0)
-            text = io.open(p, encoding="utf-8").read()
+            with io.open(p, encoding="utf-8") as fh:
+                text = fh.read()
             self.assertEqual(text, catalogue(Threads.load()))
             self.assertIn("\u25cf", text)
         finally:

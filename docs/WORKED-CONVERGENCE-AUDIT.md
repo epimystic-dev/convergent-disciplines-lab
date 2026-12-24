@@ -88,9 +88,10 @@ asks seven questions, one per `kind` the schema recognises for an upstream link:
 - `direct_influence` - did one route's founders read the other's?
 - `citation_artefact` - is a route's claim actually a quotation of another route, re-attributed?
 
-The critic also looks at `method`, `validation` and `cosmology`: routes that share any of those
-are counted as one witness even without a named link, because the shared infrastructure makes
-them a single epistemic position in two labels.
+The critic also looks at `method`, `validation`, `cosmology` and `sources`: routes that share a
+method, a validation procedure or a cosmology, or that list the same source, are counted as one
+witness even without a named link, because the shared infrastructure makes them a single
+epistemic position in two labels.
 
 For this claim, the critic finds one match on `active_dialogue`: the capability-threshold
 framework in AI safety grew up in comparative risk-governance venues alongside

@@ -57,6 +57,36 @@ class Grades(unittest.TestCase):
         a = assess(record([route("a", cosmology="theistic"), route("b", cosmology="theistic"), route("c")]))
         self.assertEqual(a.independent_routes, 2)
 
+    def test_one_source_behind_every_route_is_one_witness(self):
+        a = assess(record([route(i, sources=["Smith 2004"]) for i in "abc"]))
+        self.assertEqual((a.computed_grade, a.independent_routes), ("withdrawn", 1))
+        self.assertEqual([(f.code, f.severity, f.subject) for f in a.findings],
+                         [("CON-001", "HIGH", "cv"), ("CON-010", "INFO", "a, b"), ("CON-010", "INFO", "a, c")])
+        self.assertIn("Smith 2004", a.findings[1].message)
+        self.assertEqual(a.findings[1].lesson, "M2")
+
+    def test_two_of_three_routes_share_a_source(self):
+        a = assess(record([route("a", sources=["S1", "S2"]), route("b", sources=["S3"]), route("c", sources=["S2"])]))
+        self.assertEqual((a.computed_grade, a.clusters), ("partial", [["a", "c"], ["b"]]))
+
+    def test_source_case_and_spacing_are_ignored(self):
+        a = assess(record([route("a", sources=["S1"]), route("b", sources=[" s1 "]), route("c")]))
+        self.assertEqual(a.independent_routes, 2)
+
+    def test_joined_routes_get_no_source_finding(self):
+        a = assess(record([route("a", sources=["S1"]), route("b", sources=["S1"]), route("c")],
+                          upstream_links=[{"between": ["a", "b"], "kind": "shared_lineage"}]))
+        self.assertEqual(a.independent_routes, 2)
+        self.assertNotIn("CON-010", codes(a.findings))
+
+    def test_two_shared_sources_are_reported_once(self):
+        a = assess(record([route("a", sources=["S1", "S2"]), route("b", sources=["S1", "S2"]), route("c")]))
+        self.assertEqual(codes(a.findings).count("CON-010"), 1)
+
+    def test_different_blank_or_repeated_sources_join_nothing(self):
+        a = assess(record([route("a", sources=["S1", "S1", " "]), route("b", sources=["S2", " "]), route("c", sources=[])]))
+        self.assertEqual((a.computed_grade, a.findings), ("strong", []))
+
     def test_selection_is_thesis(self):
         a = assess(record([route("a"), route("b"), route("c")], selection_is_choice=True))
         self.assertEqual(a.computed_grade, "author_thesis")

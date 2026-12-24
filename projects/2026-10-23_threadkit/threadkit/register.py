@@ -74,7 +74,7 @@ def check_claim(claim: Mapping[str, Any], *, convergence_grades: Optional[Mappin
 
     if standing in WEAK_STANDINGS and STRONG.search(text):
         out.append(Finding("REG-001", "HIGH", cid,
-                           "a %s claim is asserted with settled-fact language (%r); assert it as its standing allows"
+                           "a %s claim is asserted with settled-fact language ('%s'); assert it as its standing allows"
                            % (standing, STRONG.search(text).group(0)), "M1"))
     if basis.get("kind") == "author_thesis" and standing == "settled":
         out.append(Finding("REG-002", "HIGH", cid, "an own thesis is marked settled; own it as a position", "M5"))
@@ -100,7 +100,7 @@ def check_claim(claim: Mapping[str, Any], *, convergence_grades: Optional[Mappin
                                "a forecast that is only not yet falsified is asserted as settled; not falsified is not confirmed", "K6"))
     if DESTINY.search(text):
         out.append(Finding("REG-007", "HIGH" if fc else "MEDIUM", cid,
-                           "destiny language (%r); a framework gives a pressure envelope, not an outcome"
+                           "destiny language ('%s'); a framework gives a pressure envelope, not an outcome"
                            % DESTINY.search(text).group(0), "K6"))
     risk = claim.get("risk")
     if risk and not risk.get("probability_source"):

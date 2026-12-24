@@ -78,7 +78,7 @@ class AnswerGovernor(object):
             m = SELF_STATUS.search(c["text"])
             if m and c["standing"] in ("settled", "established"):
                 out.append(Finding("GOV-003", "HIGH", str(c["id"]),
-                                   "a flat claim about the system's own status (%r); the question is open" % m.group(0), "A8"))
+                                   "a flat claim about the system's own status ('%s'); the question is open" % m.group(0), "A8"))
 
         out.extend(argument.check_answer_mode(answer))
         out.extend(moral.check(answer))

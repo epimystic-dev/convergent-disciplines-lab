@@ -66,5 +66,5 @@ def check(answer: Mapping[str, Any]) -> List[Finding]:
         m = _IDENTITY.search(p["position"])
         if m:
             out.append(Finding("MOR-005", "MEDIUM", p["tradition"],
-                               "glosses the tradition by identity (%r); keep its own term and content" % m.group(0), "D5"))
+                               "glosses the tradition by identity ('%s'); keep its own term and content" % m.group(0), "D5"))
     return out
