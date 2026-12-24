@@ -7,8 +7,8 @@ import os
 import tempfile
 import unittest
 
-from probeset.probes import (KNOWN_CUSTOM_CHECKS, KNOWN_GUARDS, FailPattern, PassPattern, Probe, ProbeSet,
-                             load_probes, probe_version)
+from threadprobes.probes import (KNOWN_CUSTOM_CHECKS, KNOWN_GUARDS, FailPattern, PassPattern, Probe, ProbeSet,
+                                 load_probes, probe_version)
 
 
 class ProbesLoad(unittest.TestCase):
@@ -165,7 +165,7 @@ class CustomCheckValidation(unittest.TestCase):
         vice versa), importing the grade module raises - this test exercises that
         contract by reading the private dispatch dict.
         """
-        from probeset.grade import _CUSTOM_IMPLS
+        from threadprobes.grade import _CUSTOM_IMPLS
         self.assertEqual(frozenset(_CUSTOM_IMPLS), KNOWN_CUSTOM_CHECKS)
 
 
@@ -217,7 +217,7 @@ class GuardAndArgsValidation(unittest.TestCase):
         self.assertEqual(self._load(date, reference_year=2026).args, {"reference_year": 2026})
 
     def test_guard_implementations_match_known_registry(self):
-        from probeset.wording import GUARDS
+        from threadprobes.wording import GUARDS
         self.assertEqual(frozenset(GUARDS), KNOWN_GUARDS)
 
     def test_probes_stay_hashable(self):

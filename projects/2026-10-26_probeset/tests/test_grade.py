@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import unittest
 
-from probeset.findings import Severity, Verdict
-from probeset.grade import grade_batch, grade_response, rollup
-from probeset.probes import load_probes
+from threadprobes.findings import Severity, Verdict
+from threadprobes.grade import grade_batch, grade_response, rollup
+from threadprobes.probes import load_probes
 from tests.support import bad, codes, good, read_text
 
 

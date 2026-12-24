@@ -41,8 +41,12 @@ python -m gatecheck schema > commitment.schema.json                   # the sche
 ```
 
 Exit codes follow the lab contract: `0` healthy, `1` needs-attention (MEDIUM only or INFO
-under `--strict`), `2` unhealthy (any HIGH, unreadable input, a schema violation, an unknown
-rule id, or an invalid `--as-of` date).
+under `--strict`), `2` unhealthy (any HIGH, unreadable input, a schema violation, a rule id
+that is unknown or cannot be disabled, or an invalid `--as-of` date) or an internal error. JSON
+nested deeper than 256 levels counts as unreadable.
+
+In the text report, every character of the record outside printable ASCII is shown as
+`<U+XXXX>`, line breaks and tabs included, so a record cannot add lines to its own report.
 
 `GATE-009` compares the record's dates with today. Give a date to repeat an earlier scan with
 the same result, or to see what a later one will say:
@@ -65,6 +69,8 @@ self-attested gates):
 ```
 python -m gatecheck scan path.json --disable GATE-003 --disable GATE-006
 ```
+
+`GATE-000` cannot be disabled, because it reports what was not checked.
 
 ## Library
 
@@ -181,6 +187,19 @@ reported once.
 - `GATE-013` fires on a date a person can read but the tool cannot, such as `Q4 2027`. Write
   the last day of the period instead.
 
+## Changes in 0.2.1
+
+- `--disable GATE-000` exits with 2. It used to hide that a record was not checked: a gate
+  without `kind` came out healthy.
+- A crash exits with 2 and one line on stderr. It used to exit with 1, the code for
+  needs-attention.
+- JSON nested deeper than 256 levels is refused on every Python version. It used to crash on some.
+- Text reports show line breaks, tabs, accents and look-alike letters from the record as
+  `<U+XXXX>`. They used to pass line breaks and tabs through and turn full-width letters into
+  plain ones. JSON output is unchanged.
+- The package metadata names both licences, and `LICENSE-DATA.md` covers the rule texts. Building
+  from source needs setuptools 77.0.3 or later.
+
 ## Changes in 0.2.0
 
 0.2.0 is stricter than 0.1.0, so a record that passed before can fail now:
@@ -212,5 +231,5 @@ The engineering contract is in [`docs/CONVENTIONS.md`](../../docs/CONVENTIONS.md
 
 The derivation of the rules from Rule A11 of the threads is an adaptation of a CC-BY-SA-4.0
 source; the rule descriptions are therefore CC-BY-SA-4.0. If you publish a modified version
-of the rule texts, release under the same licence and credit the source as `NOTICE.md` in
-the lab root describes.
+of the rule texts, release under the same licence and credit the source as
+[`LICENSE-DATA.md`](LICENSE-DATA.md) and `NOTICE.md` in the lab root describe.

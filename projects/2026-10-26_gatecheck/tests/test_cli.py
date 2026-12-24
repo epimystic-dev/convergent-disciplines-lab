@@ -97,7 +97,7 @@ class DisableUnknownRule(unittest.TestCase):
         self.assertEqual(rc, 2)
         self.assertEqual(out, "")
         self.assertIn("GATE-999", err)
-        self.assertIn("GATE-000", err)
+        self.assertIn("GATE-001", err)
         self.assertIn("GATE-013", err)
 
 

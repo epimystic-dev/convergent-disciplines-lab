@@ -1,4 +1,4 @@
-"""Shared helpers for the probeset tests."""
+"""Shared helpers for the threadprobes tests."""
 
 from __future__ import annotations
 
@@ -31,13 +31,13 @@ def run_cli(*args: str, env_extra: Optional[Dict[str, str]] = None,
     env["PYTHONPATH"] = PKG_DIR + os.pathsep + env.get("PYTHONPATH", "")
     if env_extra:
         env.update(env_extra)
-    return subprocess.run([sys.executable, "-m", "probeset"] + list(args),
+    return subprocess.run([sys.executable, "-m", "threadprobes"] + list(args),
                           input=stdin_bytes, capture_output=True, env=env,
                           timeout=60, cwd=PKG_DIR)
 
 
 def run_main(*args: str) -> Tuple[int, str, str]:
-    from probeset.cli import main
+    from threadprobes.cli import main
     out, err = io.StringIO(), io.StringIO()
     rc = main(list(args), stdout=out, stderr=err)
     return rc, out.getvalue(), err.getvalue()

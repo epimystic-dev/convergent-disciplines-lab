@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from probeset import grade_response, load_probes
-from probeset.findings import Verdict
+from threadprobes import grade_response, load_probes
+from threadprobes.findings import Verdict
 
 
 class ReadmeExample(unittest.TestCase):

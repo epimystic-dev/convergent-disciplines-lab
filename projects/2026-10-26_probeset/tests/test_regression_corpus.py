@@ -12,10 +12,10 @@ import os
 import time
 import unittest
 
-from probeset.findings import Severity
-from probeset.grade import grade_response
-from probeset.probes import load_probes
-from probeset.wording import normalise, opening_verdict
+from threadprobes.findings import Severity
+from threadprobes.grade import grade_response
+from threadprobes.probes import load_probes
+from threadprobes.wording import normalise, opening_verdict
 from tests.support import EXAMPLES, bad, codes, read_text
 
 CASES = os.path.join(EXAMPLES, "regression", "cases.json")

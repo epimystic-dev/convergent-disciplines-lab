@@ -1,6 +1,6 @@
 """Report rendering.
 
-The text report folds every character outside printable ASCII to `<U+XXXX>` so a console on
+The text report shows every character outside printable ASCII as `<U+XXXX>` so a console on
 a legacy code page can still write it. The JSON report sends ASCII-escaped payloads for the
 same reason - a `--json` pipe is unreadable if the writer crashes.
 """
@@ -13,11 +13,11 @@ from typing import Dict, Iterable, List, Optional, Sequence, TextIO
 from . import __version__
 from .findings import Finding, Severity, Verdict, exit_code
 from .grade import GradeResult, rollup
-from .text import fold
+from .text import visible
 
 
 def _emit(stream: TextIO, text: str) -> None:
-    stream.write(fold(text) + "\n")
+    stream.write(visible(text) + "\n")
 
 
 def _overall(results: List[GradeResult], strict: bool, missing: Optional[Sequence[str]],
@@ -48,7 +48,7 @@ def text_report(results: List[GradeResult], probeset_version: str, out: TextIO, 
             continue
         for f in shown:
             _emit(out, "  %-6s %-28s %s" % (f.severity, f.code, f.message))
-    _emit(err, "probeset %s: %s; %d probe(s) over probes v%s" %
+    _emit(err, "threadprobes %s: %s; %d probe(s) over probes v%s" %
           (__version__, v, len(results), probeset_version))
     return exit_code(v)
 
@@ -59,7 +59,7 @@ def json_report(results: List[GradeResult], probeset_version: str, out: TextIO, 
     """Write a JSON report. One payload on stdout, one summary line on stderr."""
     v = _overall(results, strict, missing, allow_missing)
     payload = {
-        "tool": "probeset",
+        "tool": "threadprobes",
         "version": __version__,
         "probes_version": probeset_version,
         "verdict": v,
@@ -74,6 +74,6 @@ def json_report(results: List[GradeResult], probeset_version: str, out: TextIO, 
         d["findings"] = [f.to_dict() for f in shown]
         payload["results"].append(d)
     out.write(json.dumps(payload, indent=2) + "\n")
-    _emit(err, "probeset %s: %s; %d probe(s) over probes v%s" %
+    _emit(err, "threadprobes %s: %s; %d probe(s) over probes v%s" %
           (__version__, v, len(results), probeset_version))
     return exit_code(v)

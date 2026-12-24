@@ -8,7 +8,7 @@ likely to hold.
 
 from __future__ import annotations
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 from .findings import Finding, Severity, Verdict, verdict_from, exit_code
 from .rules import ALL_RULES, Rule

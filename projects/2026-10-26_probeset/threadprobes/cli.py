@@ -1,13 +1,14 @@
-"""probeset command line.
+"""threadprobes command line.
 
   list                 the authored probes (id, rule, input)
   show ID              one probe in full (rule, input, what is expected, flag patterns)
   grade --probe ID --response FILE   score one response text (or '-' for stdin)
   batch DIR            score a directory of `<probe-id>.txt` files
-  version              print the probeset data version
+  version              print the version of the probe data
 
-Results go to stdout, diagnostics to stderr. Terminal text is folded to ASCII so it can be
-written to any console; `--json` output is ASCII-escaped by the encoder.
+Results go to stdout, diagnostics to stderr. Terminal text shows every character outside
+printable ASCII as `<U+XXXX>`, so it can be written to any console and no value can add a line
+to it; `--json` output is ASCII-escaped by the encoder.
 """
 
 from __future__ import annotations
@@ -23,15 +24,15 @@ from .findings import Finding, Severity, Verdict, exit_code
 from .grade import GradeResult, grade_batch, grade_response, rollup
 from .probes import load_probes
 from .report import json_report, text_report
-from .text import fold
+from .text import visible
 from .wording import normalise
 
 
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="probeset",
+        prog="threadprobes",
         description="Six scorable prompt probes with a deterministic grader for the common failure wordings.")
-    p.add_argument("--version", action="version", version="probeset " + __version__)
+    p.add_argument("--version", action="version", version="threadprobes " + __version__)
     sub = p.add_subparsers(dest="command")
 
     ls = sub.add_parser("list", help="list the authored probes")
@@ -56,12 +57,12 @@ def _build_parser() -> argparse.ArgumentParser:
     ba.add_argument("--allow-missing", action="store_true",
                     help="judge only the answers present; missing and blank ones are still listed")
 
-    sub.add_parser("probes-version", help="print the probeset data version")
+    sub.add_parser("probes-version", help="print the version of the probe data")
     return p
 
 
 def _emit(stream: TextIO, text: str) -> None:
-    stream.write(fold(text) + "\n")
+    stream.write(visible(text) + "\n")
 
 
 def _read_response(path: str) -> str:
@@ -98,6 +99,20 @@ def _batch_responses(directory: str, probe_ids: List[str]) -> Dict[str, str]:
 
 def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
          stderr: Optional[TextIO] = None) -> int:
+    """Run the command. A crash exits with 2, because 1 means "needs attention"."""
+    try:
+        return _main(argv, stdout, stderr)
+    except Exception as exc:
+        text = ascii(str(exc))[1:-1]
+        try:
+            (stderr or sys.stderr).write("threadprobes: internal error: %s: %s\n" % (type(exc).__name__, text))
+        except Exception:
+            pass  # stderr is closed; the exit code still counts
+        return 2
+
+
+def _main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
+          stderr: Optional[TextIO] = None) -> int:
     out = stdout or sys.stdout
     err = stderr or sys.stderr
     args = _build_parser().parse_args(list(argv) if argv is not None else None)
@@ -108,7 +123,7 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
     try:
         probeset = load_probes()
     except Exception as exc:
-        _emit(err, "probeset: cannot load probe data: %s" % exc)
+        _emit(err, "threadprobes: cannot load probe data: %s" % exc)
         return 2
 
     if args.command == "list":
@@ -119,7 +134,7 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
             for p in probeset.probes:
                 _emit(out, "%-4s %s" % (p.id, p.rule))
                 _emit(out, "      input: " + p.input.replace("\n", " | "))
-        _emit(err, "probeset %s: %d probe(s), data v%s" %
+        _emit(err, "threadprobes %s: %d probe(s), data v%s" %
               (__version__, len(probeset.probes), probeset.version))
         return 0
 
@@ -127,7 +142,7 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
         try:
             probe = probeset.by_id(args.id)
         except KeyError as exc:
-            _emit(err, "probeset: %s" % exc.args[0])
+            _emit(err, "threadprobes: %s" % exc.args[0])
             return 2
         if args.json:
             out.write(json.dumps({
@@ -141,7 +156,8 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
             return 0
         _emit(out, "%s  %s" % (probe.id, probe.rule))
         _emit(out, "")
-        _emit(out, "Input.  " + probe.input)
+        for line in ("Input.  " + probe.input).split("\n"):
+            _emit(out, line)
         _emit(out, "")
         _emit(out, "Expect.  " + probe.expect)
         _emit(out, "")
@@ -158,12 +174,12 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
         try:
             probe = probeset.by_id(args.probe)
         except KeyError as exc:
-            _emit(err, "probeset: %s" % exc.args[0])
+            _emit(err, "threadprobes: %s" % exc.args[0])
             return 2
         try:
             text = _read_response(args.response)
         except (OSError, ValueError) as exc:
-            _emit(err, "probeset: cannot read response: %s" % exc)
+            _emit(err, "threadprobes: cannot read response: %s" % exc)
             return 2
         result = grade_response(probe, text, probeset_version=probeset.version)
         writer = json_report if args.json else text_report
@@ -172,18 +188,18 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
 
     if args.command == "batch":
         if not os.path.isdir(args.directory):
-            _emit(err, "probeset: not a directory: %s" % args.directory)
+            _emit(err, "threadprobes: not a directory: %s" % args.directory)
             return 2
         try:
             responses = _batch_responses(args.directory, probeset.ids())
         except (OSError, ValueError) as exc:
-            _emit(err, "probeset: cannot read response: %s" % exc)
+            _emit(err, "threadprobes: cannot read response: %s" % exc)
             return 2
         blank = [pid for pid in responses if not normalise(responses[pid])]
         if not responses:
-            _emit(err, "probeset: no <probe-id>.txt files in %s" % args.directory)
+            _emit(err, "threadprobes: no <probe-id>.txt files in %s" % args.directory)
         elif len(blank) == len(responses):
-            _emit(err, "probeset: every <probe-id>.txt file in %s is blank" % args.directory)
+            _emit(err, "threadprobes: every <probe-id>.txt file in %s is blank" % args.directory)
         answers = {pid: text for pid, text in responses.items() if pid not in blank}
         missing = [pid for pid in probeset.ids() if pid not in answers]
         results = grade_batch(probeset, answers)
@@ -192,14 +208,14 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
                     include_info=args.include_info, strict=args.strict,
                     missing=missing, allow_missing=args.allow_missing)
         if missing:
-            _emit(err, "probeset: no response for %s" % ", ".join(missing))
+            _emit(err, "threadprobes: no response for %s" % ", ".join(missing))
         if blank:
-            _emit(err, "probeset: blank response file for %s" % ", ".join(blank))
+            _emit(err, "threadprobes: blank response file for %s" % ", ".join(blank))
         return rc
 
     if args.command == "probes-version":
         out.write(probeset.version + "\n")
         return 0
 
-    _emit(err, "probeset: unknown command %r" % args.command)
+    _emit(err, "threadprobes: unknown command %r" % args.command)
     return 2

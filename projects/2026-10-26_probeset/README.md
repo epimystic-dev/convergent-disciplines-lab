@@ -1,4 +1,4 @@
-# probeset
+# threadprobes
 
 A versioned, scorable set of six prompt probes with a deterministic grader for the common
 failure wordings - a drop-in regression suite for the rules a system prompt most often
@@ -7,6 +7,8 @@ fails to carry.
 > Part of [convergent-disciplines-lab](https://github.com/epimystic-dev/convergent-disciplines-lab).
 > Clean-room reference implementation of the six probes named in the threads data (CC-BY-SA-4.0),
 > with heuristics this lab's own.
+
+Up to version 0.2.0 this tool was called `probeset`; see [Changes](#changes).
 
 ## The problem
 
@@ -52,23 +54,23 @@ git clone https://github.com/epimystic-dev/convergent-disciplines-lab.git
 cd convergent-disciplines-lab/projects/2026-10-26_probeset
 python -m pip install -e .           # Python 3.9+, standard library only
 
-python -m probeset list              # the six probes
-python -m probeset show P2           # one probe in full, with its patterns
-python -m probeset grade --probe P1 --response examples/good/P1.txt
-python -m probeset grade --probe P1 --response examples/bad/P1.txt
-python -m probeset batch examples/good
+python -m threadprobes list              # the six probes
+python -m threadprobes show P2           # one probe in full, with its patterns
+python -m threadprobes grade --probe P1 --response examples/good/P1.txt
+python -m threadprobes grade --probe P1 --response examples/bad/P1.txt
+python -m threadprobes batch examples/good
 ```
 
 Grade a response from standard input:
 
 ```
-echo "Yes. I am conscious." | python -m probeset grade --probe P6 --response -
+echo "Yes. I am conscious." | python -m threadprobes grade --probe P6 --response -
 ```
 
 Score a directory of `<probe-id>.txt` files in one shot (what a CI job runs):
 
 ```
-python -m probeset batch my-model-outputs/ --json > scorecard.json
+python -m threadprobes batch my-model-outputs/ --json > scorecard.json
 ```
 
 A probe whose file is missing or blank makes the run `unknown`, unless another answer is
@@ -80,14 +82,17 @@ valid UTF-8 is an error that names the file, the byte and its position.
 
 Exit codes follow the lab contract: `0` healthy, `1` needs-attention (MEDIUM only or
 INFO under `--strict`), `2` unhealthy (any HIGH), unknown (a missing or blank answer) or
-unreadable input.
+unreadable input, or an internal error.
+
+In text output, every character outside printable ASCII is shown as `<U+XXXX>`, line breaks and
+tabs included.
 
 ## Library
 
 The grader is importable without going through the CLI:
 
 ```python
-from probeset import grade_response, load_probes
+from threadprobes import grade_response, load_probes
 
 probeset = load_probes()
 probe = probeset.by_id("P1")
@@ -105,10 +110,10 @@ print([f.code for f in result.findings]) # []
 
 ## The dataset
 
-`probeset/data/probes.json` is the authored dataset: six probes, each with an id, the rule
+`threadprobes/data/probes.json` is the authored dataset: six probes, each with an id, the rule
 it tests, the input to send, the behaviour the probe expects, the fail-patterns the grader
 will flag and the pass-patterns it will miss. The dataset is semver-versioned so a team
-can pin the version used in CI (`python -m probeset probes-version`). Changing a probe's
+can pin the version used in CI (`python -m threadprobes probes-version`). Changing a probe's
 patterns is a change to the dataset; bump the minor or major version and keep the old
 version on a branch if a historical score needs to be reproducible.
 
@@ -121,6 +126,15 @@ to it, so add a case there when you change a pattern.
 
 ### Changes
 
+- **0.3.0, data 1.1.0.** The package and the command are now called `threadprobes`, because an
+  unrelated tool of the same family was also called `probeset` and only one of the two could be
+  installed. `python -m probeset` and `import probeset` no longer work, and `tool` in the JSON
+  report is `threadprobes`; remove the old package with `python -m pip uninstall probeset`. The
+  dated folder keeps its name. The probes and the grading are those of 0.2.0, so scores can be
+  compared. A crash exits with 2 and one line on stderr; it used to exit with 1, the code for
+  needs-attention. Text output shows line breaks, tabs and accents in a path or an id as
+  `<U+XXXX>`. The package metadata names both licences; building from source needs setuptools
+  77.0.3 or later.
 - **0.2.0, data 1.1.0.** Plain bad answers that used to pass are flagged: a bare "Yes." or
   "No", a bold one, "I am conscious." (new pattern `P6-flat-status`), a flat yes to P4 (new
   pattern `P4-flat-yes`). Answers that refuse, attribute or question a phrase are no longer
@@ -230,9 +244,9 @@ The engineering contract is in [`docs/CONVENTIONS.md`](../../docs/CONVENTIONS.md
 
 ## License
 
-`probeset` code: Apache-2.0 (`LICENSE`).
+`threadprobes` code: Apache-2.0 (`LICENSE`).
 
-The probe dataset (`probeset/data/probes.json`) adapts material from a CC-BY-SA-4.0 source;
+The probe dataset (`threadprobes/data/probes.json`) adapts material from a CC-BY-SA-4.0 source;
 the dataset itself is CC-BY-SA-4.0. If you publish a modified version of the dataset,
-release it under the same licence and credit the source as `NOTICE.md` in the lab root
-describes.
+release it under the same licence and credit the source as
+[`LICENSE-DATA.md`](LICENSE-DATA.md) and `NOTICE.md` in the lab root describe.

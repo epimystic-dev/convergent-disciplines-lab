@@ -1,10 +1,10 @@
-"""The lab's shared CLI contract, exercised through the real `python -m probeset` entry point.
+"""The lab's shared CLI contract, exercised through the real `python -m threadprobes` entry point.
 
   * --help returns 0;
   * --version answers on its own;
   * an unknown flag returns 2;
   * a clean input returns 0;
-  * a dirty input returns non-zero with a probeset finding code on stdout;
+  * a dirty input returns non-zero with a threadprobes finding code on stdout;
   * findings go on stdout and the summary goes on stderr;
   * a console that cannot encode glyphs still gets a complete report.
 """
@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import unittest
 
-import probeset
+import threadprobes
 from tests.support import bad, good, run_cli
 
 
@@ -21,12 +21,12 @@ class SharedContract(unittest.TestCase):
     def test_help(self):
         r = run_cli("--help")
         self.assertEqual(r.returncode, 0)
-        self.assertIn(b"probeset", r.stdout)
+        self.assertIn(b"threadprobes", r.stdout)
 
     def test_version(self):
         r = run_cli("--version")
         self.assertEqual(r.returncode, 0)
-        self.assertEqual(r.stdout.decode().strip(), "probeset " + probeset.__version__)
+        self.assertEqual(r.stdout.decode().strip(), "threadprobes " + threadprobes.__version__)
 
     def test_unknown_flag(self):
         self.assertEqual(run_cli("--no-such-flag").returncode, 2)

@@ -6,8 +6,9 @@
   validate FILE      schema-only check against commitment.schema.json
   schema             print the commitment schema
 
-Results go to stdout, diagnostics to stderr. Terminal text is folded to ASCII so it can be
-written to any console; `--json` output is ASCII-escaped by the encoder.
+Results go to stdout, diagnostics to stderr. Terminal text shows every character outside
+printable ASCII as `<U+XXXX>`, so it can be written to any console and no value can add a line
+to it; `--json` output is ASCII-escaped by the encoder.
 """
 
 from __future__ import annotations
@@ -18,12 +19,12 @@ import os
 import sys
 from typing import Any, Dict, List, Optional, Sequence, TextIO
 
-from . import __version__
+from . import __version__, _jsonguard
 from .findings import Finding, Severity, Verdict, exit_code, sort_findings
 from .rules import ALL_RULES, by_id, read_date
 from .scan import ScanResult, rollup, scan_record, scan_records
 from .schema import SCHEMA_PATH, SchemaError, Validator, load_schema
-from .text import fold
+from .text import visible
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -58,7 +59,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def _emit(stream: TextIO, text: str) -> None:
-    stream.write(fold(text) + "\n")
+    stream.write(visible(text) + "\n")
 
 
 def _records(path: str) -> List[Dict[str, Any]]:
@@ -67,7 +68,7 @@ def _records(path: str) -> List[Dict[str, Any]]:
     if not raw.strip():
         return []
     try:
-        data = json.loads(raw)
+        data = _jsonguard.loads(raw)
         return data if isinstance(data, list) else [data]
     except json.JSONDecodeError as exc:
         whole = ValueError("not valid JSON at line %d, column %d (%s)" % (exc.lineno, exc.colno, exc.msg))
@@ -77,7 +78,7 @@ def _records(path: str) -> List[Dict[str, Any]]:
     for n, line in enumerate(raw.split("\n"), 1):
         if line.strip():
             try:
-                out.append(json.loads(line))
+                out.append(_jsonguard.loads(line))
             except json.JSONDecodeError as exc:
                 if not out:
                     raise whole
@@ -128,6 +129,20 @@ def _scan_output_json(results: List[ScanResult], out: TextIO, err: TextIO,
 
 def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
          stderr: Optional[TextIO] = None) -> int:
+    """Run the command. A crash exits with 2, because 1 means "needs attention"."""
+    try:
+        return _main(argv, stdout, stderr)
+    except Exception as exc:
+        text = ascii(str(exc))[1:-1]
+        try:
+            (stderr or sys.stderr).write("gatecheck: internal error: %s: %s\n" % (type(exc).__name__, text))
+        except Exception:
+            pass  # stderr is closed; the exit code still counts
+        return 2
+
+
+def _main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
+          stderr: Optional[TextIO] = None) -> int:
     out = stdout or sys.stdout
     err = stderr or sys.stderr
     args = _build_parser().parse_args(list(argv) if argv is not None else None)
@@ -136,8 +151,11 @@ def main(argv: Optional[Sequence[str]] = None, stdout: Optional[TextIO] = None,
         return 0
 
     if args.command == "scan":
-        known = [r.id for r in ALL_RULES]
+        known = [r.id for r in ALL_RULES if r.id != "GATE-000"]
         for rule_id in args.disable:
+            if rule_id == "GATE-000":
+                _emit(err, "gatecheck: --disable: GATE-000 cannot be disabled, because it reports what was not checked")
+                return 2
             if rule_id not in known:
                 _emit(err, "gatecheck: --disable: no rule with id %r; valid ids: %s" % (rule_id, ", ".join(known)))
                 return 2

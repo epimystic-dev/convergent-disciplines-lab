@@ -1,4 +1,4 @@
-"""The CLI subcommands end-to-end through the real `python -m probeset` entry point."""
+"""The CLI subcommands end-to-end through the real `python -m threadprobes` entry point."""
 
 from __future__ import annotations
 
@@ -239,7 +239,7 @@ class NoCommandAndVersion(unittest.TestCase):
     def test_no_command_prints_help(self):
         r = run_cli()
         self.assertEqual(r.returncode, 0)
-        self.assertIn(b"probeset", r.stdout)
+        self.assertIn(b"threadprobes", r.stdout)
 
     def test_probes_version(self):
         r = run_cli("probes-version")

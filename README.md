@@ -27,9 +27,9 @@ team can adopt and code can check:
 | [`threads/threads.json`](threads/threads.json) | The whole discipline as one JSON document: six epistemic registers, the orthogonality-as-evidence method, twelve audited convergences, eighteen preserved disagreements, the seven moral convergences and five foundational disagreements, the four-move framework, the seven institutional moves and fifty-eight lessons. Validated by [`threads/threads.schema.json`](threads/threads.schema.json). | machines, tooling, retrieval |
 | [`threads/schemas/`](threads/schemas/) | Ten data contracts (JSON Schema): claim, answer, convergence, disagreement, explanation, dialogue, decision record, design review, consensus, agent policy. | engineers wiring middleware |
 | [`threads/prompts/`](threads/prompts/) | A drop-in system prompt (seventeen rules) and an agent addendum, with six probes to check they took, and an honest account of what a prompt cannot do. | anyone running a model |
-| [`projects/2026-10-23_threadkit/`](projects/2026-10-23_threadkit/) | `threadkit`: a standard-library Python reference implementation (answer governor, convergence assessor, dialogue linter, causal-rung check, moral-pluralism check, debiasing records, reciprocity agent, lineage reputation, diversity-weighted consensus, four-move design review) and a CLI that audits a deployment. 301 tests. | engineers, auditors |
-| [`projects/2026-10-26_probeset/`](projects/2026-10-26_probeset/) | `probeset`: six scorable prompt probes with a deterministic grader for the common failure wordings - a drop-in regression suite for the rules a system prompt most often fails to carry. 115 tests. | prompt engineers, CI maintainers |
-| [`projects/2026-10-26_gatecheck/`](projects/2026-10-26_gatecheck/) | `gatecheck`: a linter for commitment records against the gate-versus-target discipline (Rule A11): trigger, enforcer, dependencies, and the scope of any escape clause. Fourteen rules, a schema, a scanner. 131 tests. | policy writers, auditors, governance teams |
+| [`projects/2026-10-23_threadkit/`](projects/2026-10-23_threadkit/) | `threadkit`: a standard-library Python reference implementation (answer governor, convergence assessor, dialogue linter, causal-rung check, moral-pluralism check, debiasing records, reciprocity agent, lineage reputation, diversity-weighted consensus, four-move design review) and a CLI that audits a deployment. | engineers, auditors |
+| [`projects/2026-10-26_probeset/`](projects/2026-10-26_probeset/) | `threadprobes` (called `probeset` up to version 0.2.0): six scorable prompt probes with a deterministic grader for the common failure wordings - a drop-in regression suite for the rules a system prompt most often fails to carry. | prompt engineers, CI maintainers |
+| [`projects/2026-10-26_gatecheck/`](projects/2026-10-26_gatecheck/) | `gatecheck`: a linter for commitment records against the gate-versus-target discipline (Rule A11): trigger, enforcer, dependencies, and the scope of any escape clause. Fourteen rules, a schema, a scanner. | policy writers, auditors, governance teams |
 | [`projects/2026-12-23_countercheck/`](projects/2026-12-23_countercheck/) | `countercheck`: checks a list of assumptions, hypotheses, bets or forecasts (CSV, Markdown tables, JSON). Does each claim say what would prove it wrong, did anyone look, and did the answer change anything? Against an earlier version it also finds marks that differ beside a result and failures that are gone. Fifteen rules. | teams that keep such a list, researchers, auditors |
 | [`docs/`](docs/) | How to implement it, the architecture, what a system gains, the research behind it, and the full catalogue. | everyone |
 
@@ -105,7 +105,8 @@ engineering contract is in [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md).
   for the attribution, the changes made and the ShareAlike terms. The diagram builder script is
   Apache-2.0; its outputs are CC-BY-SA-4.0.
 - `projects/` artifacts: each carries its own LICENSE (this lab's default is Apache-2.0). Data
-  bundled from `threads/` keeps its CC-BY-SA-4.0 licence.
+  bundled from `threads/` keeps its CC-BY-SA-4.0 licence; the `LICENSE-DATA.md` of `threadkit`,
+  `gatecheck` and `threadprobes` names the parts under it.
 
 ---
 
