@@ -54,7 +54,7 @@ report. Files written with `--output` keep the original characters.
 |---|---|---|
 | `threadkit.register` | M1, M2, M5, M7, S1, K6, A6, F1, R6 | each claim's standing (settled, established, contested, limit, bridge, method) and whether its wording, basis and evidence fit it: no proof language on contested claims, no settled claim on a partial convergence or an own thesis, primary sources for numbers, self-reports not asserted as fact, forecasts as windows not destinies, risk probabilities with their own source |
 | `threadkit.causal` | R4 | the rung of each causal claim (association, intervention, counterfactual), declared or read from its phrasing (a phrase of an intervention that the sentence plainly refuses or asks about does not count); rung 2 needs causal assumptions, rung 3 a structural model; a correlation dressed as a recommendation; parity-only fairness audits |
-| `threadkit.convergence` | M2, M3, M4, M6, M7 | orthogonality-as-evidence: routes linked by a shared upstream source, a shared method or the same entry in their `sources` collapse into one witness (`CON-010`, an INFO finding, names a shared source, and so does `CON-001` where the declared grade is too high); three or more independent routes can support strong, two partial, one withdrawn; identity phrasing and duplicated content (the anti-Capra discipline) withdraw the claim; citation artefacts are dropped |
+| `threadkit.convergence` | M2, M3, M4, M6, M7 | orthogonality-as-evidence: routes linked by a shared upstream source, or with the same method, validation procedure, cosmology or entry in their `sources`, collapse into one witness (`CON-009`, for a method, validation or cosmology, and `CON-010`, for a source, are INFO findings that name what is shared; `CON-001` names it too where the declared grade is too high); three or more independent routes can support strong, two partial, one withdrawn; identity phrasing and duplicated content (the anti-Capra discipline) withdraw the claim; citation artefacts are dropped |
 | `threadkit.disagreements` | M4 | a register of preserved disagreements, each with two or more attributed positions, resolvable only by a stated new piece of evidence |
 | `threadkit.explanation` | R2 | hard-to-vary explanations: what constrains each detail, and the counterfactuals the explanation commits to |
 | `threadkit.argument` | D1, D2, D3, K4 | inquiry or advocacy declared; a persuasive purpose in inquiry form; the points of defeat in a structured dialogue (unanswered questions, answers to unasked questions, repetition, unacknowledged contradiction, quiet thesis shift) and refutation without a position |
@@ -148,8 +148,8 @@ What this does not do:
   "will reduce" or "you should", but not "prevents" or "because of". A claim that takes a
   refusal back in the next sentence is noticed only if it does so in a few plain words ("But it
   does.").
-- Shared `sources` are compared as text, ignoring case and extra spaces. Two different citations
-  of one work are not recognised as the same source.
+- Methods, validations, cosmologies and `sources` are compared as text, ignoring case and extra
+  spaces. Two different citations of one work are not recognised as the same source.
 - A computed convergence grade is a ceiling, not a verdict. It depends on the routes and links
   the assessor recorded; the method's own test is a critic searching for the upstream source
   the assessor missed.
@@ -197,8 +197,18 @@ False-positive modes:
   prove that the patch caused the crash. Nothing else changed that day."
 - `CON-010` merges routes that list the same source, so a handbook cited by every route turns
   them into one witness, and so does a placeholder such as "unpublished"; list the works each
-  route really rests on, or leave `sources` out.
+  route really rests on, or leave `sources` out. `CON-009` does the same for a method, a
+  validation or a cosmology, so routes that all say "naturalism" are one witness.
 - `CON-004` flags a shape that mentions a route's tradition name; a neutral restatement fixes it.
+
+## Changes in 0.1.2
+
+- Where the declared grade is too high, `CON-001` now also names a method, a validation or a
+  cosmology that routes share, as it already did for a source. Before, only the INFO finding
+  `CON-009` did, and it is hidden by default. The message still names at most three shared
+  entries and counts the rest; sources come last, so a source that 0.1.1 named may now only be
+  counted; `--include-info` still shows it (`CON-010`). Grades, finding codes and exit codes are
+  the same.
 
 ## Changes in 0.1.1
 

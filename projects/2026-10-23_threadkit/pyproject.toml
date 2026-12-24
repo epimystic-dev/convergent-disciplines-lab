@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "threadkit"
-version = "0.1.1"
+version = "0.1.2"
 description = "Reference implementation of the threads: epistemic-standing, causal-rung, convergence, dialogue, moral-pluralism and design-review checks for AI reasoning across disciplines and traditions."
 readme = "README.md"
 requires-python = ">=3.9"

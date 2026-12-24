@@ -124,11 +124,12 @@ schema, and parses the JSON it returns.
 says "traditions agree" or "the research converges", write the claim as a record: the shape, the
 routes with their method, validation, social conditions and cosmology, the upstream links you
 know of, the disagreements among the routes, a declared grade and a falsifier. The assessor
-collapses routes that share an upstream source, a method or an entry in `sources` into one
-witness, computes the grade ceiling (three or more independent routes for strong, two for
-partial, one withdrawn, a selection is a thesis), withdraws a flattened claim (identity
-phrasing, duplicated content), and attaches the construction-bias caveat until an independent
-audit has run.
+collapses routes that share an upstream source, a method, a validation procedure, a cosmology or
+an entry in `sources` into one witness (`CON-009` and `CON-010` name what is shared, and so does
+`CON-001` where the declared grade is too high), computes the grade ceiling (three or more
+independent routes for strong, two for partial, one withdrawn, a selection is a thesis),
+withdraws a flattened claim (identity phrasing, duplicated content), and attaches the
+construction-bias caveat until an independent audit has run.
 
 ![Independent routes](diagrams/03-independent-routes.svg)
 
@@ -196,16 +197,23 @@ at which layer, with an owner, a merge date, a test and a review date
   "adopted": [
     {"id": "M1", "layer": "middleware", "owner": "assistant team", "merged": "2026-10-01",
      "test": "calibration by standing on the monthly sample", "review_date": "2027-01-15"},
+    {"id": "M2", "layer": "middleware", "owner": "assistant team", "merged": "2026-10-01",
+     "test": "critic search for shared upstream sources", "review_date": "2027-01-15"},
+    {"id": "M3", "layer": "context", "owner": "assistant team", "merged": "2026-10-01",
+     "test": "probe 1 in the prompt README", "review_date": "2027-01-15"},
+    {"id": "M4", "layer": "middleware", "owner": "assistant team", "merged": "2026-10-01",
+     "test": "register coverage audit", "review_date": "2027-01-15"},
     {"id": "R4", "layer": "middleware", "owner": "assistant team", "merged": "2026-10-08",
      "test": "replication of rung-2 claims", "review_date": "2027-01-15"}
   ]
 }
 ```
 
-Run `python -m threadkit audit declaration.json` in CI. It reports a lesson claimed at a layer
-that cannot enforce it, adoption without an owner or merge date, lessons adopted without the
-method baseline, a four-move lesson without F5, and lessons with no test or a passed review
-date (P2: a lesson that cannot be wrong cannot be learned from).
+This sample passes the audit; without M2, M3 and M4 it would give `THR-005`, because the other
+lessons assume the method baseline M1-M4. Run `python -m threadkit audit declaration.json` in CI.
+It reports a lesson claimed at a layer that cannot enforce it, adoption without an owner or merge
+date, lessons adopted without the method baseline, a four-move lesson without F5, and lessons
+with no test or a passed review date (P2: a lesson that cannot be wrong cannot be learned from).
 
 ## 6. Feeding the threads to an AI system
 

@@ -69,14 +69,36 @@ class Grades(unittest.TestCase):
         a = assess(record([route(i, sources=["Smith 2004"]) for i in "abc"]))
         self.assertEqual(a.findings[0].message, "declared strong but the routes support at most withdrawn (1 independent "
                                                 "route); counted as one witness: a, b, c share the source 'Smith 2004'")
-        a = assess(record([route("a"), route("b", method="method a"), route("c")]))
+
+    def test_the_grade_finding_names_a_shared_method_validation_or_cosmology(self):
+        for key in ("method", "validation", "cosmology"):
+            with self.subTest(key=key):
+                a = assess(record([route(i, **{key: "Naturalism"}) for i in "abc"]))
+                self.assertEqual(a.findings[0].message,
+                                 "declared strong but the routes support at most withdrawn (1 independent route); "
+                                 "counted as one witness: a, b, c share the %s 'Naturalism'" % key)
+        a = assess(record([route("a", validation="v", sources=["S1"]), route("b", validation="v"), route("c", sources=["S1"])]))
+        self.assertTrue(a.findings[0].message.endswith(": a, b share the validation 'v'; a, c share the source 'S1'"))
+
+    def test_the_grade_finding_names_only_what_lowered_the_count(self):
+        a = assess(record([route("a", cosmology="x"), route("b", cosmology="x"), route("c")],
+                          upstream_links=[{"between": ["a", "b"], "kind": "shared_lineage"}]))
         self.assertTrue(a.findings[0].message.endswith("(2 independent routes)"))
+        self.assertIn("CON-009", codes(a.findings))
 
     def test_the_grade_finding_names_three_sources_at_most(self):
         a = assess(record([route(str(i), sources=["S%d" % i, "S%d" % (i + 1)]) for i in range(6)]))
         self.assertEqual(a.independent_routes, 1)
         self.assertIn("0, 1 share the source 'S1'; 1, 2 share the source 'S2'; 2, 3 share the source 'S3'; 2 more shared "
                       "sources (see CON-010)", a.findings[0].message)
+        a = assess(record([route(str(i), cosmology="c%d" % (i // 2), sources=["S%d" % ((i + 1) // 2)]) for i in range(10)]))
+        self.assertTrue(a.findings[0].message.endswith("; 6 more shared entries (see CON-009 and CON-010)"))
+
+    def test_one_more_shared_entry_is_singular(self):
+        a = assess(record([route(str(i), sources=["S%d" % i, "S%d" % (i + 1)]) for i in range(5)]))
+        self.assertTrue(a.findings[0].message.endswith("; 1 more shared source (see CON-010)"))
+        a = assess(record([route(str(i), method="m%d" % (i // 2), cosmology="c%d" % ((i + 1) // 2)) for i in range(5)]))
+        self.assertTrue(a.findings[0].message.endswith("; 1 more shared entry (see CON-009)"))
 
     def test_two_of_three_routes_share_a_source(self):
         a = assess(record([route("a", sources=["S1", "S2"]), route("b", sources=["S3"]), route("c", sources=["S2"])]))

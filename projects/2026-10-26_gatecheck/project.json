@@ -8,6 +8,6 @@
   "test_cmd": "python -m unittest discover -s tests",
   "build_cmd": "python -m pip install -e .",
   "deps": [],
-  "license": "Apache-2.0",
+  "license": "Apache-2.0 AND CC-BY-SA-4.0",
   "clean_room": "The commitment schema and fourteen rules are implemented from lesson A11 of the threads (threads/threads.json, CC-BY-SA-4.0), adapted as recorded in NOTICE.md, and from the public commitment-tracking finding of Autumn 2026. The schema structure, the rule semantics and the scanner are this lab's own; no third-party implementation was read, vendored or mirrored."
 }

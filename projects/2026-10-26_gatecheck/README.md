@@ -109,7 +109,7 @@ Key fields:
 |---|---|---|
 | `kind` | all | `gate` (promise not to do X) or `target` (promise to do X) |
 | `trigger` | gates | `statement`, `metric`, `threshold`, `measurement_window`, `measurable`, and `sub_metrics`: an array of narrower measurables that an escape clause may name |
-| `enforcer` | all | `kind` (self-attested / internal / independent / regulator / contractual), `named`, `escalation`, `external_check` |
+| `enforcer` | all | `kind` (`self-attested`, `internal-reviewer`, `independent-reviewer`, `regulator` or `contractual`), `named`, `escalation`, `external_check` |
 | `dependencies` | gates | an array of `{kind, statement}` entries: external facts whose change would alter the gate |
 | `escape_clauses` | all | an array of `{statement, scope, competitor_contingent, named_competitor, trigger_metric}` entries |
 | `target_metric`, `target_deadline` | targets | the measurable and the date |

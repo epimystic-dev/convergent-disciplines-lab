@@ -7,7 +7,7 @@ a system reasons well: each lesson is a rule with a test, and this package imple
 not the proof.
 """
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 from .spec import Threads, load, contract_validator, threads_validator, prompt_text, CONTRACTS
 from .schema import Validator, SchemaError

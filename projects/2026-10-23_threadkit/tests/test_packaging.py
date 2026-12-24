@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import unittest
@@ -22,6 +23,7 @@ class Metadata(unittest.TestCase):
         self.assertIn('license = "Apache-2.0 AND CC-BY-SA-4.0"', text)
         self.assertIn('license-files = ["LICENSE", "LICENSE-DATA.md"]', text)
         self.assertNotIn("License ::", text)
+        self.assertEqual(json.loads(read("project.json"))["license"], "Apache-2.0 AND CC-BY-SA-4.0")
 
     def test_version(self):
         self.assertEqual(re.search(r'^version = "(.+)"$', read("pyproject.toml"), re.M).group(1), threadkit.__version__)

@@ -16,9 +16,9 @@ Implements:
   M7   a citation artefact is dropped, not counted.
 
 Findings (code, severity, meaning):
-  CON-001  HIGH    the declared grade is above what the routes support; the message names a source
-                   that routes share, if one lowered the count (M2). Or the selection is a choice of
-                   the author but not graded as a thesis (M5)
+  CON-001  HIGH    the declared grade is above what the routes support; the message names a method,
+                   validation, cosmology or source that routes share, if one lowered the count (M2).
+                   Or the selection is a choice of the author but not graded as a thesis (M5)
   CON-002  HIGH    two routes carry the same content (M3)
   CON-003  HIGH    the shape is stated as an identity (M3)
   CON-004  MEDIUM  the shape is written in one route's own vocabulary (M3)
@@ -36,7 +36,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Mapping, Sequence
+from typing import Any, Dict, List, Mapping, Sequence, Tuple
 
 from .findings import Finding
 
@@ -97,10 +97,13 @@ def _vocabulary_words(tradition: str) -> List[str]:
 
 
 def _why_joined(shared: Sequence[Sequence[str]]) -> str:
-    """Name the shared sources that lowered the count, so that CON-001 explains itself without CON-010."""
-    named = ["%s share the source '%s'" % (", ".join(s[1:]), s[0]) for s in shared[:3]]
-    if len(shared) > 3:
-        named.append("%d more shared sources (see CON-010)" % (len(shared) - 3))
+    """Name what routes share, if it lowered the count, so that CON-001 explains itself without INFO findings."""
+    named = ["%s share the %s '%s'" % (", ".join(s[2:]), s[0], s[1]) for s in shared[:3]]
+    rest = [s[0] for s in shared[3:]]
+    if rest:
+        codes = sorted({"CON-010" if kind == "source" else "CON-009" for kind in rest})
+        one, many = ("source", "sources") if codes == ["CON-010"] else ("entry", "entries")
+        named.append("%d more shared %s (see %s)" % (len(rest), one if len(rest) == 1 else many, " and ".join(codes)))
     return "; counted as one witness: " + "; ".join(named) if named else ""
 
 
@@ -128,6 +131,8 @@ def assess(record: Mapping[str, Any]) -> Assessment:
             for other in link["between"][1:]:
                 uf.join(first, other)
 
+    # What joined routes: (field, value) -> the field, the value as written, and those routes.
+    shared: Dict[Tuple[str, str], List[str]] = {}
     for key in ("method", "validation", "cosmology"):
         seen: Dict[str, str] = {}
         for r in routes:
@@ -135,14 +140,15 @@ def assess(record: Mapping[str, Any]) -> Assessment:
             if not val:
                 continue
             if val in seen:
-                uf.join(seen[val], r["id"])
+                if uf.find(seen[val]) != uf.find(r["id"]):
+                    uf.join(seen[val], r["id"])
+                    shared.setdefault((key, val), [key, str(r.get(key)), seen[val]]).append(r["id"])
                 out.append(Finding("CON-009", "INFO", "%s, %s" % (seen[val], r["id"]),
                                    "the routes share a %s ('%s') and are counted as one witness" % (key, r.get(key)), "M2"))
             else:
                 seen[val] = r["id"]
 
     cited: Dict[str, str] = {}
-    shared: Dict[str, List[str]] = {}  # the sources that joined routes, each with those routes
     for r in routes:
         for source in r.get("sources") or []:
             val = _norm(source)
@@ -151,7 +157,7 @@ def assess(record: Mapping[str, Any]) -> Assessment:
             first = cited.setdefault(val, r["id"])
             if uf.find(first) != uf.find(r["id"]):
                 uf.join(first, r["id"])
-                shared.setdefault(val, [str(source), first]).append(r["id"])
+                shared.setdefault(("source", val), ["source", str(source), first]).append(r["id"])
                 out.append(Finding("CON-010", "INFO", "%s, %s" % (first, r["id"]),
                                    "the routes rest on the same source ('%s') and are counted as one witness" % source, "M2"))
 
