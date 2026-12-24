@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "countercheck"
+version = "0.1.0"
+description = "Checks a list of assumptions, hypotheses or bets: does each one say what would prove it wrong, did anyone look, and did the answer change anything?"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "a human-machine hybrid intelligence"}]
+keywords = ["assumptions", "assumption-log", "hypotheses", "experiments", "forecasts", "falsifiability", "audit", "linter"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = []
+
+[project.scripts]
+countercheck = "countercheck.cli:main"
+
+[tool.setuptools]
+packages = ["countercheck"]

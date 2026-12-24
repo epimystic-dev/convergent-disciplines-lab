@@ -1,0 +1,13 @@
+{
+  "name": "countercheck",
+  "slug": "2026-12-23_countercheck",
+  "kind": "linter",
+  "one_liner": "Checks a list of assumptions, hypotheses, bets or forecasts (CSV, Markdown tables, JSON): does each one say what would prove it wrong, did anyone look, and did the answer change anything? Against an earlier version of the list it also finds marks that differ beside a result and failures that are gone.",
+  "problem": "It is easy to write assumptions down and never look again, or to look and keep the claim anyway. A mark is lowered after the result is in, a failed assumption is missing from the next version, 'no complaints so far' is entered as proof. The file shows all of this, but few people read two versions side by side. countercheck reads the list a team already keeps, knows the usual column names and status words, and reports what the record itself gives away. It never says whether a claim is true, and it counts nothing per person.",
+  "language": "python",
+  "test_cmd": "python -m unittest discover -s tests",
+  "build_cmd": "python -m pip install -e .",
+  "deps": [],
+  "license": "Apache-2.0",
+  "clean_room": "The rules were derived from the DIYAN Sciences (CC BY-NC-ND 4.0), used with the author's permission, and are written in this lab's own words. DERIVATION.md names the layer and section behind each rule, says what was added, and holds ten short attributed quotations, the only text taken from the books; they are not covered by this project's licence. No third-party implementation was read, vendored or mirrored."
+}

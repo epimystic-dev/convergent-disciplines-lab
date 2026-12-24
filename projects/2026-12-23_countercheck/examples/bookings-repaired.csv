@@ -1,0 +1,10 @@
+ID,Assumption,What would change our mind,Due date,Status,Result,Decision,Notes,Owner
+A1,Patients book online when the form takes under two minutes,fewer than 50 of 100 invited patients book online,2026-09-30,failed,41 of 100 booked online,dropped,A9 takes its place,Web team
+A2,Reminder texts cut missed appointments,missed appointments stay at 8 percent or more,2027-02-28,failed,8.4 percent missed; 8.1 before the texts,keep: half of the October texts were never sent,,Front desk
+A3,Front desk staff find the new screen easier,a booking takes longer than 40 seconds,2026-11-15,confirmed,timed 30 bookings: median 28 seconds,keep,Third column replaced on 2 November before the timing; it named nothing to look for,Front desk
+A4,The old system can be switched off in January,a clinic still needs it on 15 January,2027-01-15,open,,,Postponed: the north clinic moves in January,IT
+A5,Phone calls drop once booking is online,calls stay above 300 a week,2027-03-31,open,,,,Front desk
+A6,Booking should be open to people without an account,,,value judgement,,,,Board
+A7,One interpreter line covers all clinics,two or more calls a week go unanswered,2027-01-31,open,,,,IT
+A8,A leaflet is enough to tell patients about the new site,fewer than half of the patients asked have heard of it,2026-06-30,failed,19 of 80 had heard of it,dropped,,Web team
+A9,Patients book online when the link comes in a text message,fewer than 50 of 100 invited patients book online,2027-03-31,open,,,,Web team

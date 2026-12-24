@@ -1,0 +1,8 @@
+ID,Assumption,What would change our mind,Due date,Status,Result,Decision,Notes,Owner
+A1,Patients book online when the form takes under two minutes,fewer than 30 of 100 invited patients book online,2026-09-30,confirmed,41 of 100 booked online,,,Web team
+A2,Reminder texts cut missed appointments,missed appointments stay at 8 percent or more,2026-10-31,in use,failed: 8.4 percent missed; 8.1 before the texts,,,Front desk
+A3,Front desk staff find the new screen easier,if we are wrong,2026-11-15,confirmed,no complaints so far,keep,,Front desk
+A4,The old system can be switched off in January,a clinic still needs it on 15 December,2026-12-15,open,,,,IT
+A5,Phone calls drop once booking is online,,eventually,open,,,,Front desk
+A6,Booking should be open to people without an account,,,value judgement,,,,Board
+A7,One interpreter line covers all clinics,two or more calls a week go unanswered,2027-01-31,open,,,,IT
